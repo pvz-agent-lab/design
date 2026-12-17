@@ -1,0 +1,1554 @@
+{
+  "protocol": "pvz-control.v1",
+  "ok": true,
+  "session_id": "f8288a910213416eb9cab5d052caf366",
+  "at": "10:7696:0",
+  "returned_to_parent": true,
+  "observation_now": {
+    "wave": 4,
+    "sun": 9190,
+    "refresh": 2354,
+    "tick": 7696,
+    "giants": [
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2540,
+        "id": 3749576708,
+        "lane": 5,
+        "state": 0,
+        "type": 32,
+        "x": 358.7790832519531
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 1060,
+        "id": 3749445638,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 289.7193908691406
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2960,
+        "id": 3758882824,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 662.11572265625
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 6000,
+        "id": 3759603731,
+        "lane": 6,
+        "state": 0,
+        "type": 32,
+        "x": 800.698974609375
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 5960,
+        "id": 3758096405,
+        "lane": 1,
+        "state": 0,
+        "type": 32,
+        "x": 639.4632568359375
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2460,
+        "id": 3750690839,
+        "lane": 2,
+        "state": 0,
+        "type": 32,
+        "x": 339.044921875
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 6000,
+        "id": 3760783398,
+        "lane": 5,
+        "state": 0,
+        "type": 32,
+        "x": 799.7958984375
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 6000,
+        "id": 3760717866,
+        "lane": 6,
+        "state": 0,
+        "type": 32,
+        "x": 798.3594360351562
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 1140,
+        "id": 3752132653,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 307.396484375
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3759472688,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 800.7077026367188
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2880,
+        "id": 3753639993,
+        "lane": 5,
+        "state": 0,
+        "type": 32,
+        "x": 441.1856384277344
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 5960,
+        "id": 3753967678,
+        "lane": 1,
+        "state": 0,
+        "type": 32,
+        "x": 416.2564697265625
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2960,
+        "id": 3757113407,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 628.0059814453125
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 1840,
+        "id": 3754295363,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 468.9736022949219
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2960,
+        "id": 3756589131,
+        "lane": 5,
+        "state": 0,
+        "type": 23,
+        "x": 687.2337646484375
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2880,
+        "id": 3755409492,
+        "lane": 2,
+        "state": 69,
+        "type": 32,
+        "x": 416.2569580078125
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2960,
+        "id": 3755475029,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 452.18988037109375
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3761897576,
+        "lane": 5,
+        "state": 0,
+        "type": 23,
+        "x": 804.2271728515625
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3761963113,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 788.3275146484375
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3762552946,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 799.0320434570312
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3762684020,
+        "lane": 5,
+        "state": 0,
+        "type": 23,
+        "x": 797.0867309570312
+      }
+    ]
+  },
+  "teacher_futures": {
+    "parent": {
+      "generation": 7,
+      "phase": "fight",
+      "session_id": "f8288a910213416eb9cab5d052caf366",
+      "state_version": 1321,
+      "tick": 7696
+    },
+    "parent_hash": "f2b30abc18bc1cdaeccf726d45df401520a2ece1975a8fc417611bb63a660e6c",
+    "plan": {
+      "base": {
+        "params": {
+          "column": 4,
+          "every": 50,
+          "lanes": [
+            1
+          ],
+          "min_hp": 400,
+          "x": 400
+        },
+        "policy": "pepper-watch",
+        "version": 1
+      },
+      "horizon": 500,
+      "intervention": [
+        {
+          "at": 60,
+          "col": 2,
+          "op": "plant",
+          "row": 6,
+          "slot": 10
+        }
+      ],
+      "version": "w4-edges"
+    },
+    "plan_hash": "ea459057456e9c573d135e26e6f4a6af6605f75291c15f12ad2d3b687b7cd5bc",
+    "A": {
+      "branch": "b7",
+      "events": [
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "8:7746:50",
+          "request_id": "bfad2d5697e7419fb4fedb71e7ad2e70",
+          "trace_sha256": "dad649d2121be69d7c02df33555211a4001f67396b487e0b65cbf7e262dd5198",
+          "source": "advance"
+        },
+        {
+          "op": "commit.plant",
+          "params": {
+            "row": 1,
+            "col": 4,
+            "slot": 5
+          },
+          "at": "8:7746:51",
+          "request_id": "3d4d15fba30a4d2a917648676dd88c2c",
+          "trace_sha256": "1866dacfb0c33ec6c938385a897b030dd05627c5583a69949035e8776bcee8ef",
+          "source": "base"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "8:7796:101",
+          "request_id": "ca0a617ef0914479b85cc759a8ef2ae9",
+          "trace_sha256": "acc7b7b3897f414fc27edc793b2ed3712d402acb51f2486db26a6e13d072a66b",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "8:7846:151",
+          "request_id": "4cc5b2bf39144827ba9483a49fb8554a",
+          "trace_sha256": "12cf6cb1b790d1844bca273adffe8d5b5410f2005d4e736d2829345100d5b09a",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "8:7896:201",
+          "request_id": "dd38a84fe29c4c47804a5119c6a352b1",
+          "trace_sha256": "03fec9b64b12fec20c394d61203d7364dab92c5f2e9104eb09ced6b45d07b18f",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "8:7946:251",
+          "request_id": "ffbffd5ceca846039eaf27d3ed548d1c",
+          "trace_sha256": "7149fbf24ee5b8a068e7b0ecbfac0b3e51627a8a4bcad3c19cba91bb5f876357",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "8:7996:301",
+          "request_id": "908fd08847774366877dcab4adf57ff1",
+          "trace_sha256": "b76a473482d7e944200801c051be829ed8389ff84fc21b49f701e285d61ddccd",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "8:8046:351",
+          "request_id": "dbef79e0e2f14578a2cf55f401d9b3bd",
+          "trace_sha256": "4595eb3d2d19426c749b10bad2e606fd7df2d471a0e8cfb82f6313aecbeb774a",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "8:8096:401",
+          "request_id": "c2b1c10300ce48378f18c03f8565916c",
+          "trace_sha256": "f91085d167565dc6df97c5a8be963998d79d15a719b7a9c2c48c84dace8a40d5",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "8:8146:451",
+          "request_id": "274e99e5706142a58ba667f7022d7da8",
+          "trace_sha256": "87193b392bfb6e7601d6ed86a6a53b963c759c5108d13f6e7e65be13d2853790",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "8:8196:501",
+          "request_id": "882490b7631d42d4ac1f864a1f4d23f7",
+          "trace_sha256": "9641a3938a42056ca754b7aa06fbdd36beb7916a26e5a8bfc6df23151e7df013",
+          "source": "advance"
+        }
+      ],
+      "end_tick": 8196,
+      "end_lanes": {
+        "1": {
+          "小鬼": [
+            56,
+            4
+          ],
+          "红眼": [
+            348,
+            2
+          ],
+          "白眼": [
+            405,
+            4
+          ]
+        },
+        "2": {
+          "小鬼": [
+            76,
+            1
+          ],
+          "气球": [
+            223,
+            5
+          ],
+          "红眼": [
+            292,
+            2
+          ],
+          "橄榄": [
+            310,
+            4
+          ],
+          "白眼": [
+            444,
+            3
+          ],
+          "扶梯": [
+            482,
+            2
+          ],
+          "铁桶": [
+            586,
+            5
+          ],
+          "路障": [
+            678,
+            2
+          ]
+        },
+        "3": {
+          "潜水": [
+            609,
+            1
+          ]
+        },
+        "4": {
+          "潜水": [
+            623,
+            2
+          ]
+        },
+        "5": {
+          "小鬼": [
+            87,
+            1
+          ],
+          "橄榄": [
+            288,
+            4
+          ],
+          "红眼": [
+            328,
+            3
+          ],
+          "气球": [
+            344,
+            5
+          ],
+          "跳跳": [
+            446,
+            2
+          ],
+          "扶梯": [
+            510,
+            1
+          ],
+          "铁桶": [
+            578,
+            5
+          ],
+          "白眼": [
+            660,
+            3
+          ]
+        },
+        "6": {
+          "跳跳": [
+            81,
+            1
+          ],
+          "扶梯": [
+            211,
+            3
+          ],
+          "橄榄": [
+            310,
+            3
+          ],
+          "铁桶": [
+            388,
+            9
+          ],
+          "气球": [
+            405,
+            6
+          ],
+          "路障": [
+            553,
+            1
+          ],
+          "红眼": [
+            726,
+            2
+          ]
+        }
+      },
+      "end_cd": {
+        "1-冰": 3781,
+        "2-模仿冰": 1501,
+        "3-核": 1236,
+        "4-樱": 306,
+        "5-椒": 4551,
+        "6-南瓜": 0,
+        "7-荷叶": 0,
+        "8-小喷": 0,
+        "9-三叶": 0,
+        "10-窝瓜": 0
+      },
+      "end_hash": "009fa0ba62832454c8e5f2ff2c2214b5fd9a4ef74a1a4dcfeb7f23d19b41ddc2",
+      "end_wave": 4,
+      "end_sun": 9065,
+      "core_and_shell_damage": [
+        {
+          "row": 2,
+          "col": 2,
+          "type": 30,
+          "max_hp_drop": 200
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "type": 30,
+          "max_hp_drop": 228
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "type": 30,
+          "max_hp_drop": 200
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "type": 30,
+          "max_hp_drop": 232
+        }
+      ],
+      "explicit_shell_removals": [],
+      "target": {
+        "id": 3749445638,
+        "last_hp": 1000,
+        "outcome": "disappeared_unknown",
+        "hammer_at_parent": false,
+        "first_hammer_tick": 7747,
+        "first_death_state_tick": null,
+        "first_missing_tick": 7846,
+        "damage_source": null,
+        "gloom_shot_events": null
+      },
+      "policy": {
+        "policy": "pepper-watch",
+        "version": 1,
+        "params": {
+          "every": 50,
+          "x": 400,
+          "min_hp": 400,
+          "lanes": [
+            1
+          ],
+          "column": 4
+        }
+      },
+      "policy_hash": "a2d753b700bf6e7cc028a34aaa1fc7f828383154f7f301280bd44017470cd54e",
+      "decisions": [
+        {
+          "elapsed": 0,
+          "tick": 7696,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 4,
+            "candidates": 2,
+            "unfrozen": 2,
+            "cooldown": 46,
+            "sun": 9190,
+            "front_id": 3749445638,
+            "front_x": 289.7193908691406,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_wave": null,
+            "shots": 0,
+            "last_target": null
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 50,
+          "tick": 7746,
+          "reason": "unfrozen_giant_in_range",
+          "evidence": {
+            "wave": 4,
+            "candidates": 2,
+            "unfrozen": 2,
+            "cooldown": 0,
+            "sun": 9190,
+            "front_id": 3749445638,
+            "front_x": 289.1783142089844,
+            "front_freeze": 0,
+            "target_id": 3749445638,
+            "hp": 1060,
+            "lane": 1
+          },
+          "action": {
+            "op": "plant",
+            "row": 1,
+            "col": 4,
+            "slot": 5
+          },
+          "wait": 0,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 50,
+          "tick": 7746,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 2,
+            "unfrozen": 2,
+            "cooldown": 5001,
+            "sun": 9065,
+            "front_id": 3749445638,
+            "front_x": 289.1783142089844,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 100,
+          "tick": 7796,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 2,
+            "unfrozen": 2,
+            "cooldown": 4951,
+            "sun": 9065,
+            "front_id": 3749445638,
+            "front_x": 289.1783142089844,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 150,
+          "tick": 7846,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 0,
+            "unfrozen": 0,
+            "cooldown": 4901,
+            "sun": 9065,
+            "front_id": 3753967678,
+            "front_x": 412.8678283691406,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 200,
+          "tick": 7896,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 0,
+            "unfrozen": 0,
+            "cooldown": 4851,
+            "sun": 9065,
+            "front_id": 3753967678,
+            "front_x": 407.8232727050781,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 250,
+          "tick": 7946,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 0,
+            "unfrozen": 0,
+            "cooldown": 4801,
+            "sun": 9065,
+            "front_id": 3753967678,
+            "front_x": 401.4080810546875,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 300,
+          "tick": 7996,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 1,
+            "unfrozen": 1,
+            "cooldown": 4751,
+            "sun": 9065,
+            "front_id": 3753967678,
+            "front_x": 394.28680419921875,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 350,
+          "tick": 8046,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 1,
+            "unfrozen": 1,
+            "cooldown": 4701,
+            "sun": 9065,
+            "front_id": 3753967678,
+            "front_x": 378.89739990234375,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 400,
+          "tick": 8096,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 1,
+            "unfrozen": 1,
+            "cooldown": 4651,
+            "sun": 9065,
+            "front_id": 3753967678,
+            "front_x": 363.4600830078125,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 450,
+          "tick": 8146,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 1,
+            "unfrozen": 1,
+            "cooldown": 4601,
+            "sun": 9065,
+            "front_id": 3753967678,
+            "front_x": 350.21270751953125,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        }
+      ],
+      "continuation": {
+        "session": "f8288a910213416eb9cab5d052caf366",
+        "identity": "1ae43688079362c021623649e15116c84b7a737e8a5d3719f127dfc7e18b47ef",
+        "state_hash": "009fa0ba62832454c8e5f2ff2c2214b5fd9a4ef74a1a4dcfeb7f23d19b41ddc2",
+        "tick": 8196,
+        "memory": {
+          "last_target": 3749445638,
+          "last_wave": 4,
+          "shots": 1
+        },
+        "elapsed": 500,
+        "due": 500
+      }
+    },
+    "B": {
+      "branch": "b8",
+      "events": [
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "9:7746:50",
+          "request_id": "ff1b6b1ce169482e8dbf5df37fac3ade",
+          "trace_sha256": "dad649d2121be69d7c02df33555211a4001f67396b487e0b65cbf7e262dd5198",
+          "source": "advance"
+        },
+        {
+          "op": "commit.plant",
+          "params": {
+            "row": 1,
+            "col": 4,
+            "slot": 5
+          },
+          "at": "9:7746:51",
+          "request_id": "4e3c2f77099942179c46dc220e07c29a",
+          "trace_sha256": "1866dacfb0c33ec6c938385a897b030dd05627c5583a69949035e8776bcee8ef",
+          "source": "base"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 10
+          },
+          "at": "9:7756:61",
+          "request_id": "b15244d9aedb4cb7a22d8eea823de8eb",
+          "trace_sha256": "d0ef4df58f68f81d851bef431e4dda1906a0af778b63ca209cbe3408979b25a0",
+          "source": "advance"
+        },
+        {
+          "op": "commit.plant",
+          "params": {
+            "col": 2,
+            "row": 6,
+            "slot": 10
+          },
+          "at": "9:7756:62",
+          "request_id": "3ccb92678baf4f94b1d026db34cce1d1",
+          "trace_sha256": "f83b72fd5ccb158f74d80383e7b499232fafc4a8a9bcf29de886ada35394cb6b",
+          "source": "intervention"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 40
+          },
+          "at": "9:7796:102",
+          "request_id": "3b2ee436605f47718d36d5d487651028",
+          "trace_sha256": "c08048629d8a939d0510900529721126c12e216ff42ad0292abdaf3472fccdc3",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "9:7846:152",
+          "request_id": "00aab469b18a4a44b292f9af594b4db4",
+          "trace_sha256": "982c24dafe446c36d2aeaf99dfb17e6d02b2b4d04928aabd153985571053e0b7",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "9:7896:202",
+          "request_id": "e3efe16741244e44a8ee1628ebe553a8",
+          "trace_sha256": "3a241752da09dd4155dfd442c41df5ad07b811d0135ebd68ed0c358d681a7b91",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "9:7946:252",
+          "request_id": "d502346336464c18b2c5ab74ac8be800",
+          "trace_sha256": "f3cfb30f04eeb5826c9f197953128c375e09e9221ea9e6d482984764c4cf7836",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "9:7996:302",
+          "request_id": "e9a4762129d54efbb1f0e8b780d5117c",
+          "trace_sha256": "d146b30897dd52f5aff280ecca5fe5c2bcd007960acf8031d5d8808201ebfa6f",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "9:8046:352",
+          "request_id": "4d837648479344289bffad6de4ea841e",
+          "trace_sha256": "c9062023d7236a6c2766bfa7079a6ca0ada2ce687efd4e9667c27c2b060bf26f",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "9:8096:402",
+          "request_id": "47961fd4a8db48d48fdeab451eeeeadd",
+          "trace_sha256": "a881583b7e3f01b1d4cecae6b0817703906a5f5f1f061b93584a1f48ff543516",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "9:8146:452",
+          "request_id": "e5d22419bdd64145ba39c72223fb0d15",
+          "trace_sha256": "571a310e297a2e04a2dfd960b1a564e91d5c859483c8c7cf72a166527968d660",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "9:8196:502",
+          "request_id": "e682fb0091c743e89574290980dfc91d",
+          "trace_sha256": "126e75b10cb24111bea7f51a6ebd9ffc94ed0931648cfaff46ac90619734eaf3",
+          "source": "advance"
+        }
+      ],
+      "end_tick": 8196,
+      "end_lanes": {
+        "1": {
+          "小鬼": [
+            54,
+            4
+          ],
+          "红眼": [
+            348,
+            2
+          ],
+          "白眼": [
+            397,
+            4
+          ]
+        },
+        "2": {
+          "小鬼": [
+            76,
+            1
+          ],
+          "气球": [
+            223,
+            5
+          ],
+          "红眼": [
+            292,
+            2
+          ],
+          "橄榄": [
+            310,
+            4
+          ],
+          "白眼": [
+            444,
+            3
+          ],
+          "扶梯": [
+            482,
+            2
+          ],
+          "铁桶": [
+            586,
+            5
+          ],
+          "路障": [
+            678,
+            2
+          ]
+        },
+        "3": {
+          "潜水": [
+            609,
+            1
+          ]
+        },
+        "4": {
+          "潜水": [
+            623,
+            2
+          ]
+        },
+        "5": {
+          "小鬼": [
+            87,
+            1
+          ],
+          "橄榄": [
+            288,
+            4
+          ],
+          "红眼": [
+            328,
+            3
+          ],
+          "气球": [
+            344,
+            5
+          ],
+          "跳跳": [
+            446,
+            2
+          ],
+          "扶梯": [
+            510,
+            1
+          ],
+          "铁桶": [
+            578,
+            5
+          ],
+          "白眼": [
+            660,
+            3
+          ]
+        },
+        "6": {
+          "扶梯": [
+            211,
+            3
+          ],
+          "橄榄": [
+            310,
+            3
+          ],
+          "铁桶": [
+            388,
+            9
+          ],
+          "气球": [
+            405,
+            6
+          ],
+          "路障": [
+            553,
+            1
+          ],
+          "红眼": [
+            726,
+            2
+          ]
+        }
+      },
+      "end_cd": {
+        "1-冰": 3781,
+        "2-模仿冰": 1501,
+        "3-核": 1236,
+        "4-樱": 306,
+        "5-椒": 4551,
+        "6-南瓜": 0,
+        "7-荷叶": 0,
+        "8-小喷": 0,
+        "9-三叶": 0,
+        "10-窝瓜": 2561
+      },
+      "end_hash": "4e0e53eab4416fe2e07b4544465850af937f5a81bfe69ed968f6f4acfd28a48f",
+      "end_wave": 4,
+      "end_sun": 9015,
+      "core_and_shell_damage": [
+        {
+          "row": 2,
+          "col": 2,
+          "type": 30,
+          "max_hp_drop": 204
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "type": 30,
+          "max_hp_drop": 228
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "type": 30,
+          "max_hp_drop": 200
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "type": 30,
+          "max_hp_drop": 232
+        }
+      ],
+      "explicit_shell_removals": [],
+      "target": {
+        "id": 3749445638,
+        "last_hp": 1000,
+        "outcome": "disappeared_unknown",
+        "hammer_at_parent": false,
+        "first_hammer_tick": 7747,
+        "first_death_state_tick": null,
+        "first_missing_tick": 7846,
+        "damage_source": null,
+        "gloom_shot_events": null
+      },
+      "policy": {
+        "policy": "pepper-watch",
+        "version": 1,
+        "params": {
+          "every": 50,
+          "x": 400,
+          "min_hp": 400,
+          "lanes": [
+            1
+          ],
+          "column": 4
+        }
+      },
+      "policy_hash": "a2d753b700bf6e7cc028a34aaa1fc7f828383154f7f301280bd44017470cd54e",
+      "decisions": [
+        {
+          "elapsed": 0,
+          "tick": 7696,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 4,
+            "candidates": 2,
+            "unfrozen": 2,
+            "cooldown": 46,
+            "sun": 9190,
+            "front_id": 3749445638,
+            "front_x": 289.7193908691406,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_wave": null,
+            "shots": 0,
+            "last_target": null
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 50,
+          "tick": 7746,
+          "reason": "unfrozen_giant_in_range",
+          "evidence": {
+            "wave": 4,
+            "candidates": 2,
+            "unfrozen": 2,
+            "cooldown": 0,
+            "sun": 9190,
+            "front_id": 3749445638,
+            "front_x": 289.1783142089844,
+            "front_freeze": 0,
+            "target_id": 3749445638,
+            "hp": 1060,
+            "lane": 1
+          },
+          "action": {
+            "op": "plant",
+            "row": 1,
+            "col": 4,
+            "slot": 5
+          },
+          "wait": 0,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 50,
+          "tick": 7746,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 2,
+            "unfrozen": 2,
+            "cooldown": 5001,
+            "sun": 9065,
+            "front_id": 3749445638,
+            "front_x": 289.1783142089844,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 100,
+          "tick": 7796,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 2,
+            "unfrozen": 2,
+            "cooldown": 4951,
+            "sun": 9015,
+            "front_id": 3749445638,
+            "front_x": 289.1783142089844,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 150,
+          "tick": 7846,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 0,
+            "unfrozen": 0,
+            "cooldown": 4901,
+            "sun": 9015,
+            "front_id": 3753967678,
+            "front_x": 412.8678283691406,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 200,
+          "tick": 7896,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 0,
+            "unfrozen": 0,
+            "cooldown": 4851,
+            "sun": 9015,
+            "front_id": 3753967678,
+            "front_x": 407.8232727050781,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 250,
+          "tick": 7946,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 0,
+            "unfrozen": 0,
+            "cooldown": 4801,
+            "sun": 9015,
+            "front_id": 3753967678,
+            "front_x": 401.4080810546875,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 300,
+          "tick": 7996,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 1,
+            "unfrozen": 1,
+            "cooldown": 4751,
+            "sun": 9015,
+            "front_id": 3753967678,
+            "front_x": 394.28680419921875,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 350,
+          "tick": 8046,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 1,
+            "unfrozen": 1,
+            "cooldown": 4701,
+            "sun": 9015,
+            "front_id": 3753967678,
+            "front_x": 378.89739990234375,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 400,
+          "tick": 8096,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 1,
+            "unfrozen": 1,
+            "cooldown": 4651,
+            "sun": 9015,
+            "front_id": 3753967678,
+            "front_x": 363.4600830078125,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        },
+        {
+          "elapsed": 450,
+          "tick": 8146,
+          "reason": "already_fired_this_wave",
+          "evidence": {
+            "wave": 4,
+            "candidates": 1,
+            "unfrozen": 1,
+            "cooldown": 4601,
+            "sun": 9015,
+            "front_id": 3753967678,
+            "front_x": 350.21270751953125,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 50,
+          "memory_before": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          },
+          "memory_after": {
+            "last_target": 3749445638,
+            "last_wave": 4,
+            "shots": 1
+          }
+        }
+      ],
+      "continuation": {
+        "session": "f8288a910213416eb9cab5d052caf366",
+        "identity": "7ceffdb0b041805c03f44a21bed6b4b11f2066d0da93ef7e03ab5e7bd3d16ab2",
+        "state_hash": "4e0e53eab4416fe2e07b4544465850af937f5a81bfe69ed968f6f4acfd28a48f",
+        "tick": 8196,
+        "memory": {
+          "last_target": 3749445638,
+          "last_wave": 4,
+          "shots": 1
+        },
+        "elapsed": 500,
+        "due": 500
+      }
+    }
+  },
+  "selected_action": null,
+  "rationale": null,
+  "call": [
+    "compare",
+    "--plan",
+    "runs/llm02/pepper.json",
+    "--target",
+    "3749445638",
+    "--at",
+    "7:7696:1321"
+  ],
+  "duration": 1.598
+}

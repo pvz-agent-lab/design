@@ -1,0 +1,225 @@
+{
+  "date": "2026-12-17",
+  "files": {
+    "avz/26fce07/docs/lvz/README.md": {
+      "bytes": 4280,
+      "origin": "avz/docs/lvz/README.md",
+      "revision": "26fce072a28fc55a41b5eb1eeebe2cb0deb802ff",
+      "scope": "technical-reference-only",
+      "sha256": "a713853f87e36b79f4234c5bea6cbfbf0eb8dea5c1c478dfcb7dc2959b6dd1c5"
+    },
+    "avz/26fce07/docs/lvz/adr-0001-l1-ownership.md": {
+      "bytes": 7760,
+      "origin": "avz/docs/lvz/adr-0001-l1-ownership.md",
+      "revision": "26fce072a28fc55a41b5eb1eeebe2cb0deb802ff",
+      "scope": "technical-reference-only",
+      "sha256": "464b44437e955503a8ee9c1d81cdbddb082c6dc3b85e0011528e73c81331355c"
+    },
+    "avz/26fce07/docs/lvz/patch-registry.md": {
+      "bytes": 25539,
+      "origin": "avz/docs/lvz/patch-registry.md",
+      "revision": "26fce072a28fc55a41b5eb1eeebe2cb0deb802ff",
+      "scope": "technical-reference-only",
+      "sha256": "30ccc91d1d04b18c6a9262d59bb8ee0e32bcc75d052b094048a884855c24d711"
+    },
+    "avz/26fce07/docs/lvz/upstream-and-pins.md": {
+      "bytes": 13768,
+      "origin": "avz/docs/lvz/upstream-and-pins.md",
+      "revision": "26fce072a28fc55a41b5eb1eeebe2cb0deb802ff",
+      "scope": "technical-reference-only",
+      "sha256": "3680523f3445d5afb6f1eeaf11b8ce16bfc53daa72f77f6ac5d5e7d2c275f001"
+    },
+    "avz/e266e18/LVZ-FORK-NOTES.md": {
+      "bytes": 9028,
+      "origin": "avz/LVZ-FORK-NOTES.md",
+      "revision": "e266e18aa447b2732113ff994aa81f32b70d2214",
+      "scope": "technical-reference-only",
+      "sha256": "47e7599dc8c32cafb04514a6339c598453694c62c00b3d6b5677c513f2a62b4a"
+    },
+    "online-control/01_系统分层与模块边界.md": {
+      "bytes": 9180,
+      "origin": "design-online-control/01_系统分层与模块边界.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "f699ce4e2cf89fd1970751bfd51d24a8879ee1efc0bc00c4d76dd9b57a0989d9"
+    },
+    "online-control/04_状态轨迹录制_trajectory-recorder.md": {
+      "bytes": 3904,
+      "origin": "design-online-control/04_状态轨迹录制_trajectory-recorder.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "0de0056183762327d4b7306bb5a240144edd3afeb6d7e73f576727e37d75f854"
+    },
+    "online-control/05_轨迹加载与执行支路_trajectory-loader.md": {
+      "bytes": 8315,
+      "origin": "design-online-control/05_轨迹加载与执行支路_trajectory-loader.md",
+      "revision": "3b2a55d250dea74fdc357fe8673ad45fc2b43ed5",
+      "scope": "contract-reference",
+      "sha256": "8db8b83a0ee2330cf9eb53185097006c7d27a2cc7dad86907dc316fcd69fdf78"
+    },
+    "online-control/06_视频与演示录制_video-recorder.md": {
+      "bytes": 1106,
+      "origin": "design-online-control/06_视频与演示录制_video-recorder.md",
+      "revision": "3b2a55d250dea74fdc357fe8673ad45fc2b43ed5",
+      "scope": "contract-reference",
+      "sha256": "d0b0fae8c2f419a2aed1e9fa07bf7be0d4ec7de1574b29a73d993bd8196fe956"
+    },
+    "online-control/07_模型交互与动作循环_agent-loop.md": {
+      "bytes": 2113,
+      "origin": "design-online-control/07_模型交互与动作循环_agent-loop.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "83b7f0c7b0cf3ed73c157a83643c32065563282b59190a121bf4fa770422ef90"
+    },
+    "online-control/08_轨迹数据集管理_trajectory-dataset.md": {
+      "bytes": 2785,
+      "origin": "design-online-control/08_轨迹数据集管理_trajectory-dataset.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "a475bc137dc7a1bf801566a354875de8450b2f820ff0915e7a1ff27cc9a026eb"
+    },
+    "online-control/09_训练方案与配置_train.md": {
+      "bytes": 1473,
+      "origin": "design-online-control/09_训练方案与配置_train.md",
+      "revision": "3b2a55d250dea74fdc357fe8673ad45fc2b43ed5",
+      "scope": "contract-reference",
+      "sha256": "ee4836dcd756787a7989c253521c54afc714ce169127c9fa932b62afb6ecf910"
+    },
+    "online-control/10_搜索与程序综合_search-synthesis.md": {
+      "bytes": 2190,
+      "origin": "design-online-control/10_搜索与程序综合_search-synthesis.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "11e7e7638a594b1748b7d58a60bb09b80d910349424b1fc3d071f89df686ebe2"
+    },
+    "online-control/CHANGELOG.md": {
+      "bytes": 3829,
+      "origin": "design-online-control/CHANGELOG.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "8551f905ba2ead8d8a4093c687151f54be6bc4bf8df33f2c666262b21c6fc873"
+    },
+    "online-control/README.md": {
+      "bytes": 11940,
+      "origin": "design-online-control/README.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "f3e2b29de224cef88c5e925f627ec5d6d2661fd6a7758666b2e3cd0a4269920e"
+    },
+    "online-control/avz/01_Runtime与原生脚本SDK.md": {
+      "bytes": 8720,
+      "origin": "design-online-control/avz/01_Runtime与原生脚本SDK.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "0c20d64706914f6cba6faecaa0386542336563689f8118ba2cd16b0b2b01d469"
+    },
+    "online-control/avz/02_在线CLI.md": {
+      "bytes": 2205,
+      "origin": "design-online-control/avz/02_在线CLI.md",
+      "revision": "3b2a55d250dea74fdc357fe8673ad45fc2b43ed5",
+      "scope": "contract-reference",
+      "sha256": "f212ca85627ac5ef8292832ec032440409de8c18f95bf66e4ad20b99c51c0ced"
+    },
+    "online-control/avz/03_在线SDK与REPL.md": {
+      "bytes": 2499,
+      "origin": "design-online-control/avz/03_在线SDK与REPL.md",
+      "revision": "3b2a55d250dea74fdc357fe8673ad45fc2b43ed5",
+      "scope": "contract-reference",
+      "sha256": "34e498e5ec86c51c9fd718516f97761efd8bbc5a5437f8bae5622b6f8e1e2c27"
+    },
+    "online-control/avz/04_共享控制后端.md": {
+      "bytes": 5984,
+      "origin": "design-online-control/avz/04_共享控制后端.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "899368f6b8bca771e3791454646a1d6531a58d3e7bc6ab09ec6a79659362e6a8"
+    },
+    "online-control/avz/05_session与执行契约.md": {
+      "bytes": 6608,
+      "origin": "design-online-control/avz/05_session与执行契约.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "2c3a3b2ddcd6d7b3ba8ecf209be430b3528c176931fd3b54b49bbf3bc37c2ae4"
+    },
+    "online-control/avz/README.md": {
+      "bytes": 3033,
+      "origin": "design-online-control/avz/README.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "829bdb08f350b1e872239c13a343479ed79ba276299717e3e7180075fa50f812"
+    },
+    "online-control/avz/backend/01_对象与分支引用.md": {
+      "bytes": 4842,
+      "origin": "design-online-control/avz/backend/01_对象与分支引用.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "7eb868a4a370cc0c55947fa708eb53b1ac7c2a34d12470979e275ae4af33e66c"
+    },
+    "online-control/avz/backend/02_Checkout与恢复编排.md": {
+      "bytes": 4168,
+      "origin": "design-online-control/avz/backend/02_Checkout与恢复编排.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "3fadbe66dee36f6a4e2df4a77086a17f40661bcebc1ac765cf3a6a4800296482"
+    },
+    "online-control/avz/backend/03_任务记录与资源生命周期.md": {
+      "bytes": 4999,
+      "origin": "design-online-control/avz/backend/03_任务记录与资源生命周期.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "5e7d08820918837e6246055bb1c2cae012ccc413b684fc73c439cc059afb20c6"
+    },
+    "online-control/交付顺序与约束.md": {
+      "bytes": 3324,
+      "origin": "design-online-control/交付顺序与约束.md",
+      "revision": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+      "scope": "contract-reference",
+      "sha256": "b62c006a2940149fc7d6a1e1128dd4e12f3e5adbd52f8f7a3e204decf496d1be"
+    },
+    "workspace/NAMING-AND-DECISIONS.md": {
+      "bytes": 6329,
+      "origin": "NAMING-AND-DECISIONS.md",
+      "publication_edits": "line endings or deployment paths",
+      "scope": "decision",
+      "sha256": "945c21b85f64e5aa7315d5241831b180b7dac828f96054dfa7459d0ce842df69"
+    },
+    "workspace/PROJECT_STATUS.md": {
+      "bytes": 9137,
+      "origin": "PROJECT_STATUS.md",
+      "publication_edits": "line endings or deployment paths",
+      "scope": "status",
+      "sha256": "4d14b88078d77cf3c5d94b5bca3c38aa542e59b5db597443d92dd21ff91fa2d8"
+    },
+    "workspace/design/LLM-PVZ-FRAMEWORK.md": {
+      "bytes": 8853,
+      "origin": "design/LLM-PVZ-FRAMEWORK.md",
+      "publication_edits": "line endings or deployment paths",
+      "scope": "proposal",
+      "sha256": "678525f1645bade8190924c7e4d48834cda00553f5158367de3d108e9a9798dd"
+    },
+    "workspace/headless-exploration/issue-8-headless-pvz/REPORT.md": {
+      "bytes": 13990,
+      "origin": "headless-exploration/issue-8-headless-pvz/REPORT.md",
+      "publication_edits": "line endings or deployment paths",
+      "scope": "linux-evidence",
+      "sha256": "56e108f3306cff4642ea31759f4b256a3adf60b6220c302e762a3cc349a4138b"
+    },
+    "workspace/headless-exploration/issue-8-headless-pvz/transport-study/RESEARCH.md": {
+      "bytes": 12039,
+      "origin": "headless-exploration/issue-8-headless-pvz/transport-study/RESEARCH.md",
+      "publication_edits": "line endings or deployment paths",
+      "scope": "linux-evidence",
+      "sha256": "60ad8d3b966c2201b964efbe53069d3ea782959c27630ba25061816bcee08a07"
+    },
+    "workspace/headless-exploration/issue-8-headless-pvz/transport-study/issue-log-5.md": {
+      "bytes": 4561,
+      "origin": "headless-exploration/issue-8-headless-pvz/transport-study/issue-log-5.md",
+      "publication_edits": "line endings or deployment paths",
+      "scope": "linux-evidence",
+      "sha256": "263449d8ad222fa8044cdd2bf8b26da2f14365659c51375f9717c421ce4dcd2c"
+    }
+  },
+  "git_tree": "95ee52ae346bc3b77eec289ef226df56eafb899e",
+  "hash_basis": "Git blob bytes for Git inputs; line endings normalized and machine-specific paths redacted in published workspace documents.",
+  "root": "pvz-agent-lab"
+}

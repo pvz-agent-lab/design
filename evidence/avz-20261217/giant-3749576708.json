@@ -1,0 +1,204 @@
+{
+  "observation_now": {
+    "tick": 1101,
+    "wave": 1,
+    "sun": 9990,
+    "giants": [
+      {
+        "id": 3749576708,
+        "lane": 2,
+        "type": 23,
+        "hp": 3000,
+        "state": 0
+      },
+      {
+        "id": 3750035469,
+        "lane": 1,
+        "type": 23,
+        "hp": 3000,
+        "state": 0
+      },
+      {
+        "id": 3750559765,
+        "lane": 2,
+        "type": 23,
+        "hp": 3000,
+        "state": 0
+      },
+      {
+        "id": 3750756376,
+        "lane": 1,
+        "type": 23,
+        "hp": 3000,
+        "state": 0
+      },
+      {
+        "id": 3752394801,
+        "lane": 2,
+        "type": 23,
+        "hp": 3000,
+        "state": 0
+      }
+    ]
+  },
+  "teacher_futures": {
+    "target_id": 3749576708,
+    "base": {
+      "version": "ice-doom-v2",
+      "actions": [
+        {
+          "event": "ice_1_4",
+          "at": 200
+        },
+        {
+          "event": "doom_5_5",
+          "at": 700
+        }
+      ]
+    },
+    "intervention": {
+      "action": "puff",
+      "row": 5,
+      "column": 7,
+      "at": 0
+    },
+    "horizon": 2700,
+    "trace_sha256": {
+      "ABA/prefix.jsonl": "b45d8de742525ef8746b635dc60150378d01b05628d8501231c785ffedd063db",
+      "BAB/prefix.jsonl": "b45d8de742525ef8746b635dc60150378d01b05628d8501231c785ffedd063db",
+      "ABA/0-A.jsonl": "89c19791e8961ed88d46f089e14276b03cf67b3ff6148ae30ae7b1de112cdb82",
+      "ABA/2-A.jsonl": "89c19791e8961ed88d46f089e14276b03cf67b3ff6148ae30ae7b1de112cdb82",
+      "BAB/1-A.jsonl": "89c19791e8961ed88d46f089e14276b03cf67b3ff6148ae30ae7b1de112cdb82",
+      "BAB/0-B.jsonl": "5ecd1e675bdc824e6afcdbad197b249b5a71466656d4a4f5ef490da43c48716e",
+      "ABA/1-B.jsonl": "5ecd1e675bdc824e6afcdbad197b249b5a71466656d4a4f5ef490da43c48716e",
+      "BAB/2-B.jsonl": "5ecd1e675bdc824e6afcdbad197b249b5a71466656d4a4f5ef490da43c48716e"
+    },
+    "A": {
+      "events": [
+        {
+          "tick": 1301,
+          "action": "ice_1_4",
+          "sun_after": 9915
+        },
+        {
+          "tick": 1801,
+          "action": "doom_5_5",
+          "sun_after": 9790
+        }
+      ],
+      "wave_transitions": [
+        {
+          "tick": 3535,
+          "wave": 2,
+          "new_giants_at_boundary": [
+            {
+              "id": 3753246760,
+              "lane": 2,
+              "type": 23,
+              "hp": 3000,
+              "state": 0
+            },
+            {
+              "id": 3754623036,
+              "lane": 5,
+              "type": 23,
+              "hp": 3000,
+              "state": 0
+            },
+            {
+              "id": 3755671628,
+              "lane": 1,
+              "type": 23,
+              "hp": 3000,
+              "state": 0
+            }
+          ]
+        }
+      ],
+      "last_seen_tick": 3801,
+      "target_last": {
+        "id": 3749576708,
+        "lane": 2,
+        "type": 23,
+        "hp": 2700,
+        "state": 0
+      },
+      "first_hammer_state_tick": null,
+      "first_death_state_tick": null,
+      "first_missing_tick": null,
+      "outcome": "alive_at_horizon",
+      "cause_of_damage": null,
+      "gloom_shot_events": null,
+      "core_and_shell_damage": [],
+      "end_tick": 3801,
+      "end_sun": 9790
+    },
+    "B": {
+      "events": [
+        {
+          "tick": 1101,
+          "action": "puff_5_7",
+          "sun_after": 9990
+        },
+        {
+          "tick": 1301,
+          "action": "ice_1_4",
+          "sun_after": 9915
+        },
+        {
+          "tick": 1801,
+          "action": "doom_5_5",
+          "sun_after": 9790
+        }
+      ],
+      "wave_transitions": [
+        {
+          "tick": 3535,
+          "wave": 2,
+          "new_giants_at_boundary": [
+            {
+              "id": 3753246760,
+              "lane": 1,
+              "type": 23,
+              "hp": 3000,
+              "state": 0
+            },
+            {
+              "id": 3754623037,
+              "lane": 6,
+              "type": 23,
+              "hp": 3000,
+              "state": 0
+            },
+            {
+              "id": 3755671629,
+              "lane": 6,
+              "type": 23,
+              "hp": 3000,
+              "state": 0
+            }
+          ]
+        }
+      ],
+      "last_seen_tick": 3801,
+      "target_last": {
+        "id": 3749576708,
+        "lane": 2,
+        "type": 23,
+        "hp": 2640,
+        "state": 0
+      },
+      "first_hammer_state_tick": null,
+      "first_death_state_tick": null,
+      "first_missing_tick": null,
+      "outcome": "alive_at_horizon",
+      "cause_of_damage": null,
+      "gloom_shot_events": null,
+      "core_and_shell_damage": [],
+      "end_tick": 3801,
+      "end_sun": 9790
+    }
+  },
+  "selected_action": null,
+  "rationale": null
+}

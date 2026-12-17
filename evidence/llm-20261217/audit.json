@@ -1,0 +1,30 @@
+[
+  {
+    "route": "loss",
+    "segments": 55,
+    "frames": 7248,
+    "plant_calls": 12,
+    "outcome": "loss",
+    "end": {
+      "generation": 1,
+      "phase": "lost",
+      "session_id": "9ece00dab636422b879be70264384848",
+      "state_version": 7279,
+      "tick": 7267
+    }
+  },
+  {
+    "route": "wave5",
+    "segments": 94,
+    "frames": 9812,
+    "plant_calls": 17,
+    "outcome": "window_end",
+    "end": {
+      "generation": 1,
+      "phase": "fight",
+      "session_id": "e3ac60fe24a04791bf01c40494918928",
+      "state_version": 9812,
+      "tick": 9796
+    }
+  }
+]

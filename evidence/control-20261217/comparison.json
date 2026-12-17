@@ -1,0 +1,256 @@
+{
+  "protocol": "pvz-control.v1",
+  "ok": true,
+  "session_id": "0d70721c2261440a948272562c735f0e",
+  "at": "7:1101:0",
+  "returned_to_parent": true,
+  "observation_now": {
+    "wave": 1,
+    "sun": 9990,
+    "refresh": 2434,
+    "tick": 1101,
+    "giants": [
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3749576708,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 767.9256591796875
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3750035469,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 782.2240600585938
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3750559765,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 771.2057495117188
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3750756376,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 790.3746337890625
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3752394801,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 786.783935546875
+      }
+    ]
+  },
+  "teacher_futures": {
+    "parent": {
+      "generation": 4,
+      "phase": "fight",
+      "session_id": "0d70721c2261440a948272562c735f0e",
+      "state_version": 0,
+      "tick": 1101
+    },
+    "parent_hash": "450b738befe14dd35c1280d95af313866500305db08ddd39f74d6517e548b14f",
+    "plan": {
+      "version": "ice-doom-v2",
+      "horizon": 2700,
+      "base": [
+        {
+          "at": 200,
+          "op": "plant",
+          "slot": 1,
+          "row": 1,
+          "col": 4
+        },
+        {
+          "at": 700,
+          "op": "plant",
+          "slot": 3,
+          "row": 5,
+          "col": 5
+        }
+      ],
+      "intervention": [
+        {
+          "at": 0,
+          "op": "plant",
+          "slot": 8,
+          "row": 5,
+          "col": 7
+        }
+      ]
+    },
+    "plan_hash": "183cce74eeb62be3fa540fa2f0f335c795119a454ad633c22055717ac72531ad",
+    "A": {
+      "branch": "b4",
+      "events": [
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 200
+          },
+          "at": "5:1301:200",
+          "request_id": "8b4cbb13b3654c7c85cd6b90e3da7aff",
+          "trace_sha256": "d1e54757a1c92ae8c50e2e689bf32d791b29133d812998a49945f2a5b870fe98"
+        },
+        {
+          "op": "commit.plant",
+          "params": {
+            "slot": 1,
+            "row": 1,
+            "col": 4
+          },
+          "at": "5:1301:201",
+          "request_id": "a45b3303a0e74b2d8477aa19acec6ccb",
+          "trace_sha256": "2a37c43e98011755dc951a98443209eaf7c9ab961d383a6a549cae79c4881aef"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 500
+          },
+          "at": "5:1801:701",
+          "request_id": "b0d8724f2bd74c9aa60d9028ac7db759",
+          "trace_sha256": "ce2d3ea1b5746981e36e48de63839c383b5608e38e7840098c7ac92929e5f9ff"
+        },
+        {
+          "op": "commit.plant",
+          "params": {
+            "slot": 3,
+            "row": 5,
+            "col": 5
+          },
+          "at": "5:1801:702",
+          "request_id": "4ecfd95ad2d142e59fe229699424ab1e",
+          "trace_sha256": "db0881dce9ab6d1f2de298c934b8fa67d9fef351d6d96f503d67c78803fb90d3"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 2000
+          },
+          "at": "5:3801:2702",
+          "request_id": "dd30471874404ebf868ad042540c0ed0",
+          "trace_sha256": "67e81f101b70e7a2a0c35b83825488617d878b44b3b6a14429cfc03c2b9ee65f"
+        }
+      ],
+      "end_tick": 3801,
+      "end_hash": "68f79d804d6499f9498d600abc9491a46fc2e4d7e0eb1717e1a8d3682b0f2eab",
+      "end_wave": 2,
+      "end_sun": 9790,
+      "core_and_shell_damage": [],
+      "target": {
+        "id": 3749576708,
+        "last_hp": 2700,
+        "outcome": "alive_at_horizon",
+        "first_hammer_tick": null,
+        "first_death_state_tick": null,
+        "first_missing_tick": null,
+        "damage_source": null,
+        "gloom_shot_events": null
+      }
+    },
+    "B": {
+      "branch": "b5",
+      "events": [
+        {
+          "op": "commit.plant",
+          "params": {
+            "slot": 8,
+            "row": 5,
+            "col": 7
+          },
+          "at": "6:1101:1",
+          "request_id": "c74651ee0ced4af09daea285e2058389",
+          "trace_sha256": "a7ad63cd106b53034ea0964c0eca4a183a147195306803410f14cf528f753d29"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 200
+          },
+          "at": "6:1301:201",
+          "request_id": "2ae48079d8fe4b93ab02efd203b48eb4",
+          "trace_sha256": "3deeca963549dd1ae961cbe14c944c051f5f2acd16a1c9536adcbfb33f4dcc23"
+        },
+        {
+          "op": "commit.plant",
+          "params": {
+            "slot": 1,
+            "row": 1,
+            "col": 4
+          },
+          "at": "6:1301:202",
+          "request_id": "c4e79fd361714ab58fa53d22762e29ef",
+          "trace_sha256": "8c4ca59cc695b17dc8f10d6505ac1347c4170698cef024ac5da98642bb304b53"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 500
+          },
+          "at": "6:1801:702",
+          "request_id": "d8cddbaad59144a1a840d9d772f2d183",
+          "trace_sha256": "f00d8e03b9d17a1ae99aaaae12bc125b5087deacba1991279e869d530629767f"
+        },
+        {
+          "op": "commit.plant",
+          "params": {
+            "slot": 3,
+            "row": 5,
+            "col": 5
+          },
+          "at": "6:1801:703",
+          "request_id": "e8c608d9ef764a3b8635c411ef9e356f",
+          "trace_sha256": "5857658471b42a1e38529d4ce78cd560c867ea04de59a77c9d64d8b961b2ba69"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 2000
+          },
+          "at": "6:3801:2703",
+          "request_id": "d233514e157248bba6a7f76eef4b61da",
+          "trace_sha256": "44c16162ddb07013f8be6c62f5a8c7944485e607108c40c9a91b7f3411777be5"
+        }
+      ],
+      "end_tick": 3801,
+      "end_hash": "dfd396ae588c1cf1873101207befd418832d771715a58152d9e0f367676222a8",
+      "end_wave": 2,
+      "end_sun": 9790,
+      "core_and_shell_damage": [],
+      "target": {
+        "id": 3749576708,
+        "last_hp": 2640,
+        "outcome": "alive_at_horizon",
+        "first_hammer_tick": null,
+        "first_death_state_tick": null,
+        "first_missing_tick": null,
+        "damage_source": null,
+        "gloom_shot_events": null
+      }
+    }
+  },
+  "selected_action": null,
+  "rationale": null
+}

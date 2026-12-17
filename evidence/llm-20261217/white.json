@@ -1,0 +1,1507 @@
+{
+  "protocol": "pvz-control.v1",
+  "ok": true,
+  "session_id": "f8288a910213416eb9cab5d052caf366",
+  "at": "4:4696:0",
+  "returned_to_parent": true,
+  "observation_now": {
+    "wave": 2,
+    "sun": 9340,
+    "refresh": 35,
+    "tick": 4696,
+    "giants": [
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3820,
+        "id": 3749576708,
+        "lane": 5,
+        "state": 0,
+        "type": 32,
+        "x": 529.255126953125
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 1180,
+        "id": 3749445638,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 467.90618896484375
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 380,
+        "id": 3749380103,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 344.6460266113281
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 580,
+        "id": 3750428691,
+        "lane": 5,
+        "state": 0,
+        "type": 23,
+        "x": 442.60040283203125
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3700,
+        "id": 3750690839,
+        "lane": 2,
+        "state": 0,
+        "type": 32,
+        "x": 475.14111328125
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 380,
+        "id": 3751739431,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 340.3966979980469
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 1180,
+        "id": 3752132653,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 465.2226257324219
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 700,
+        "id": 3752329264,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 503.573974609375
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 4160,
+        "id": 3753639993,
+        "lane": 5,
+        "state": 0,
+        "type": 32,
+        "x": 602.7207641601562
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 6000,
+        "id": 3753967678,
+        "lane": 1,
+        "state": 0,
+        "type": 32,
+        "x": 601.5046997070312
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3754295363,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 652.6814575195312
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 4120,
+        "id": 3755409492,
+        "lane": 2,
+        "state": 0,
+        "type": 32,
+        "x": 602.4856567382812
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3755475029,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 623.1979370117188
+      }
+    ]
+  },
+  "teacher_futures": {
+    "parent": {
+      "generation": 1,
+      "phase": "fight",
+      "session_id": "f8288a910213416eb9cab5d052caf366",
+      "state_version": 4702,
+      "tick": 4696
+    },
+    "parent_hash": "ae0dfd876e43341868fe027afc930055e60de42d562d5d9f9052bcf37239df18",
+    "plan": {
+      "base": {
+        "params": {
+          "column": 4,
+          "every": 100,
+          "lanes": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "min_hp": 400,
+          "x": 580
+        },
+        "policy": "pepper-watch",
+        "version": 1
+      },
+      "horizon": 1180,
+      "intervention": [
+        {
+          "at": 0,
+          "col": 3,
+          "op": "plant",
+          "row": 6,
+          "slot": 2
+        }
+      ],
+      "version": "test-white-ice"
+    },
+    "plan_hash": "34763e79cdb497d3c47bc3595aa6244add2dfccbea5e9abcd13b2012177cbfc1",
+    "A": {
+      "branch": "b1",
+      "events": [
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "2:4796:100",
+          "request_id": "fcca5fb1236d4e57a960814cb5f27626",
+          "trace_sha256": "4f5a76d2982f40c06ffa07de5429f80a3ec5761e3b4a19e0d607d542a67c5d06",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "2:4896:200",
+          "request_id": "4901c0e27d524044a30c39e81225e0c9",
+          "trace_sha256": "5a35ba2a88f76e5727152e9a2d2e74e283115f38299ed750ba30fff5b03364e9",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "2:4996:300",
+          "request_id": "1cf5885705814d4f825d3b9243e51437",
+          "trace_sha256": "0b66c41eb5a66c522e613b21569ad0402ec71c173c42b08b74501d9f3b59a67e",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "2:5096:400",
+          "request_id": "f54ef3363b7848c598648fa22771d1a6",
+          "trace_sha256": "25dc4aa6ddd364e7f94780e802f43a39cbd4c8d3a981a45f281f11a5578b7171",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "2:5196:500",
+          "request_id": "e6f46aea14c44bf4b47d2cb551c714f0",
+          "trace_sha256": "8293d093c6c58d2f2a792cdb694a32a0859c23edc27c5d16ec050c34dc60de4c",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "2:5296:600",
+          "request_id": "8926aedcac29420dbff8d8af38acb597",
+          "trace_sha256": "c263ba08d50d6204cbe692a9cb2d3a92ec8931f0e9b3efe77679b9ea6fc65692",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "2:5396:700",
+          "request_id": "db0ffd92907d4ecfa362d446b1dcc743",
+          "trace_sha256": "374b59448be6f0cb994de7e64524f85932da4263dad89465eb7ece642462b05c",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "2:5496:800",
+          "request_id": "10f7e479bc934d088bdd2671d5c676a9",
+          "trace_sha256": "a01f71991f37112da8bc8172145d957a03bcf92abe755540189682d5a8a1a3a6",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "2:5596:900",
+          "request_id": "c2280e2f08f44bea968323e69ff46ca3",
+          "trace_sha256": "1ffe4a141c3210f8be9d24d6a11de947dbbb63570f18664e27ce5360fa396e5e",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "2:5696:1000",
+          "request_id": "1acf840c85e14285b8ffcdadff1d80a2",
+          "trace_sha256": "fbc3d5471f48d65f84c66a45651081c527ee14437a60e446bff9e5e25b716970",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "2:5796:1100",
+          "request_id": "3d4aee0db8324e21a23287422cc49f43",
+          "trace_sha256": "09b101856c42a5b1b6f02e065690b7b191eee15794036f9d128f5c0c529f1b30",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 80
+          },
+          "at": "2:5876:1180",
+          "request_id": "7852d1e9fe5248c2b360d5c41c7a7247",
+          "trace_sha256": "b4e6dbde02450ca7bfca68b39ccd64c05f7b85c09fdb52674371559074a3b7d4",
+          "source": "advance"
+        }
+      ],
+      "end_tick": 5876,
+      "end_lanes": {
+        "1": {
+          "跳跳": [
+            265,
+            2
+          ],
+          "白眼": [
+            302,
+            3
+          ],
+          "气球": [
+            371,
+            3
+          ],
+          "铁桶": [
+            387,
+            6
+          ],
+          "橄榄": [
+            395,
+            3
+          ],
+          "红眼": [
+            426,
+            2
+          ],
+          "普僵": [
+            450,
+            1
+          ],
+          "路障": [
+            476,
+            1
+          ]
+        },
+        "2": {
+          "跳跳": [
+            285,
+            2
+          ],
+          "白眼": [
+            325,
+            2
+          ],
+          "红眼": [
+            347,
+            2
+          ],
+          "扶梯": [
+            358,
+            1
+          ],
+          "铁桶": [
+            368,
+            3
+          ],
+          "橄榄": [
+            438,
+            1
+          ],
+          "气球": [
+            467,
+            1
+          ],
+          "路障": [
+            608,
+            2
+          ]
+        },
+        "3": {
+          "潜水": [
+            539,
+            3
+          ]
+        },
+        "4": {
+          "潜水": [
+            537,
+            3
+          ]
+        },
+        "5": {
+          "红眼": [
+            400,
+            2
+          ],
+          "橄榄": [
+            404,
+            4
+          ],
+          "铁桶": [
+            609,
+            5
+          ],
+          "白眼": [
+            671,
+            1
+          ]
+        },
+        "6": {
+          "跳跳": [
+            288,
+            1
+          ],
+          "气球": [
+            366,
+            5
+          ],
+          "扶梯": [
+            370,
+            1
+          ],
+          "橄榄": [
+            415,
+            2
+          ],
+          "铁桶": [
+            430,
+            5
+          ],
+          "白眼": [
+            651,
+            2
+          ]
+        }
+      },
+      "end_cd": {
+        "1-冰": 406,
+        "2-模仿冰": 0,
+        "3-核": 3556,
+        "4-樱": 2626,
+        "5-椒": 1866,
+        "6-南瓜": 0,
+        "7-荷叶": 0,
+        "8-小喷": 0,
+        "9-三叶": 0,
+        "10-窝瓜": 626
+      },
+      "end_hash": "a312699853ca80bea12bde54a5633e946b631f58b6f4952a800ff36775a6762a",
+      "end_wave": 3,
+      "end_sun": 9340,
+      "core_and_shell_damage": [
+        {
+          "row": 2,
+          "col": 2,
+          "type": 30,
+          "max_hp_drop": 564
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "type": 30,
+          "max_hp_drop": 560
+        }
+      ],
+      "explicit_shell_removals": [],
+      "target": {
+        "id": 3749380103,
+        "last_hp": 0,
+        "outcome": "death_state_observed",
+        "hammer_at_parent": false,
+        "first_hammer_tick": 5298,
+        "first_death_state_tick": 5331,
+        "first_missing_tick": 5852,
+        "damage_source": null,
+        "gloom_shot_events": null
+      },
+      "policy": {
+        "policy": "pepper-watch",
+        "version": 1,
+        "params": {
+          "every": 100,
+          "x": 580,
+          "min_hp": 400,
+          "lanes": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "column": 4
+        }
+      },
+      "policy_hash": "00a873449d9164a417bd88dd63f9356f1dadda988161c2229eb32488f831bb58",
+      "decisions": [
+        {
+          "elapsed": 0,
+          "tick": 4696,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 2,
+            "candidates": 6,
+            "unfrozen": 6,
+            "cooldown": 3046,
+            "sun": 9340,
+            "front_id": 3750428691,
+            "front_x": 442.60040283203125,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_wave": null,
+            "shots": 0,
+            "last_target": null
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 100,
+          "tick": 4796,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 6,
+            "unfrozen": 6,
+            "cooldown": 2946,
+            "sun": 9340,
+            "front_id": 3750428691,
+            "front_x": 418.6303405761719,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 200,
+          "tick": 4896,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 7,
+            "unfrozen": 7,
+            "cooldown": 2846,
+            "sun": 9340,
+            "front_id": 3750428691,
+            "front_x": 394.9266662597656,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 300,
+          "tick": 4996,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 9,
+            "unfrozen": 9,
+            "cooldown": 2746,
+            "sun": 9340,
+            "front_id": 3750428691,
+            "front_x": 389.7699890136719,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 400,
+          "tick": 5096,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 10,
+            "unfrozen": 10,
+            "cooldown": 2646,
+            "sun": 9340,
+            "front_id": 3750428691,
+            "front_x": 377.8870544433594,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 500,
+          "tick": 5196,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 9,
+            "unfrozen": 9,
+            "cooldown": 2546,
+            "sun": 9340,
+            "front_id": 3749445638,
+            "front_x": 401.97052001953125,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 600,
+          "tick": 5296,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 10,
+            "unfrozen": 10,
+            "cooldown": 2446,
+            "sun": 9340,
+            "front_id": 3749445638,
+            "front_x": 384.5541687011719,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 700,
+          "tick": 5396,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 10,
+            "unfrozen": 10,
+            "cooldown": 2346,
+            "sun": 9340,
+            "front_id": 3749445638,
+            "front_x": 358.9773864746094,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 800,
+          "tick": 5496,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 9,
+            "unfrozen": 9,
+            "cooldown": 2246,
+            "sun": 9340,
+            "front_id": 3749445638,
+            "front_x": 348.3591613769531,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 900,
+          "tick": 5596,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 9,
+            "unfrozen": 9,
+            "cooldown": 2146,
+            "sun": 9340,
+            "front_id": 3752132653,
+            "front_x": 345.1873779296875,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 1000,
+          "tick": 5696,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 9,
+            "unfrozen": 9,
+            "cooldown": 2046,
+            "sun": 9340,
+            "front_id": 3749445638,
+            "front_x": 335.1780090332031,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 1100,
+          "tick": 5796,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 9,
+            "unfrozen": 9,
+            "cooldown": 1946,
+            "sun": 9340,
+            "front_id": 3749445638,
+            "front_x": 316.4241943359375,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        }
+      ],
+      "continuation": {
+        "session": "f8288a910213416eb9cab5d052caf366",
+        "identity": "acbe0f894a78157af5eaf404e129893fee9f6c6b4734ce2ba09818c540498ef9",
+        "state_hash": "a312699853ca80bea12bde54a5633e946b631f58b6f4952a800ff36775a6762a",
+        "tick": 5876,
+        "memory": {
+          "last_target": null,
+          "last_wave": null,
+          "shots": 0
+        },
+        "elapsed": 1180,
+        "due": 1200
+      }
+    },
+    "B": {
+      "branch": "b2",
+      "events": [
+        {
+          "op": "commit.plant",
+          "params": {
+            "col": 3,
+            "row": 6,
+            "slot": 2
+          },
+          "at": "3:4696:1",
+          "request_id": "52fc682838b5486788b068e33bd10ec7",
+          "trace_sha256": "423413c32f2910f4d124ddf283da0b829e9a4a44f4b8f8e0254a0c3670d9cfd1",
+          "source": "intervention"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "3:4796:101",
+          "request_id": "864ce03371cc455f97fcbb453f8cb849",
+          "trace_sha256": "c45cd2d6f1176e2b8478ba30fd7bbe31eaf0ca88d81d7debd02e723e47d46fc0",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "3:4896:201",
+          "request_id": "093b6bddd12a4b409ca8366ad1bf2a97",
+          "trace_sha256": "d5658e9c84cb91a3e4cc5d3a31ab2ba759b14dd75bfbacec9a4640de2084ab75",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "3:4996:301",
+          "request_id": "527fdef4996d4161b4d71a1f9ea7023f",
+          "trace_sha256": "f798a4d0eb1d58e496fbf3d5011ffe4df4587a4074e5c2bfc9e352b7ba9f2ccb",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "3:5096:401",
+          "request_id": "da50da7ff3df4f78b856de946afdc690",
+          "trace_sha256": "92a3064f4b7a7685d03499939b4aa1abedc6bfdcc8263626b8ed93d5448ac4dc",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "3:5196:501",
+          "request_id": "e00c1d77ea34455286062a78f5394594",
+          "trace_sha256": "f57ef609e837e168416d9047665492367ca4a83fe34795e1841903761310e100",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "3:5296:601",
+          "request_id": "43fe7c23d53d46138f50639c65e03528",
+          "trace_sha256": "0c91132991e19d9b6a13df2eeef62dcf0bda61b8269ed2e247b6b3814effe560",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "3:5396:701",
+          "request_id": "a621cdba613e4dec9172752f78bb1f08",
+          "trace_sha256": "d124697bfb057910baab7c0d8e814120164f980c1db58868ff4b061813fde519",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "3:5496:801",
+          "request_id": "e6f2ceddaf694de88f22af30a4aee826",
+          "trace_sha256": "137a1d43334ad6bfe2f6d1367aa3f3bc067a1edb9bca6e0c200925db931aecb3",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "3:5596:901",
+          "request_id": "3c2e07c8760a45c9926d8e923b7541de",
+          "trace_sha256": "ef67d0213fd0452a66578169fca0ae8bc7b5b1be1151e655c24c8e47e539d909",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "3:5696:1001",
+          "request_id": "d2949f09c5524716a3fdc3c03b6099a3",
+          "trace_sha256": "1c27b3f9babc3255e38be62acd1a682531795194ac5df303e5ebce47b6e92eb3",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 100
+          },
+          "at": "3:5796:1101",
+          "request_id": "3bd9044385904d20ab1ab754c4c57918",
+          "trace_sha256": "78d81ca9813c07e2dee2eff59f036dd32130b0cdf6be2d6b4fd1025bab1afd73",
+          "source": "advance"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 80
+          },
+          "at": "3:5876:1181",
+          "request_id": "e8c54105a2a449179e7fa80dab6dfca1",
+          "trace_sha256": "4634daf175d0f05ed70a953d183175988d1c50cdfe3e0aee63708bf985f4d8d5",
+          "source": "advance"
+        }
+      ],
+      "end_tick": 5876,
+      "end_lanes": {
+        "1": {
+          "白眼": [
+            396,
+            5
+          ],
+          "铁桶": [
+            479,
+            6
+          ],
+          "跳跳": [
+            482,
+            1
+          ],
+          "普僵": [
+            533,
+            1
+          ],
+          "红眼": [
+            538,
+            2
+          ],
+          "路障": [
+            540,
+            2
+          ],
+          "气球": [
+            555,
+            1
+          ],
+          "橄榄": [
+            607,
+            4
+          ]
+        },
+        "2": {
+          "红眼": [
+            417,
+            2
+          ],
+          "白眼": [
+            422,
+            2
+          ],
+          "铁桶": [
+            468,
+            4
+          ],
+          "跳跳": [
+            501,
+            1
+          ],
+          "气球": [
+            560,
+            4
+          ],
+          "橄榄": [
+            618,
+            1
+          ]
+        },
+        "3": {
+          "潜水": [
+            637,
+            3
+          ]
+        },
+        "4": {
+          "潜水": [
+            638,
+            3
+          ]
+        },
+        "5": {
+          "白眼": [
+            335,
+            2
+          ],
+          "红眼": [
+            467,
+            2
+          ],
+          "扶梯": [
+            599,
+            1
+          ],
+          "气球": [
+            602,
+            2
+          ],
+          "橄榄": [
+            612,
+            3
+          ],
+          "铁桶": [
+            719,
+            3
+          ]
+        },
+        "6": {
+          "跳跳": [
+            480,
+            3
+          ],
+          "铁桶": [
+            519,
+            6
+          ],
+          "扶梯": [
+            586,
+            1
+          ],
+          "橄榄": [
+            630,
+            2
+          ],
+          "气球": [
+            632,
+            2
+          ],
+          "路障": [
+            722,
+            1
+          ]
+        }
+      },
+      "end_cd": {
+        "1-冰": 406,
+        "2-模仿冰": 3821,
+        "3-核": 3556,
+        "4-樱": 2626,
+        "5-椒": 1866,
+        "6-南瓜": 0,
+        "7-荷叶": 0,
+        "8-小喷": 0,
+        "9-三叶": 0,
+        "10-窝瓜": 626
+      },
+      "end_hash": "fc6f6df173646582da9003f571a88ecc8f164bd836d2747f7cb88f351f565732",
+      "end_wave": 3,
+      "end_sun": 9265,
+      "core_and_shell_damage": [
+        {
+          "row": 2,
+          "col": 2,
+          "type": 30,
+          "max_hp_drop": 356
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "type": 30,
+          "max_hp_drop": 380
+        }
+      ],
+      "explicit_shell_removals": [],
+      "target": {
+        "id": 3749380103,
+        "last_hp": 0,
+        "outcome": "death_state_observed",
+        "hammer_at_parent": false,
+        "first_hammer_tick": null,
+        "first_death_state_tick": 5260,
+        "first_missing_tick": null,
+        "damage_source": null,
+        "gloom_shot_events": null
+      },
+      "policy": {
+        "policy": "pepper-watch",
+        "version": 1,
+        "params": {
+          "every": 100,
+          "x": 580,
+          "min_hp": 400,
+          "lanes": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "column": 4
+        }
+      },
+      "policy_hash": "00a873449d9164a417bd88dd63f9356f1dadda988161c2229eb32488f831bb58",
+      "decisions": [
+        {
+          "elapsed": 0,
+          "tick": 4696,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 2,
+            "candidates": 6,
+            "unfrozen": 6,
+            "cooldown": 3046,
+            "sun": 9340,
+            "front_id": 3750428691,
+            "front_x": 442.60040283203125,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_wave": null,
+            "shots": 0,
+            "last_target": null
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 100,
+          "tick": 4796,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 6,
+            "unfrozen": 6,
+            "cooldown": 2946,
+            "sun": 9265,
+            "front_id": 3750428691,
+            "front_x": 418.6303405761719,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 200,
+          "tick": 4896,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 7,
+            "unfrozen": 7,
+            "cooldown": 2846,
+            "sun": 9265,
+            "front_id": 3750428691,
+            "front_x": 394.9266662597656,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 300,
+          "tick": 4996,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 9,
+            "unfrozen": 9,
+            "cooldown": 2746,
+            "sun": 9265,
+            "front_id": 3750428691,
+            "front_x": 389.7699890136719,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 400,
+          "tick": 5096,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 10,
+            "unfrozen": 10,
+            "cooldown": 2646,
+            "sun": 9265,
+            "front_id": 3750428691,
+            "front_x": 377.8870544433594,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 500,
+          "tick": 5196,
+          "reason": "frozen",
+          "evidence": {
+            "wave": 3,
+            "candidates": 9,
+            "unfrozen": 0,
+            "cooldown": 2546,
+            "sun": 9265,
+            "front_id": 3749445638,
+            "front_x": 410.20843505859375,
+            "front_freeze": 427
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 600,
+          "tick": 5296,
+          "reason": "frozen",
+          "evidence": {
+            "wave": 3,
+            "candidates": 9,
+            "unfrozen": 0,
+            "cooldown": 2446,
+            "sun": 9265,
+            "front_id": 3749445638,
+            "front_x": 410.20843505859375,
+            "front_freeze": 327
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 700,
+          "tick": 5396,
+          "reason": "frozen",
+          "evidence": {
+            "wave": 3,
+            "candidates": 9,
+            "unfrozen": 0,
+            "cooldown": 2346,
+            "sun": 9265,
+            "front_id": 3749445638,
+            "front_x": 410.20843505859375,
+            "front_freeze": 227
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 800,
+          "tick": 5496,
+          "reason": "frozen",
+          "evidence": {
+            "wave": 3,
+            "candidates": 8,
+            "unfrozen": 0,
+            "cooldown": 2246,
+            "sun": 9265,
+            "front_id": 3749445638,
+            "front_x": 410.20843505859375,
+            "front_freeze": 127
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 900,
+          "tick": 5596,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 8,
+            "unfrozen": 1,
+            "cooldown": 2146,
+            "sun": 9265,
+            "front_id": 3749445638,
+            "front_x": 410.20843505859375,
+            "front_freeze": 27
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 1000,
+          "tick": 5696,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 8,
+            "unfrozen": 7,
+            "cooldown": 2046,
+            "sun": 9265,
+            "front_id": 3749445638,
+            "front_x": 407.04229736328125,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        },
+        {
+          "elapsed": 1100,
+          "tick": 5796,
+          "reason": "pepper_unavailable",
+          "evidence": {
+            "wave": 3,
+            "candidates": 9,
+            "unfrozen": 9,
+            "cooldown": 1946,
+            "sun": 9265,
+            "front_id": 3749445638,
+            "front_x": 401.24676513671875,
+            "front_freeze": 0
+          },
+          "action": null,
+          "wait": 100,
+          "memory_before": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          },
+          "memory_after": {
+            "last_target": null,
+            "last_wave": null,
+            "shots": 0
+          }
+        }
+      ],
+      "continuation": {
+        "session": "f8288a910213416eb9cab5d052caf366",
+        "identity": "e7f3b34b42a74a812ceddc72ce0b76a0224e40f3c5f7891642464720e1956d51",
+        "state_hash": "fc6f6df173646582da9003f571a88ecc8f164bd836d2747f7cb88f351f565732",
+        "tick": 5876,
+        "memory": {
+          "last_target": null,
+          "last_wave": null,
+          "shots": 0
+        },
+        "elapsed": 1180,
+        "due": 1200
+      }
+    }
+  },
+  "selected_action": null,
+  "rationale": null,
+  "call": [
+    "compare",
+    "--plan",
+    "runs/llm02/white.json",
+    "--target",
+    "3749380103",
+    "--at",
+    "1:4696:4702"
+  ],
+  "duration": 1.937
+}

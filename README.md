@@ -1,197 +1,87 @@
-# pvz-agent-lab 设计文档索引
+# pvz-agent-lab 项目框架
 
-状态：设计草稿。以 AvZ Runtime 与在线控制工具为共同底座。人工、LLM、模型 runner、在线搜索与程序综合使用同一套 CLI/SDK；训练和数据集工具消费执行记录。
+实现仓库位于 [AvZ 战斗检查点分支](https://github.com/pvz-agent-lab/avz/tree/feat/live-checkpoints) 和 [pvz-control](https://github.com/pvz-agent-lab/pvz-control)。[判负后同进程恢复](evidence/loss-restore/README.md) 已完成独立副本验收。
 
-项目将实现快速恢复 fork（相对于历史长度近似 O(1)）和重算 fork（相对于历史执行工作量 O(n)）。原生实现归 AvZ，在线后端编排 checkout，loader 解析持久化材料；复杂度不表示功能已实现，也不承诺任意轨迹冷加载为 O(1)。
+2026-12-17 · 工作基线　｜　[近期计划](priority.md)　[冲突筛选](review.md)　[原始资料](sources/README.md)
 
-## 详细架构图
+**先让 LLM 对真实游戏做可重复的战术对照，积累经验与教师数据。** 首先实现 AvZ 可重复推进和同父分支，再接 CLI、SDK、真实记录与战术推演。确定性搜索随后使用这些真实回执做回归。
 
-实线表示调用或控制，虚线表示执行事实、产物或离线数据流。共享后端框表示资源与语义的统一归属，不要求组件全部在同一进程；图中的职责名称不是已经冻结的 API。
+## 两个入口，一个执行系统
 
-```mermaid
-flowchart TB
-    subgraph Users["调用者与工作流"]
-        Human["人工 / 终端 agent"]
-        LLM["LLM<br/>决策、悔棋、生成程序"]
-        Runner["模型 / 策略 runner<br/>输入投影、外部执行状态"]
-        Search["在线搜索<br/>候选选择、探索记忆、预算"]
-        Synth["程序综合<br/>候选修改、评估、交付"]
-        Train["train<br/>模型、优化器、训练配置"]
-        Repl["外部 Python REPL<br/>函数、变量、探索上下文"]
-    end
-    subgraph Frontends["在线控制入口"]
-        CLI["Online CLI<br/>命令、JSON、任务查询"]
-        SDK["Online SDK<br/>持续连接、类型化操作、事件"]
-        Contract["公共控制契约<br/>身份、边界、结果与错误版本"]
-    end
-    subgraph Backend["共享控制后端：同一 session 的权威状态"]
-        Registry["SessionRegistry / WorkerPool<br/>创建、连接、隔离、分配、清理"]
-        Arbiter["ControlArbiter<br/>控制权、串行变更、执行代次"]
-        Branches["BranchRegistry<br/>父边界、tip、ActiveCheckout"]
-        Checkout["CheckoutPlanner / Executor<br/>选材料、恢复 / 重算、目标核对"]
-        Checkpoints["CheckpointManager<br/>capture、pin、预算、release"]
-        Scripts["ScriptService<br/>check、build、load、run、stop"]
-        Tasks["TaskRegistry / RequestJournal<br/>进度、查询、取消、未知结果"]
-        Records["RecordingCoordinator<br/>producer 关联、录制、seal 状态"]
-        Loading["LoaderAdapter<br/>持久化定位、加载任务"]
-        Videos["VideoCoordinator<br/>可选视频与时间轴任务"]
-        Session["Session / IPC<br/>单游戏宿主、通道、实际执行结果"]
-    end
-    subgraph RuntimeLayer["游戏进程：每个 session 独立拥有"]
-        Bridge["AvZ online bridge<br/>稳定边界与请求校验"]
-        NativeSDK["C++ 脚本 SDK<br/>原生策略接口与调度"]
-        Runtime["AvZ Runtime<br/>动作、tick gate、RNG / FP / clock<br/>状态导出、恢复闭包"]
-        Game["原版 PvZ 引擎"]
-    end
-    subgraph Components["领域组件：可组合部署"]
-        Loader["trajectory-loader<br/>材料解析、校验、重放计划、目标核对"]
-        Recorder["trajectory-recorder<br/>公共 S / Frame / BranchRecord<br/>有序事实、完整性、seal"]
-        Video["video-recorder<br/>画面、音频、时间轴"]
-        Toolchain["C++ 编译器 / lint / 注入工具<br/>外部工具链"]
-    end
-    subgraph Offline["持久化与离线处理"]
-        Evidence["封存轨迹与 ArtifactRef<br/>独立于 live handle 的寿命"]
-        Dataset["trajectory-dataset<br/>manifest、索引、分组切分、转换、导出"]
-        Media["视频与 demo 产物"]
-    end
-    Human --> CLI
-    LLM --> CLI
-    LLM --> Repl
-    Repl --> SDK
-    Runner --> SDK
-    Search --> SDK
-    Synth --> SDK
-    Train -->|在线采样| SDK
-    CLI --> Contract
-    SDK --> Contract
-    Contract --> Registry
-    Contract --> Arbiter
-    Contract --> Tasks
-    Arbiter --> Branches
-    Branches --> Checkout
-    Checkout --> Checkpoints
-    Checkout --> Loading
-    Checkout --> Session
-    Arbiter --> Session
-    Arbiter --> Scripts
-    Scripts --> Toolchain
-    Scripts --> Session
-    Registry --> Session
-    Checkpoints --> Session
-    Loading --> Loader
-    Loader -->|内部执行接口| Session
-    Loader -->|读取| Evidence
-    Session --> Bridge
-    Bridge --> Runtime
-    NativeSDK --> Runtime
-    Runtime --> Game
-    Session -. 执行事件 .-> Records
-    Records --> Recorder
-    Contract --> Records
-    Contract --> Videos
-    Videos --> Video
-    Session -. 画面与时间轴 .-> Video
-    Recorder -. 封存 .-> Evidence
-    Video -. 输出 .-> Media
-    Evidence -. 离线读取 .-> Dataset
-```
-
-## 组件职责与状态归属
-
-| 层 / 组件 | 拥有的状态或产物 | 调用与输出 | 生命周期 / 共享约束 |
-|---|---|---|---|
-| CLI | 命令参数与单次调用结果 | 公共控制契约、JSON / 诊断 | 命令退出不关闭长期 session |
-| SDK / REPL | 客户端连接；REPL 变量与函数 | 类型化请求、任务、事件 | REPL 状态不自动随游戏回退 |
-| 会话注册与 worker 池 | session 身份、宿主分配与隔离资源 | 创建、连接、关闭多个游戏宿主 | 多 session 可并行，每个宿主独立 Runtime |
-| 控制权与请求仲裁 | 写拥有者、控制模式、排队请求、代次 | 稳定边界验证、串行变更 | 同 session 多客户端共用权威状态 |
-| 分支引用管理 | 父边界、已确认 tip、活动位置 | 创建引用、查询、提交 checkout 目标 | 创建分支不自动复制游戏或捕获状态 |
-| Checkout 编排 | 恢复计划、执行进度、目标核对 | live restore、artifact 加载、root/history 重算 | 成功后发布活动状态，部分失败阻止继续变更 |
-| Checkpoint 管理 | live 材料引用、pin、预算与兼容范围 | 捕获、释放、缓存驱逐 | 分支存在不保证 checkpoint 仍有效 |
-| 脚本服务 | 源码/构建身份、装载版本、脚本任务 | 编译器 / lint / 注入工具与 Runtime | 编译、装载、运行分别报告 |
-| 任务与请求日志 | 实际进度、结果、错误、保留窗口 | 查询、等待、取消、重连 | 取消请求不等于执行已停止 |
-| 录制协调 / recorder | 流关联 / 公共记录与 seal | Runtime 事实、FrameRef、ArtifactRef | 执行成功、写入成功、封存成功分开 |
-| 加载适配 / loader | 加载任务 / 持久化解析与重放计划 | 显式材料引用、内部执行接口 | 不查询 dataset 筛选策略，不递归 checkout |
-| 视频协调 / video | 可选任务、输出与时间轴 | 画面、音频、媒体产物 | 不承担状态恢复，不自动回滚 |
-| AvZ Runtime / C++ SDK | 游戏内状态、调度、恢复闭包 | 原生动作、受控更新、状态与 receipts | 每个 session 一份，支持范围显式声明 |
-| dataset | manifest、索引、切分与样本 | 离线读取封存记录、输出数据 | 无需游戏或在线服务 |
-| train | 模型、优化器、训练记录 | dataset 与可选在线采样 | 模型 checkpoint 与游戏 checkpoint 分开 |
-| search/synthesis | 候选、探索记忆、评估与程序产物 | SDK 执行实验、dataset 提供历史证据 | 决定搜索方向，不实现 checkout 机制 |
-
-## 数据、训练与程序开发闭环
-
-运行依赖与开发反馈分别绘制，避免把产物生成误读为训练模块直接控制游戏。下图的“在线执行”可使用原生脚本路径或外部 SDK 路径。
+- **LLM 是第一使用者，优先用 CLI**。每次调用 `pvz` 得到结构化结果。退出 CLI 后，会话由常驻服务继续管理。首版不要求人工 GUI。
+- **代码优先用 Python SDK**。搜索器、外部 REPL、评估和采样程序保持连接。程序不会为每个动作启动一次命令行进程。
+- **Daemon 是 pvz-control 的常驻后端**。CLI 和 SDK 使用同一协议、同一份会话与分支状态。原生 C++ 脚本仍可使用 AvZ SDK。
 
 ```mermaid
-flowchart LR
-    Exec["在线执行<br/>控制工具 + Runtime"] -. 实际事实 .-> Record["Recorder<br/>封存轨迹"]
-    Record -.-> Data["Dataset<br/>索引、切分、样本"]
-    Data -. 训练样本 .-> Train["Train"]
-    Train -.-> Model["模型产物"]
-    Model --> Runner["模型 runner"]
-    Runner --> Exec
-    Data -. 示范 / 评估任务 .-> Synth["Synthesis<br/>LLM / 搜索 / 演化"]
-    Synth -.-> Program["候选程序<br/>AvZ 脚本 / 外部策略"]
-    Program --> Exec
-    Record -. 执行证据 .-> Evaluate["候选评估<br/>目标、预算、失败原因"]
-    Evaluate -. 修改反馈 .-> Synth
-    Search["在线搜索<br/>选择分支、保留探索经验"] --> Exec
-    Data -. 起点引用 .-> Search
+flowchart TD
+  subgraph L["Linux 原生"]
+    H["LLM"] --> CLI["pvz CLI"]
+    H --> Tactical["战术查询 · base 与显式干预"]
+    Tactical --> SDK
+    Search["在线搜索 · 两仪"] --> SDK["Python SDK"]
+    Client["外部程序 / REPL / 可选 runner"] --> SDK
+    Env["OpenEnv 适配器"] --> SDK
+    CLI -->|在线请求| D["pvz-control Daemon<br/>会话 · 分支 · 请求 · 任务"]
+    SDK --> D
+    D --> W["pvz-worker-wine<br/>进程 · prefix · IPC"]
+    D -->|加载持久起点| Load["trajectory-loader"]
+    Load -->|重放计划与核对| D
+    D -->|执行事实| Rec["trajectory-recorder"]
+    D -.-> Video["可选录制与视频"]
+    CLI -->|离线命令| Data["trajectory-dataset"]
+    Rec -->|封存轨迹| Data
+    Data --> Train["strategy-train"]
+    Data --> Synth["strategy-synthesis"]
+    Train -->|policy / value| Search
+    Synth -->|候选程序| Client
+  end
+  subgraph G["Wine 中的游戏进程"]
+    A["AvZ Runtime + C++ SDK"] --> P["真实 PvZ"]
+  end
+  W <-->|bridge| A
 ```
 
-## Git 类比与分支执行
+一次搜索从 SDK 请求同一个父边界，在副本中试两套战术。后端负责抵达边界，AvZ 按顺序执行动作并返回实际结果。搜索器比较结果并保留失败经验。若任务要求主局连续向前，只向主局提交已核验的动作前缀，发生偏差就在新的实际边界重新规划。
 
-session 类似 worktree，逻辑分支类似 branch ref，ActiveCheckout 类似 HEAD 与实际工作区的绑定。关键区别是目标必须经过真实恢复或重算才能成为活动状态。
+## 按仓库与职责阅读
 
-```mermaid
-flowchart LR
-    ROOT["Root / 父边界"] --> A["分支 A 引用<br/>已记录后缀 A"]
-    ROOT --> B["分支 B 引用<br/>已记录后缀 B"]
-    A --> TARGET["选择目标分支 / 边界"]
-    B --> TARGET
-    TARGET --> PLAN["材料解析与 checkout 计划"]
-    PLAN --> RESTORE["有效 checkpoint<br/>native_restore"]
-    PLAN --> REPLAY["Root + 有序历史<br/>recompute"]
-    RESTORE --> VERIFY["实际边界与恢复状态核对"]
-    REPLAY --> VERIFY
-    VERIFY --> ACTIVE["Session 的 ActiveCheckout<br/>同一时刻一个活动位置"]
-    MEM["求解器探索记忆<br/>失败方向与搜索树"] -. 保留，不随 checkout 回滚 .-> TARGET
-```
+| 设计页 | 产物和边界 | 首个里程碑 |
+| --- | --- | --- |
+| [avz](repos/avz/README.md) | 已有 fork。游戏线程、原生 SDK、随机状态、时钟、浮点环境和分支原语 | 同父两路互不污染 |
+| [pvz-control](repos/pvz-control/README.md) | 计划单仓。协议、CLI、Python SDK、Daemon、Wine worker、OpenEnv | 一个会话能跨入口交接，旧代次不能写 |
+| [战术推演](repos/tactics/README.md) | SDK 上层的 Agent 工作流与 Python 查询，按 base 对比显式干预 | 真实分支可解释巨人举锤、死亡及阵损 |
+| [在线搜索](repos/search/README.md) | 任务求解。持有树、候选、预算、停止原因和续算材料 | 使用真实回执重排返回顺序，结论不变 |
+| [trajectory-recorder](repos/trajectory-recorder/README.md) | 记录执行事实与父子关系 | 可定位首个分歧边界 |
+| [trajectory-loader](repos/trajectory-loader/README.md) | 从持久材料建立起点并核对重放 | 对照原生恢复和从起点重算 |
+| [trajectory-dataset](repos/trajectory-dataset/README.md) | 离线索引、分组切分、样本转换 | 同根探索分支不跨训练集与测试集 |
+| [strategy-runner](repos/strategy-runner/README.md) | 可选的策略运行与外部状态重建 | 有状态策略回到同一决策上下文 |
+| [strategy-synthesis](repos/strategy-synthesis/README.md) | 开发、比较并交付可复用的程序 | 同一任务集比较两个冻结版本 |
+| [strategy-train](repos/strategy-train/README.md) | 训练、评估并交付模型 | 用历史数据检验价值估计 |
+| [video](repos/video/README.md) | 可选媒体与帧映射 | 回看指定分支和边界 |
 
-分支引用、轨迹事实和恢复材料分别管理；删除引用不自动删除证据，释放 checkpoint 不删除历史。游戏状态没有通用 merge/rebase 操作。详见[对象与分支引用](avz/backend/01_对象与分支引用.md)、[checkout 流程](avz/backend/02_Checkout与恢复编排.md)和[任务与资源生命周期](avz/backend/03_任务记录与资源生命周期.md)。
+主线沿用远端已有的 `avz` 和 `design` 仓库，以及 12 月决议规划的 `pvz-control` 单仓。其他页按职责分组，`search` 与 `video` 是索引名。无需为每一行创建仓库、服务或进程。
 
-## 阅读顺序
+## 四件容易混淆的事
 
-1. [系统分层与模块边界](01_系统分层与模块边界.md)
-2. [AvZ Runtime 与在线控制工具目录](avz/README.md)：Runtime、原生 SDK、CLI、在线 SDK/REPL、共享后端与内部 session。
-3. [状态轨迹录制](04_状态轨迹录制_trajectory-recorder.md)
-4. [轨迹加载与执行支路](05_轨迹加载与执行支路_trajectory-loader.md)
-5. [视频与演示录制](06_视频与演示录制_video-recorder.md)
-6. [可选模型与 LLM runner](07_模型交互与动作循环_agent-loop.md)
-7. [轨迹数据集离线管理](08_轨迹数据集管理_trajectory-dataset.md)
-8. [训练方案与配置](09_训练方案与配置_train.md)
-9. [搜索与程序综合](10_搜索与程序综合_search-synthesis.md)
+| 问题 | 取决于什么 | 负责方 |
+| --- | --- | --- |
+| 能否回到游戏中的某一步 | 可恢复材料，或可重建的起点加有序输入 | AvZ、Daemon，按需使用 loader |
+| 回退后策略是否还会做相同的事 | 规则版本、队列、计数器和其他影响下一步的程序状态 | 策略宿主或 runner |
+| 搜索中断后能否继续原计算 | 搜索前沿、探索经验、随机流、归并位置和剩余预算 | 搜索器 |
+| 历史执行能否复核 | 原始边界、实际动作、回执和状态对照 | recorder 与 loader |
 
-## 组件索引
+游戏 checkout 可保留探索记忆。保存游戏无需等待搜索批次。模型权重与优化器另由训练工具管理。
 
-| 文档 / 组件 | 关注内容 |
-|---|---|
-| [AvZ Runtime / 原生脚本 SDK](avz/01_Runtime与原生脚本SDK.md) | 游戏内动作、调度、确定性、原生状态导出与恢复 |
-| [在线 CLI](avz/02_在线CLI.md) | 终端命令、结构化结果、脚本工具链与任务入口 |
-| [在线 SDK / REPL](avz/03_在线SDK与REPL.md) | 可编程客户端、外部解释器和状态边界 |
-| [共享控制后端](avz/04_共享控制后端.md) | session、branch/checkout、checkpoint、脚本任务及组件集成 |
-| [内部 session](avz/05_session与执行契约.md) | 物理宿主、IPC、资源、执行代次与单动作契约 |
-| trajectory-recorder | 公共记录 schema、执行事实、证据与封存 |
-| trajectory-loader | 持久化解析、重放计划、目标核对与转换成本 |
-| video-recorder | 可选视频、音频与时间轴 |
-| 可选 runner | 模型、LLM 与工具交互 |
-| trajectory-dataset | 离线索引、切分、转换与导出 |
-| train | 模型开发与训练产物 |
-| search/synthesis | 在线求解、程序开发、候选评估与交付 |
+## 当前证据与决策等级
 
-## 变更与交付
+**可执行策略与实操**　[LLM 的窗口对照与复算](evidence/llm-20261217/README.md) 给出状态驱动的基准、两个分支的独立记忆和两条实际路线。近期验收以此页为准，之前报告保留当时的能力范围。
 
-[CHANGELOG](CHANGELOG.md)记录架构变更、历史命名与文档路径迁移。[交付顺序与约束](交付顺序与约束.md)维护实现顺序。验收、testbench、负例与运行证据在相应 issue 中维护。
+**本机在线控制**　[首次 CLI/SDK 验收](evidence/control-20261217/README.md) 已贯通隔离副本与常驻后端。LLM 可以用 `pvz compare` 直接比较显式轨道与干预。
 
-## 文档组织约定
+**本机首项实现**　[AvZ 独立副本验收](evidence/avz-20261217/README.md) 已通过两组固定场景。可以用离线查询比较第 2 路同一只白眼在 base 与小喷干预下的后续状态。下方旧报告描述的是此前的实验链路。
 
-总览与独立职责文档保留根目录编号；AvZ 原生能力与在线工具文档放在 `avz/`，目录内编号表达阅读顺序。目录与文档划分不强制独立仓库或同进程部署；原生 SDK 与 Runtime 属于同一 AvZ fork。README 维护统一索引，正文描述当前目标架构，历史变化集中在 CHANGELOG。
+**已核对的证据**包括 [Linux 短程控制](sources/workspace/headless-exploration/issue-8-headless-pvz/REPORT.md)、[CLI 与 SDK 共享会话探针](sources/workspace/headless-exploration/issue-8-headless-pvz/transport-study/issue-log-5.md) 和 [本地两仪历史记录](repos/search/evidence.md)。各自的版本、终点与验收范围独立。
+
+**沿用的设计**以 [12 月决议](sources/workspace/NAMING-AND-DECISIONS.md) 和本次明确的入口分工为准。10 月文档补全动作、分支和记录语义。Linux 实验中严格确定性、精确步进和 checkpoint 能力标志仍为 false。
+
+**本次建议**为分层搜索的具体执行规则、模块目录、里程碑及裁剪顺序。分层方向已确认，具体数值和实现仍可调整。[从这里开始推进](priority.md)。

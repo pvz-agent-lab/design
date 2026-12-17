@@ -1,0 +1,16 @@
+{
+  "verified_native_events": 54,
+  "session_id": "0d70721c2261440a948272562c735f0e",
+  "final_boundary": {
+    "generation": 13,
+    "phase": "fight",
+    "session_id": "0d70721c2261440a948272562c735f0e",
+    "state_version": 0,
+    "tick": 1101
+  },
+  "reported_P0_comparisons": {
+    "prefix": 1101,
+    "A": 2703,
+    "B": 2704
+  }
+}

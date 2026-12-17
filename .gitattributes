@@ -1,0 +1,4 @@
+* text=auto eol=lf
+sources/online-control/** -text
+sources/workspace/** -text
+sources/avz/** -text

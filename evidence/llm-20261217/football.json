@@ -1,0 +1,601 @@
+{
+  "protocol": "pvz-control.v1",
+  "ok": true,
+  "session_id": "16c82c2251704207bab5fa5970980c22",
+  "at": "13:3501:0",
+  "returned_to_parent": true,
+  "observation_now": {
+    "wave": 2,
+    "sun": 9790,
+    "refresh": 2469,
+    "tick": 3501,
+    "giants": [
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 5980,
+        "id": 3749576708,
+        "lane": 5,
+        "state": 0,
+        "type": 32,
+        "x": 659.487548828125
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2980,
+        "id": 3749445638,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 612.3497924804688
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2680,
+        "id": 3749380103,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 548.8713989257812
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 1180,
+        "id": 3750166543,
+        "lane": 6,
+        "state": 0,
+        "type": 23,
+        "x": 511.52178955078125
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2880,
+        "id": 3750428691,
+        "lane": 5,
+        "state": 0,
+        "type": 23,
+        "x": 593.4013061523438
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 5980,
+        "id": 3750690839,
+        "lane": 2,
+        "state": 0,
+        "type": 32,
+        "x": 645.19970703125
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2680,
+        "id": 3751739431,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 536.96826171875
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 1180,
+        "id": 3751870505,
+        "lane": 6,
+        "state": 0,
+        "type": 23,
+        "x": 528.3206787109375
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2980,
+        "id": 3752132653,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 609.9961547851562
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 2980,
+        "id": 3752329264,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 640.4075317382812
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 6000,
+        "id": 3753639993,
+        "lane": 5,
+        "state": 0,
+        "type": 32,
+        "x": 796.4532470703125
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 6000,
+        "id": 3753967678,
+        "lane": 1,
+        "state": 0,
+        "type": 32,
+        "x": 795.4217529296875
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3754295363,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 790.89990234375
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 6000,
+        "id": 3755409492,
+        "lane": 2,
+        "state": 0,
+        "type": 32,
+        "x": 796.0308837890625
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3755475029,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 796.8843383789062
+      }
+    ]
+  },
+  "teacher_futures": {
+    "parent": {
+      "generation": 10,
+      "phase": "fight",
+      "session_id": "16c82c2251704207bab5fa5970980c22",
+      "state_version": 0,
+      "tick": 3501
+    },
+    "parent_hash": "317c7f7cfb0390cad28b5f5ee0543cb657c5c2304a40e6d480a38ee598591953",
+    "plan": {
+      "base": [
+        {
+          "at": 0,
+          "col": 3,
+          "op": "plant",
+          "row": 5,
+          "slot": 4
+        }
+      ],
+      "horizon": 490,
+      "intervention": [
+        {
+          "at": 0,
+          "col": 3,
+          "op": "plant",
+          "row": 1,
+          "slot": 10
+        }
+      ],
+      "version": "rescue-w2"
+    },
+    "plan_hash": "bf4c590b9cd6fd02b56ff097aaa221300eee23dd7e718b13f7ba051e2d2edfc7",
+    "A": {
+      "branch": "b10",
+      "events": [
+        {
+          "op": "commit.plant",
+          "params": {
+            "col": 3,
+            "row": 5,
+            "slot": 4
+          },
+          "at": "11:3501:1",
+          "request_id": "45b057880e654d8ea0d36edfa34e0c0e",
+          "trace_sha256": "cbda25181e2a88ed41f0ab0307c5aa1a8b6400e1210d927fa33e5ed02e8cac6d"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 490
+          },
+          "at": "11:3991:491",
+          "request_id": "7f5eddbbbcfd4222aafdfcc9f3f7225e",
+          "trace_sha256": "914bc2b176f7c18fdca7d2ce52e6f1888cc0aa4e237babf989c075d6703e8c33"
+        }
+      ],
+      "end_tick": 3991,
+      "end_lanes": {
+        "1": {
+          "橄榄": [
+            77,
+            5
+          ],
+          "气球": [
+            126,
+            2
+          ],
+          "路障": [
+            425,
+            3
+          ],
+          "铁桶": [
+            437,
+            5
+          ],
+          "扶梯": [
+            498,
+            1
+          ],
+          "白眼": [
+            547,
+            3
+          ],
+          "普僵": [
+            699,
+            1
+          ],
+          "红眼": [
+            727,
+            1
+          ]
+        },
+        "2": {
+          "路障": [
+            404,
+            4
+          ],
+          "跳跳": [
+            428,
+            3
+          ],
+          "铁桶": [
+            441,
+            5
+          ],
+          "白眼": [
+            467,
+            4
+          ],
+          "扶梯": [
+            491,
+            2
+          ],
+          "橄榄": [
+            535,
+            1
+          ],
+          "气球": [
+            547,
+            1
+          ],
+          "红眼": [
+            578,
+            2
+          ]
+        },
+        "3": {
+          "潜水": [
+            599,
+            5
+          ]
+        },
+        "4": {
+          "潜水": [
+            611,
+            5
+          ]
+        },
+        "5": {
+          "气球": [
+            289,
+            4
+          ],
+          "铁桶": [
+            412,
+            3
+          ],
+          "跳跳": [
+            438,
+            2
+          ],
+          "扶梯": [
+            500,
+            1
+          ],
+          "橄榄": [
+            520,
+            1
+          ],
+          "白眼": [
+            529,
+            1
+          ],
+          "红眼": [
+            595,
+            2
+          ],
+          "路障": [
+            644,
+            1
+          ]
+        },
+        "6": {
+          "跳跳": [
+            430,
+            1
+          ],
+          "白眼": [
+            436,
+            2
+          ],
+          "扶梯": [
+            490,
+            1
+          ],
+          "气球": [
+            526,
+            1
+          ],
+          "铁桶": [
+            659,
+            6
+          ]
+        }
+      },
+      "end_cd": {
+        "1-冰": 2291,
+        "2-模仿(未开放)": 0,
+        "3-核": 0,
+        "4-樱": 4511,
+        "5-椒": 3751,
+        "6-南瓜": 0,
+        "7-荷叶": 0,
+        "8-小喷": 0,
+        "9-三叶": 0,
+        "10-窝瓜": 0
+      },
+      "end_hash": "66f390fd36cdbee797cbdc195ab741820be69d32a2a72b568395235d88200acc",
+      "end_wave": 2,
+      "end_sun": 9640,
+      "core_and_shell_damage": [],
+      "target": {
+        "id": 3750166543,
+        "last_hp": 1180,
+        "outcome": "alive_at_horizon",
+        "first_hammer_tick": null,
+        "first_death_state_tick": null,
+        "first_missing_tick": null,
+        "damage_source": null,
+        "gloom_shot_events": null
+      }
+    },
+    "B": {
+      "branch": "b11",
+      "events": [
+        {
+          "op": "commit.plant",
+          "params": {
+            "col": 3,
+            "row": 5,
+            "slot": 4
+          },
+          "at": "12:3501:1",
+          "request_id": "4f911b25b2784e9da21fee9ee9d14095",
+          "trace_sha256": "cbda25181e2a88ed41f0ab0307c5aa1a8b6400e1210d927fa33e5ed02e8cac6d"
+        },
+        {
+          "op": "commit.plant",
+          "params": {
+            "col": 3,
+            "row": 1,
+            "slot": 10
+          },
+          "at": "12:3501:2",
+          "request_id": "89ae35effc0641f78dca1c3152aaddc6",
+          "trace_sha256": "646c8a4f48623c34c57b263e4f4fa444dc69d7c0c859af36a4bc5e4e506ea196"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 490
+          },
+          "at": "12:3991:492",
+          "request_id": "8581f93c55d84e41b159dfe0ec578ae8",
+          "trace_sha256": "9ff8ff29997fd9deb7304c28b3b282b81e4aec7ae70010593e7d97f763f910a2"
+        }
+      ],
+      "end_tick": 3991,
+      "end_lanes": {
+        "1": {
+          "气球": [
+            126,
+            2
+          ],
+          "路障": [
+            425,
+            3
+          ],
+          "铁桶": [
+            437,
+            5
+          ],
+          "扶梯": [
+            498,
+            1
+          ],
+          "白眼": [
+            547,
+            3
+          ],
+          "橄榄": [
+            555,
+            1
+          ],
+          "普僵": [
+            699,
+            1
+          ],
+          "红眼": [
+            727,
+            1
+          ]
+        },
+        "2": {
+          "路障": [
+            404,
+            4
+          ],
+          "跳跳": [
+            428,
+            3
+          ],
+          "铁桶": [
+            441,
+            5
+          ],
+          "白眼": [
+            467,
+            4
+          ],
+          "扶梯": [
+            491,
+            2
+          ],
+          "橄榄": [
+            535,
+            1
+          ],
+          "气球": [
+            547,
+            1
+          ],
+          "红眼": [
+            578,
+            2
+          ]
+        },
+        "3": {
+          "潜水": [
+            599,
+            5
+          ]
+        },
+        "4": {
+          "潜水": [
+            611,
+            5
+          ]
+        },
+        "5": {
+          "气球": [
+            289,
+            4
+          ],
+          "铁桶": [
+            412,
+            3
+          ],
+          "跳跳": [
+            438,
+            2
+          ],
+          "扶梯": [
+            500,
+            1
+          ],
+          "橄榄": [
+            520,
+            1
+          ],
+          "白眼": [
+            529,
+            1
+          ],
+          "红眼": [
+            595,
+            2
+          ],
+          "路障": [
+            644,
+            1
+          ]
+        },
+        "6": {
+          "跳跳": [
+            430,
+            1
+          ],
+          "白眼": [
+            436,
+            2
+          ],
+          "扶梯": [
+            490,
+            1
+          ],
+          "气球": [
+            526,
+            1
+          ],
+          "铁桶": [
+            659,
+            6
+          ]
+        }
+      },
+      "end_cd": {
+        "1-冰": 2291,
+        "2-模仿(未开放)": 0,
+        "3-核": 0,
+        "4-樱": 4511,
+        "5-椒": 3751,
+        "6-南瓜": 0,
+        "7-荷叶": 0,
+        "8-小喷": 0,
+        "9-三叶": 0,
+        "10-窝瓜": 2511
+      },
+      "end_hash": "8f5b1ffc809a8a5079531ade5093253326514cafcaf5e3a96247b741f0f2284b",
+      "end_wave": 2,
+      "end_sun": 9590,
+      "core_and_shell_damage": [],
+      "target": {
+        "id": 3750166543,
+        "last_hp": 1180,
+        "outcome": "alive_at_horizon",
+        "first_hammer_tick": null,
+        "first_death_state_tick": null,
+        "first_missing_tick": null,
+        "damage_source": null,
+        "gloom_shot_events": null
+      }
+    }
+  },
+  "selected_action": null,
+  "rationale": null,
+  "call": [
+    "compare",
+    "--plan",
+    "runs/llm01/ash.json",
+    "--target",
+    "3750166543",
+    "--at",
+    "10:3501:0"
+  ],
+  "duration": 0.88
+}

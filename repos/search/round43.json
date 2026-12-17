@@ -1,0 +1,161 @@
+{
+  "title": "雾夜两仪第 43 轮 · 历史记录离线统计",
+  "as_of": "2026-12-17",
+  "source_base": "wsl-wine-pvz",
+  "filter": {
+    "request": "46",
+    "round": "42"
+  },
+  "path_key": [
+    "in-file parent.actions (wave=0)",
+    "child.actions (wave=1)"
+  ],
+  "inputs": [
+    {
+      "path": "work/live-0/before-auto-46-1797325980.csv",
+      "sha256": "7b9b6d7cbfc8a7a7e23d4ae3a7c558b2165e0045ad3fcb27d5c17861507bb2f8",
+      "bytes": 802539,
+      "preparation": 2053,
+      "wave1": 2908,
+      "steps": 1354409,
+      "new_action_pairs": 40,
+      "cumulative_action_pairs": 40
+    },
+    {
+      "path": "work/live-0/before-auto-46-1797326031.csv",
+      "sha256": "30141edac5b32c4e7595b55b8cd49d71ebdfce4ad7a497d61819341ba1aff112",
+      "bytes": 969561,
+      "preparation": 3190,
+      "wave1": 4322,
+      "steps": 2096302,
+      "new_action_pairs": 10,
+      "cumulative_action_pairs": 50
+    },
+    {
+      "path": "work/live-0/before-auto-46-1797326098.csv",
+      "sha256": "d74c2297b6281b31ea6cdd0bf3b1199b9443ceaa9e2b9b348172e5f3d478c4e1",
+      "bytes": 1266232,
+      "preparation": 4197,
+      "wave1": 5631,
+      "steps": 2767736,
+      "new_action_pairs": 8,
+      "cumulative_action_pairs": 58
+    },
+    {
+      "path": "work/live-0/before-auto-46-1797326191.csv",
+      "sha256": "96d1cba6f432597aa0951fb9a7ddbf2020f8d7dfa47c5041770a3ad71da3945e",
+      "bytes": 1766054,
+      "preparation": 5876,
+      "wave1": 7803,
+      "steps": 3871832,
+      "new_action_pairs": 4,
+      "cumulative_action_pairs": 62
+    },
+    {
+      "path": "work/live-0/before-auto-46-1797326225.csv",
+      "sha256": "a8f2a76255779d1a2a3851f3b88038b0b15632f278f693fe5bcfd9e4096543a4",
+      "bytes": 643980,
+      "preparation": 2075,
+      "wave1": 2914,
+      "steps": 1376238,
+      "new_action_pairs": 1,
+      "cumulative_action_pairs": 63
+    },
+    {
+      "path": "work/live-0/before-auto-46-1797326277.csv",
+      "sha256": "6f3e1bf0ec620eb8423ed6de059273a17779a6fa5bef7777dd0309fc5fcb75c1",
+      "bytes": 968921,
+      "preparation": 3173,
+      "wave1": 4346,
+      "steps": 2097668,
+      "new_action_pairs": 5,
+      "cumulative_action_pairs": 68
+    },
+    {
+      "path": "work/live-0/before-auto-46-1797326343.csv",
+      "sha256": "e4a5d0c053aadf84c82037f1d390adcfd82629fe9211ce4d43994b468035678b",
+      "bytes": 1265062,
+      "preparation": 4193,
+      "wave1": 5636,
+      "steps": 2766795,
+      "new_action_pairs": 2,
+      "cumulative_action_pairs": 70
+    },
+    {
+      "path": "work/live-0/before-auto-46-1797326436.csv",
+      "sha256": "d90a4685f864890a5901fdce962a9a78a93f0be80b70585a5b156297a5ea4f79",
+      "bytes": 1763842,
+      "preparation": 5904,
+      "wave1": 7775,
+      "steps": 3888118,
+      "new_action_pairs": 5,
+      "cumulative_action_pairs": 75
+    },
+    {
+      "path": "outputs/LiangYiVerified/stop/interrupted-search.csv",
+      "sha256": "1e996fd6047508a530950739f011e371012f97ca48cdadd2a30a207016ab9d9e",
+      "bytes": 316833,
+      "preparation": 944,
+      "wave1": 1498,
+      "steps": 630486,
+      "new_action_pairs": 6,
+      "cumulative_action_pairs": 81
+    }
+  ],
+  "reference": [
+    {
+      "path": "work/stop-record/data0",
+      "sha256": "98a2d034a615a2164d27535e2ac9d7d5552c35e68b5bab43a24c70473c5d150c",
+      "bytes": 482580
+    },
+    {
+      "path": "outputs/LiangYiVerified/stop/root",
+      "sha256": "44744491da47b8eb640855bd59f871157825767ead10de1f73b4e8606f9b3e06",
+      "bytes": 23
+    },
+    {
+      "path": "outputs/LiangYiVerified/stop/run.log",
+      "sha256": "b0a2d6fba6e98275fe5244b6f2ce4c29032952efe1b8911afd46bf9fcdf21dea",
+      "bytes": 265555
+    },
+    {
+      "path": "outputs/LiangYiVerified/predict/v28/post.py",
+      "sha256": "3481164ac085307ecde776740f47e8a71deaaec5f49f071dcc57c63f10127cde",
+      "bytes": 14020
+    },
+    {
+      "path": "outputs/LiangYiVerified/predict/v28/future.h",
+      "sha256": "808f298a38db9d3faad0e6c8a92bf41992f6c458b4ab82a90a3985a7011e1bc1",
+      "bytes": 9122
+    },
+    {
+      "path": "outputs/LiangYiVerified/predict/v28/health.h",
+      "sha256": "c1331f1acbf8acb347a35aa9255d7e42ad8a636529eca38c5152925d289614f4",
+      "bytes": 4204
+    },
+    {
+      "path": "outputs/LiangYiVerified/predict/v28/restore.h",
+      "sha256": "84bb80f5ea514b2518fd3e88725cfdd21d1be969e70abb3122e440e8f365d8fc",
+      "bytes": 850
+    }
+  ],
+  "total": {
+    "rows": 74438,
+    "preparation": 31605,
+    "wave1": 42833,
+    "wave1_results": {
+      "152": 42833
+    },
+    "steps": 20849584,
+    "wave1_steps": 1918189,
+    "wave1_length_histogram": {
+      "45": 29862,
+      "38": 10221,
+      "44": 1277,
+      "109": 985,
+      "46": 488
+    },
+    "action_pairs": 81,
+    "pairs_with_multiple_result_step_outcome_triples": 0
+  }
+}

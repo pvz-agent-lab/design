@@ -1,0 +1,231 @@
+{
+  "verification": {
+    "status": "matched",
+    "seed": 1773310299,
+    "prefix": 1100,
+    "horizon": 2700,
+    "base": {
+      "version": "ice-doom-v2",
+      "actions": [
+        {
+          "event": "ice_1_4",
+          "at": 200
+        },
+        {
+          "event": "doom_5_5",
+          "at": 700
+        }
+      ]
+    },
+    "B": {
+      "action": "puff",
+      "row": 5,
+      "column": 7,
+      "at": 0
+    },
+    "wave_table_sha256": "d0a96e130261f1dffd4d1ab0d36e79bbf703a2ded2b218f3eb98c66a0bacbd95",
+    "compared_boundaries": 11915,
+    "raw_fp_counts": {
+      "ABA": {
+        "prefix/0/0": 1,
+        "advance/32/32": 9200,
+        "pass/0/0": 3,
+        "plant/32/32": 7
+      },
+      "BAB": {
+        "prefix/0/0": 1,
+        "advance/32/32": 9200,
+        "pass/0/0": 3,
+        "plant/32/32": 8
+      }
+    },
+    "traces": {
+      "prefix": {
+        "boundaries_per_trace": 1101,
+        "copies": 2,
+        "first_tick": 1,
+        "last_tick": 1101,
+        "first_wave": 0,
+        "last_wave": 1,
+        "last_sun": 9990,
+        "last_zombies": 50,
+        "last_plants": 26
+      },
+      "A": {
+        "boundaries_per_trace": 2703,
+        "copies": 3,
+        "first_tick": 1101,
+        "last_tick": 3801,
+        "first_wave": 1,
+        "last_wave": 2,
+        "last_sun": 9790,
+        "last_zombies": 77,
+        "last_plants": 26
+      },
+      "B": {
+        "boundaries_per_trace": 2704,
+        "copies": 3,
+        "first_tick": 1101,
+        "last_tick": 3801,
+        "first_wave": 1,
+        "last_wave": 2,
+        "last_sun": 9790,
+        "last_zombies": 78,
+        "last_plants": 26
+      }
+    },
+    "sha256": {
+      "ABA/prefix.jsonl": "b45d8de742525ef8746b635dc60150378d01b05628d8501231c785ffedd063db",
+      "BAB/prefix.jsonl": "b45d8de742525ef8746b635dc60150378d01b05628d8501231c785ffedd063db",
+      "ABA/0-A.jsonl": "89c19791e8961ed88d46f089e14276b03cf67b3ff6148ae30ae7b1de112cdb82",
+      "ABA/2-A.jsonl": "89c19791e8961ed88d46f089e14276b03cf67b3ff6148ae30ae7b1de112cdb82",
+      "BAB/1-A.jsonl": "89c19791e8961ed88d46f089e14276b03cf67b3ff6148ae30ae7b1de112cdb82",
+      "BAB/0-B.jsonl": "5ecd1e675bdc824e6afcdbad197b249b5a71466656d4a4f5ef490da43c48716e",
+      "ABA/1-B.jsonl": "5ecd1e675bdc824e6afcdbad197b249b5a71466656d4a4f5ef490da43c48716e",
+      "BAB/2-B.jsonl": "5ecd1e675bdc824e6afcdbad197b249b5a71466656d4a4f5ef490da43c48716e"
+    },
+    "board_bytes": [
+      364468,
+      364468
+    ],
+    "capture_us": [
+      1175,
+      1381
+    ],
+    "restore_us": [
+      818,
+      971,
+      892,
+      1030
+    ],
+    "median_restore_us": 931.5,
+    "scope": "EN 1051, controlled board updates, recorded projection only"
+  },
+  "independent_repeat": "cross07",
+  "repeat_hashes_matched": true,
+  "run": {
+    "seed": 1773310299,
+    "prefix": 1100,
+    "horizon": 2700,
+    "profile": "952094b4692b32b00430ced621b76271753cbec731d6d395c812046551f7120e",
+    "image": "sha256:eb9818abc9ca8a512c53f473dabffeb66408ee078cf0027772e1b477aafc9123",
+    "base": {
+      "version": "ice-doom-v2",
+      "actions": [
+        {
+          "event": "ice_1_4",
+          "at": 200
+        },
+        {
+          "event": "doom_5_5",
+          "at": 700
+        }
+      ]
+    },
+    "fp_profile": "masked-clear-v1",
+    "B": {
+      "action": "puff",
+      "row": 5,
+      "column": 7,
+      "at": 0
+    },
+    "git_base": "e266e18aa447b2732113ff994aa81f32b70d2214",
+    "sources": {
+      "inc/avz.h": "da94fca7bc2ca7da269dbeb390752927db306fb6b0afd1d21e8fb02ea0606ad1",
+      "inc/avz_asm.h": "987fd4c533f0b9da0fe41285aa5d526dd74c563e38705d050592d5b2f524fc9b",
+      "inc/avz_branch.h": "e4c457a83655fc61c15100b9b11907441422ea9421c6095d0606eec39af7671f",
+      "inc/avz_card.h": "a6d835bef8ee737813e11e32c4572edde13a1609674fb26d8c2acdd09b097c25",
+      "inc/avz_click.h": "85f5188da3bda0015f81887a6dada2d8b27206d44ef654c0d3e6cec4d9a4bc8a",
+      "inc/avz_cob_manager.h": "1fcb4516107d2bcf99322dd73c6faa9d3644329d39e8e809428ac7b0e09cad39",
+      "inc/avz_connector.h": "47210f1bab5bd0fd03a9bf7c84f1575c1e44a61654abd88a32f80013996d3755",
+      "inc/avz_coroutine.h": "72255542c3b1d5f5623ee743236388f75c501125f3a8ec00c3ac6b91a948049d",
+      "inc/avz_exception.h": "bb9a8a6643ea555f58c101ac27c89d630f17aa121c86c0d1138a34b128b4c15a",
+      "inc/avz_game_controllor.h": "ce56fa69cd9bf80f280e01623eb7605f87cf1cc7209f21a293b4978085ef0007",
+      "inc/avz_global.h": "ef5eb2aacac4d494d6308ae476acf00c403f01ef33ba41b71e7e99737b20dded",
+      "inc/avz_iterator.h": "05855f0ceacfe6d54d8574310c102182d70381aed2da328a545e6f3ff5cdb392",
+      "inc/avz_logger.h": "b415ddfbfdfed8ea3fdc55655f4eb653d7d1229d8281470b85b4ee95e2b8360d",
+      "inc/avz_memory.h": "87e99e9b51b649e4c9461edaa2c0bb69319b5613354d87323c714ff9d9168935",
+      "inc/avz_painter.h": "8ac927b166f2f3ace21f6865b2cef000fbd85b3e24b870aa8c67562a18b84fc6",
+      "inc/avz_pvz_struct.h": "32ed94aad763cab44e083f17df8a21f7e4821337e00def5387c41b7fe75bdbcf",
+      "inc/avz_replay.h": "1444c3545fc44b605277b62b588467a3e76c9a6d63a2fd6df0da2fc42cb2d8d7",
+      "inc/avz_rng.h": "1fc1ae2f4845fba16d70a28eb71c256b708cc26aace153c196f46aacb4c0b0dd",
+      "inc/avz_script.h": "916409c33f4f6f19acca1d86309158755c4bbf40e065104373d63c3c441bb3a2",
+      "inc/avz_seh.h": "e0094ca7f0d3a2733d994f0abed4e1e74f1f5d3463b729d8a20f4fac3d353d21",
+      "inc/avz_smart.h": "6fac6ec30fe58bef52ee092f96df0c3a43fc98d17363449ac64ec6dbf303cc2a",
+      "inc/avz_state_hook.h": "7ba9da4319f610f005056d6659e912ace23f06bdb2e8a57421b53a813601416e",
+      "inc/avz_tick_runner.h": "1e73f9013f48e8b4ba273abbde8d03001fa0ed028196340db8267f9cd8106365",
+      "inc/avz_time_queue.h": "d07c25b1170ea25e135736e580d12820a9b7542f94a44f566b08c4157e793427",
+      "inc/avz_timeline.h": "00a681550218deb22ee7401d9d3b8d88b6e6b0816ff9983bb6289f490e13f9aa",
+      "inc/avz_types.h": "c247ef1da9835213872716f77f836246cd7d9184341ebba9869b64cd2ed67de0",
+      "inc/libavz.h": "0c2920372151bfe2a412623791ae55fee6ce64f6cce746f75cffa0618592ad88",
+      "src/avz_asm.cpp": "ed58f8219ec8829eadb1127af26421c625c4688af6022330b69d69f28d68b70d",
+      "src/avz_branch.cpp": "93c94ffa8732c8f18b2082ff0616fffddde80be19c34ae5fa8c0b03abb1a93ae",
+      "src/avz_card.cpp": "d377619432d1c1a5bd060d851a3be4f46bc0768094bb2a401fbfcc67a84ff1d0",
+      "src/avz_click.cpp": "40f627e5eaddcfbcb948e9fb50230088d87d71c60c74d31832a28e0d50a00916",
+      "src/avz_cob_manager.cpp": "f985ac3366d815a3cdd9268a09e8a6d7134f396c62ab68cd130f440ee8185a21",
+      "src/avz_connector.cpp": "5d6553641260d225f12bad8c1678830cc4a64a81d566397efe7e0f6013a085fa",
+      "src/avz_coroutine.cpp": "8840adfd08b113828b4485a6e89120d96c77e1cb96ac68127860198b4b025cfb",
+      "src/avz_game_controllor.cpp": "cd53b78ce1588b2fa384cbc2177d51f2080e92b98a9e35dae4e665c32b590bde",
+      "src/avz_global.cpp": "805f3af90d459b7c0136cd00235b801296021a689335d895a972ba141f38e1b6",
+      "src/avz_hook.cpp": "2376e147e671b6ef8dbbae33811b654f92e29c7f18c4d9989d394cd4c5537134",
+      "src/avz_logger.cpp": "69900d626d2ea49ff5f5243e972642a80685b4d4a4135b963da3430b2d575dec",
+      "src/avz_memory.cpp": "14b592f89ecb1452251b809c106b8cc0bd808fd92780003f656891ecd552edc2",
+      "src/avz_painter.cpp": "da4c1f8688b1a58e046ecfd53cd8c6c3baccb26119e85c086c7b62a2faef477b",
+      "src/avz_replay.cpp": "fcd1dd1a7e88681584ebb70be0b20144ac5a2b1f64337b66d056d0bb03892bcc",
+      "src/avz_rng.cpp": "d01f5a5f89039bba8edf7d545c11f9bd7403ccdc04c23ae163f144a8f1eabcb1",
+      "src/avz_script.cpp": "9457a13e056aa785d8efb5de8616a19c04107b75d60c9607eea9b778d8134d7b",
+      "src/avz_seh.cpp": "da33a934ba8f769145fe574b211f21dda5db6db0329ce234574adac01e6e4d03",
+      "src/avz_smart.cpp": "d863a802196acc25e026c8bbcf2aa78c97d1d0686fb1ee03a977a233c72bc0fe",
+      "src/avz_state_hook.cpp": "f89173b087cc6c20faf396b5b1273b6fd9b16842ae289c89e4ad213be0102a09",
+      "src/avz_tick_runner.cpp": "c843b302a67350fb46c78444ab370cda1821df217cfc3df22fd7f71e31dc7584",
+      "src/avz_time_queue.cpp": "1fa8973ee8081687a9d602c85d6a66e8a6764dc0257aaf0f10200538f80c6296",
+      "tests/avz_fork_selfcheck.cpp": "e1bbed7d41e07e9c716cec3d9f5c033105d338f1c34306d8488c7944030eb8db",
+      "tests/branch/build.sh": "3d12a53a4abb2c6be468b788b4192181d65d8345e4b955df485ec4c41ef54289",
+      "tests/branch/probe.cpp": "3092905a6c049d9470da57798b480bb49568400929d8fcda3b01b9fbf54d9641",
+      "tests/branch/run.py": "756e03fc39241216a1b7b5d09890a23adb12cd8e27a897bd8ce1c2ef9b825acc",
+      "tests/branch/test_verify.py": "aee43fd8dcca07016408133b1bbbf715a109a5fcd58e40440633ed1f5f02c4b4",
+      "tests/branch/verify.py": "c4223b2ec2bc561540c3e6c5d90e22d7a9ed141e361c958d7126b61b7de408b3",
+      "tests/branch/worker.sh": "95698524146958daeab1ff7d68bf63cd5a91e225bd136f13a83cb76950175432",
+      "tools/injector/src/injector.cpp": "07dd59b595b616aa89aa0180b0d61a2df83331d1f4444f847fd895a52d1e4b4a",
+      "tools/injector/src/injector.h": "9929350aadb68dfeff71dd995ca04f3953fac791e01d558148e8c9af34ab4975",
+      "tools/injector/src/main.cpp": "dc335d94a9100fc3b3a9d1df4917ee0993ef8a68101199995a491b5ac1d094a8"
+    },
+    "binaries": {
+      "injector.exe": "07a945d5a18c7daa72bf4f1e82b1e42afe8e9981469b08e5179fd87e28f829c7",
+      "libavz.dll": "b4c854e6aa7612377534f587c4999f032e92e2ba202d64f33ba7c84d84620bdf",
+      "selfcheck.exe": "7b2d49827ceaa9f42d7142e6421fc1f956d6b32b0eee0f116b580319ef9e630e"
+    }
+  },
+  "probe_logs": {
+    "ABA": [
+      "layout ok 1773310299 1100 2700 ABA",
+      "base ice-doom-v2",
+      "UI 0",
+      "UI 1",
+      "UI 2",
+      "UI 3",
+      "capture 364468 1175",
+      "branch A 0 2700",
+      "restore 1 818",
+      "branch B 1 2700",
+      "restore 2 971",
+      "branch A 2 2700",
+      "result completed"
+    ],
+    "BAB": [
+      "layout ok 1773310299 1100 2700 BAB",
+      "base ice-doom-v2",
+      "UI 0",
+      "UI 1",
+      "UI 2",
+      "UI 3",
+      "capture 364468 1381",
+      "branch B 0 2700",
+      "restore 1 892",
+      "branch A 1 2700",
+      "restore 2 1030",
+      "branch B 2 2700",
+      "result completed"
+    ]
+  }
+}

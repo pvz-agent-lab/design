@@ -1,0 +1,40 @@
+{
+  "seed": 27182818,
+  "parent": {
+    "generation": 1,
+    "phase": "fight",
+    "state_version": 4702,
+    "tick": 4696
+  },
+  "terminal": {
+    "generation": 1,
+    "phase": "lost",
+    "state_version": 7279,
+    "tick": 7267
+  },
+  "other_route": {
+    "generation": 2,
+    "phase": "fight",
+    "state_version": 5110,
+    "tick": 9796
+  },
+  "verified_segments": 52,
+  "comparison": {
+    "A": {
+      "outcome": "loss",
+      "end_tick": 6687,
+      "executed_ticks": 1992
+    },
+    "B": {
+      "outcome": "window_end",
+      "end_tick": 9696,
+      "executed_ticks": 5000
+    }
+  },
+  "final": {
+    "generation": 6,
+    "phase": "fight",
+    "state_version": 0,
+    "tick": 4696
+  }
+}

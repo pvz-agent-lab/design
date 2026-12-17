@@ -1,0 +1,148 @@
+{
+  "protocol": "pvz-control.v1",
+  "ok": true,
+  "session_id": "0d70721c2261440a948272562c735f0e",
+  "at": "10:1101:0",
+  "returned_to_parent": true,
+  "observation_now": {
+    "wave": 1,
+    "sun": 9990,
+    "refresh": 2434,
+    "tick": 1101,
+    "giants": [
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3749576708,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 767.9256591796875
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3750035469,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 782.2240600585938
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3750559765,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 771.2057495117188
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3750756376,
+        "lane": 1,
+        "state": 0,
+        "type": 23,
+        "x": 790.3746337890625
+      },
+      {
+        "freeze": 0,
+        "hammering": false,
+        "hp": 3000,
+        "id": 3752394801,
+        "lane": 2,
+        "state": 0,
+        "type": 23,
+        "x": 786.783935546875
+      }
+    ]
+  },
+  "teacher_futures": {
+    "parent": {
+      "generation": 7,
+      "phase": "fight",
+      "session_id": "0d70721c2261440a948272562c735f0e",
+      "state_version": 0,
+      "tick": 1101
+    },
+    "parent_hash": "450b738befe14dd35c1280d95af313866500305db08ddd39f74d6517e548b14f",
+    "plan": {
+      "version": "empty-v1",
+      "horizon": 50,
+      "base": [],
+      "intervention": [
+        {
+          "at": 0,
+          "op": "shovel-shell",
+          "row": 5,
+          "col": 2
+        }
+      ]
+    },
+    "plan_hash": "0dccd6ab74d59bd067b4dc3842f63613e4d3eba97d869d5e14cf50fc4e0897ed",
+    "A": {
+      "branch": "b7",
+      "events": [
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "8:1151:50",
+          "request_id": "9af725e91e2b41da82e02a29f48b74c6",
+          "trace_sha256": "c588a34abc2c6ea465a818a149dd90f6e2f251e99a02987d5262c15b1b4bf92f"
+        }
+      ],
+      "end_tick": 1151,
+      "end_hash": "1b6b1feaacab8dea6a553f2fcde92277585a3d1e536f7dd64554774bab0bf470",
+      "end_wave": 1,
+      "end_sun": 9990,
+      "core_and_shell_damage": [],
+      "target": null
+    },
+    "B": {
+      "branch": "b8",
+      "events": [
+        {
+          "op": "commit.shovel-shell",
+          "params": {
+            "row": 5,
+            "col": 2
+          },
+          "at": "9:1101:1",
+          "request_id": "c9280b28da414b4c8292ec86a0c84b3c",
+          "trace_sha256": "d567bf43ac7e3075f84fe30e85148dbefa3890fd33ffed219edb7be943effe92"
+        },
+        {
+          "op": "advance",
+          "params": {
+            "ticks": 50
+          },
+          "at": "9:1151:51",
+          "request_id": "4283c216cec84c63b74d00b7ccfe19ed",
+          "trace_sha256": "f97b4085fa053f83d64edfa6b4dc0a830ccf678cc69ff2ce6c50ef32f861a821"
+        }
+      ],
+      "end_tick": 1151,
+      "end_hash": "e8ba27b5cfe28815b1cdf9f270dfd8c7b31cfd20036f40525f7d20acfbb25efc",
+      "end_wave": 1,
+      "end_sun": 9990,
+      "core_and_shell_damage": [
+        {
+          "row": 5,
+          "col": 2,
+          "type": 30,
+          "max_hp_drop": 4000
+        }
+      ],
+      "target": null
+    }
+  },
+  "selected_action": null,
+  "rationale": null
+}
