@@ -1,6 +1,6 @@
 # pvz-agent-lab 项目框架
 
-实现仓库位于 [AvZ 战斗检查点分支](https://github.com/pvz-agent-lab/avz/tree/feat/live-checkpoints) 和 [pvz-control](https://github.com/pvz-agent-lab/pvz-control)。[Daemon 重启后接回在线游戏](evidence/daemon-restart/README.md) 和 [判负后同进程恢复](evidence/loss-restore/README.md) 已分别完成独立副本验收。
+实现仓库位于 [AvZ](https://github.com/pvz-agent-lab/avz) 和 [pvz-control](https://github.com/pvz-agent-lab/pvz-control)。[Daemon 重启后接回在线游戏](evidence/daemon-restart/README.md) 和 [判负后同进程恢复](evidence/loss-restore/README.md) 已分别完成独立副本验收。
 
 2026-12-18 · 工作基线　｜　[近期计划](priority.md)　[冲突筛选](review.md)　[原始资料](sources/README.md)
 

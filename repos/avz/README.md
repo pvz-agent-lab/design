@@ -2,7 +2,7 @@
 
 [框架](../../README.md) · [执行计划 E0 / E1](../../priority.md) · [Runtime 设计](../../sources/online-control/avz/01_Runtime与原生脚本SDK.md)
 
-已在 [AvZ 分支](https://github.com/pvz-agent-lab/avz/tree/feat/live-checkpoints) 实现游戏线程内的保存、恢复和受控推进。[首轮实测](../../evidence/avz-20261217/README.md) 和 [判负恢复](../../evidence/loss-restore/README.md) 仅适用于指定副本。
+已在 [AvZ 主线](https://github.com/pvz-agent-lab/avz) 实现游戏线程内的保存、恢复和受控推进。[首轮实测](../../evidence/avz-20261217/README.md) 和 [判负恢复](../../evidence/loss-restore/README.md) 仅适用于指定副本。
 
 保留原版出怪与战斗分布，让同一起点和相同输入产生可比较的后继。不同种子仍需覆盖不同对局。固定出怪表只适合专门的测试任务。
 
