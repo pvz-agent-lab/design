@@ -1,0 +1,219 @@
+{
+  "instance_sha256": "897885574452f841490632c4f68a7557bb16ed48e5d8dfe54d31aebca2a0d549",
+  "normal_seconds": 95.11,
+  "forced_seconds": 95.0,
+  "normal_unchanged": true,
+  "forced_unchanged": true,
+  "checkpoints": [
+    1,
+    2
+  ],
+  "plant_executions": 1,
+  "resources_released": true,
+  "events": [
+    {
+      "seq": 0,
+      "op": "session.create",
+      "branch": "b0",
+      "at": [
+        1,
+        1,
+        0
+      ],
+      "code": "ok",
+      "state_hash": "008f98a8e7e40ff0bbde753ce83da2d82cd594ee21a3fa27f5ae562bbb019012"
+    },
+    {
+      "seq": 1,
+      "op": "advance",
+      "branch": "b0",
+      "at": [
+        1,
+        1101,
+        1100
+      ],
+      "code": "ok",
+      "state_hash": "450b738befe14dd35c1280d95af313866500305db08ddd39f74d6517e548b14f"
+    },
+    {
+      "seq": 2,
+      "op": "checkpoint.capture",
+      "branch": "b0",
+      "at": [
+        1,
+        1101,
+        1100
+      ],
+      "code": "ok",
+      "state_hash": "450b738befe14dd35c1280d95af313866500305db08ddd39f74d6517e548b14f"
+    },
+    {
+      "seq": 3,
+      "op": "checkout",
+      "branch": "b1",
+      "at": [
+        2,
+        1101,
+        0
+      ],
+      "code": "ok",
+      "state_hash": "450b738befe14dd35c1280d95af313866500305db08ddd39f74d6517e548b14f"
+    },
+    {
+      "seq": 4,
+      "op": "advance",
+      "branch": "b1",
+      "at": [
+        2,
+        1118,
+        17
+      ],
+      "code": "ok",
+      "state_hash": "24bbf918996d8ffa140ca578906bc06aafbc85a8fd995c17d77900e668f19b81"
+    },
+    {
+      "seq": 5,
+      "op": "checkout",
+      "branch": "b2",
+      "at": [
+        3,
+        1101,
+        0
+      ],
+      "code": "ok",
+      "state_hash": "450b738befe14dd35c1280d95af313866500305db08ddd39f74d6517e548b14f"
+    },
+    {
+      "seq": 6,
+      "op": "advance",
+      "branch": "b2",
+      "at": [
+        3,
+        1128,
+        27
+      ],
+      "code": "ok",
+      "state_hash": "76451c84f4aaae87eb908a95592034f60ecc61a0cb5d47f6ef7a3e9bf137586d"
+    },
+    {
+      "seq": 7,
+      "op": "checkpoint.capture",
+      "branch": "b2",
+      "at": [
+        3,
+        1128,
+        27
+      ],
+      "code": "ok",
+      "state_hash": "76451c84f4aaae87eb908a95592034f60ecc61a0cb5d47f6ef7a3e9bf137586d"
+    },
+    {
+      "seq": 8,
+      "op": "checkout",
+      "branch": "b3",
+      "at": [
+        4,
+        1101,
+        0
+      ],
+      "code": "ok",
+      "state_hash": "450b738befe14dd35c1280d95af313866500305db08ddd39f74d6517e548b14f"
+    },
+    {
+      "seq": 9,
+      "op": "commit.plant",
+      "branch": "b3",
+      "at": [
+        4,
+        1101,
+        1
+      ],
+      "code": "ok",
+      "state_hash": "c621add81ca209cb6f62acab327abb284373ef2e7f4ca878409de4279b74a00d"
+    },
+    {
+      "seq": 10,
+      "op": "checkout",
+      "branch": "b4",
+      "at": [
+        5,
+        1128,
+        0
+      ],
+      "code": "ok",
+      "state_hash": "76451c84f4aaae87eb908a95592034f60ecc61a0cb5d47f6ef7a3e9bf137586d"
+    },
+    {
+      "seq": 11,
+      "op": "advance",
+      "branch": "b4",
+      "at": [
+        5,
+        1136,
+        8
+      ],
+      "code": "ok",
+      "state_hash": "c9b0590460763d09ae9f9c7d561d82f8e0e99ca98bdabc38a78fa223203b8d01"
+    },
+    {
+      "seq": 12,
+      "op": "advance",
+      "branch": "b4",
+      "at": [
+        5,
+        2736,
+        1608
+      ],
+      "code": "ok",
+      "state_hash": "cce651bce2a2e572293a6af67294520986d2ec5e0f53cf77e1ba11368a7af449"
+    },
+    {
+      "seq": 13,
+      "op": "checkout",
+      "branch": "b5",
+      "at": [
+        6,
+        1128,
+        0
+      ],
+      "code": "ok",
+      "state_hash": "76451c84f4aaae87eb908a95592034f60ecc61a0cb5d47f6ef7a3e9bf137586d"
+    },
+    {
+      "seq": 14,
+      "op": "advance",
+      "branch": "b5",
+      "at": [
+        6,
+        1136,
+        8
+      ],
+      "code": "ok",
+      "state_hash": "c9b0590460763d09ae9f9c7d561d82f8e0e99ca98bdabc38a78fa223203b8d01"
+    },
+    {
+      "seq": 15,
+      "op": "advance",
+      "branch": "b5",
+      "at": [
+        6,
+        3100,
+        1973
+      ],
+      "code": "game_lost",
+      "state_hash": "0b18001744b2cd44b21804b1180e71313efcfc04be2ad456076567da483e4adb"
+    },
+    {
+      "seq": 16,
+      "op": "checkout",
+      "branch": "b6",
+      "at": [
+        7,
+        1101,
+        0
+      ],
+      "code": "ok",
+      "state_hash": "450b738befe14dd35c1280d95af313866500305db08ddd39f74d6517e548b14f"
+    }
+  ]
+}

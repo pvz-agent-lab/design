@@ -1,8 +1,8 @@
 # pvz-agent-lab 项目框架
 
-实现仓库位于 [AvZ 战斗检查点分支](https://github.com/pvz-agent-lab/avz/tree/feat/live-checkpoints) 和 [pvz-control](https://github.com/pvz-agent-lab/pvz-control)。[判负后同进程恢复](evidence/loss-restore/README.md) 已完成独立副本验收。
+实现仓库位于 [AvZ 战斗检查点分支](https://github.com/pvz-agent-lab/avz/tree/feat/live-checkpoints) 和 [pvz-control](https://github.com/pvz-agent-lab/pvz-control)。[Daemon 重启后接回在线游戏](evidence/daemon-restart/README.md) 和 [判负后同进程恢复](evidence/loss-restore/README.md) 已分别完成独立副本验收。
 
-2026-12-17 · 工作基线　｜　[近期计划](priority.md)　[冲突筛选](review.md)　[原始资料](sources/README.md)
+2026-12-18 · 工作基线　｜　[近期计划](priority.md)　[冲突筛选](review.md)　[原始资料](sources/README.md)
 
 **先让 LLM 对真实游戏做可重复的战术对照，积累经验与教师数据。** 首先实现 AvZ 可重复推进和同父分支，再接 CLI、SDK、真实记录与战术推演。确定性搜索随后使用这些真实回执做回归。
 
@@ -23,7 +23,9 @@ flowchart TD
     Env["OpenEnv 适配器"] --> SDK
     CLI -->|在线请求| D["pvz-control Daemon<br/>会话 · 分支 · 请求 · 任务"]
     SDK --> D
-    D --> W["pvz-worker-wine<br/>进程 · prefix · IPC"]
+    D -->|创建与发现| Docker["Docker Engine"]
+    Docker -->|托管容器| W["pvz-worker-wine<br/>进程 · prefix · IPC"]
+    D <-->|私有文件通道| W
     D -->|加载持久起点| Load["trajectory-loader"]
     Load -->|重放计划与核对| D
     D -->|执行事实| Rec["trajectory-recorder"]
