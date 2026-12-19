@@ -2,7 +2,9 @@
 
 [框架](README.md) · [AvZ](repos/avz/README.md) · [战术推演](repos/tactics/README.md) · [搜索器](repos/search/README.md) · [历史证据](repos/search/evidence.md)
 
-**实施进度**　[首轮真实 A/B 验收](evidence/avz-20261217/README.md) 和 [P1 在线验收](evidence/control-20261217/README.md) 已完成固定范围验证。P2 已有可执行基准、分支独立记忆、模仿冰与巨人对照。[LLM 实操](evidence/llm-20261217/README.md) 暴露的判负后恢复问题已在 [同一 worker 上解决](evidence/loss-restore/README.md)。下一项是补齐曾发射、命中与落锤证据。
+**实施进度**　[首轮真实 A/B 验收](evidence/avz-20261217/README.md) 和 [P1 在线验收](evidence/control-20261217/README.md) 已完成固定范围验证。P2 已有可执行基准、分支独立记忆、模仿冰与巨人对照。[LLM 实操](evidence/llm-20261217/README.md) 暴露的判负后恢复问题已在[同一 worker 上解决](evidence/loss-restore/README.md)。
+
+**离线复盘**　沿用[历史与分支模型](README.md#从推进段中间分叉)，已用两份独立副本实录验证[公共轨迹读写](https://github.com/pvz-agent-lab/pvz-control/issues/1)、[通用事件解释](repos/pvz-events/README.md)和[两仪复盘](https://github.com/pvz-agent-lab/fe-liangyi/blob/625c6adaf6c1ffcada4613a79ae522d32ddd3a51/README.md#复现两组实录)。[段内分叉](https://github.com/pvz-agent-lab/pvz-control/issues/2)使用合成后缀验证历史读取，任意帧在线恢复另行验收。下一步优先补采攻击者、受击者、命中边界与实际伤害，当前实录无法判定落锤命中或掉血来源。
 
 2026-12-17 侧会话修订。第一使用者是 LLM。先让它能在独立副本上回答一个战术问题，保留可复核的行动和结果。原正式局不参与实验。下表是验收目标，已通过范围单独记录。
 
@@ -12,6 +14,8 @@
 | P0 E1 | 在稳定战斗边界保存父状态，快速还原，保留从起点重算 | 先跑 A，恢复后跑 B，交换顺序并与干净起点的 A/B 对照。确认干预生效，实测捕获与恢复成本。限定版本、边界与观测范围 |
 | P1 C0/C1 | pvz-control Daemon、LLM 的 CLI 和程序的 Python SDK 共享一个执行会话 | 获取真实动作、边界、generation、回执与轨迹。旧写入拒绝。假 worker 只测协议，不建 GUI |
 | P1 C2 | [Daemon 重启后接回仍存活的同一局](evidence/daemon-restart/README.md) | 正常停机、强制退出、动作回执丢失、推进中断线均用真实副本验证。重新领租约，恢复检查点后换代，最后显式回收资源 |
+| P1 | [轨迹写入与离线读取](repos/trajectory-recorder/README.md#离线验收) | 不启动游戏或 Daemon，读回同 tick 多动作、部分推进和判负恢复。段内分叉后，原后缀不变，父引用固定 |
+| P2 | [通用事件与两仪复盘](repos/pvz-events/README.md#两仪实录的验收读数) | 定位刷新跳变、冷却和实际种植，区分举锤、死亡状态、铲壳与掉血。每项结论可追溯到原始帧和规则版本 |
 | P2 T0 | SDK 之上的战术查询，先用 Agent 工作流，常用查询做成 Python 工具 | 同根 base 对显式干预，回答自然死亡、举锤与阵损问题，记录实际火力事件。跨调用保留探索经验，快照按预算释放 |
 | P2 T1 | 从战术对照整理教师样本 | 当前观察、教师所见条件未来、选择与依据分离。未来字段变动不改变学生输入 |
 | P3 S0/S1 | 分层搜索器，固定候选与逻辑归并，停止有总账 | 真实回执可离线正序、逆序、乱序重排。候选、预算、路线和停止原因一致。取消无限重试和自动放宽 |

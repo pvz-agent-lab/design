@@ -13,6 +13,7 @@
 | protocol/ | `pvz-control.v1` 请求、回执、错误、能力声明 | 同一输入在两个入口得到相同业务结果 |
 | cli/ | 人和 LLM 的命令行入口 | stdout 一个版本化 JSON，stderr 诊断，长任务返回 task_id |
 | sdk/ | Linux 原生 Python 同步接口，外部 REPL 可导入 | 持久连接，逐项使用实际返回的边界 |
+| pvz_control/trajectory/ | [公共轨迹读写](../trajectory-recorder/README.md)、校验与离线导出 | 仅安装 `pvz-control` 即可读取实录。上层的 [pvz-events](../pvz-events/README.md) 独立维护 |
 | backend/ | Daemon、session、控制权、分支、任务和请求日志 | CLI 退出后 SDK 可继续同一个 session |
 | workers/wine/ | pvz-worker-wine 管理隔离与进程生命周期 | 一个 worker 对应一个活动游戏实例 |
 | adapters/openenv/ | pvz-openenv 训练适配 | 经 SDK 请求 reset、step、state，复用会话语义 |
@@ -37,6 +38,20 @@ SDK → advance(n)         → 已完成更新数、结束原因和实际边界
 3. **重投与超时。** 同一有效作用域下相同 ID、相同规范请求返回原回执，异体冲突。旧 generation 写入拒绝并返回 `stale_generation`。建议历史回执通过只读查询取得。结果未知先查，无法确认时保持 unknown。
 4. **分支。** 创建 BranchRef 只登记父边界与 tip。checkout 显式携带目标、预期代次、控制权、fork_strategy 与 fallback_policy。成功后返回新代次、新边界、实际恢复路径和成本。部分恢复后状态不明时阻止继续写。
 5. **材料。** FrameRef 指向历史事实。CheckpointHandle 指向有生命周期的运行时材料。ArtifactRef 指向持久材料。后端管理捕获、复用与释放，真实 payload 归 AvZ。持久轨迹交给 loader，已有 live checkpoint 可直接使用。
+
+## 历史分支与在线位置
+
+沿用[对象与分支引用](../../sources/online-control/avz/backend/01_对象与分支引用.md)的分工。Daemon 管理在线引用和实际执行位置，[recorder](../trajectory-recorder/README.md#帧引用与继承)保存可离线核验的历史。在线写入要带当前 `BoundaryRef`。历史中的 `FrameRef = (record_id, segment_id, boundary_index)` 可跨代次查阅，段内编号从 1 开始，不能用它取得写权限。
+
+**设计约定**　按[推进段中间分叉示例](../../README.md#从推进段中间分叉)，A 从 tick 5876 推进 500 次到 6376。要在第 234 次更新后另走一路，按以下顺序处理。
+
+1. **登记来源。** 为 B 分配独立身份，固定父分支 A 和父边界 `(R, S, 234)`（tick 6110）。B 的初始 tip 指向这个边界。A 保留其余 266 帧和自己的 tip。登记本身不捕获检查点、不改活动位置、不换代。
+2. **切换执行。** 若要在 B 出手，先校验控制权和当前预期边界，按允许的路径[恢复或重算](../trajectory-loader/README.md#从目标帧建立执行起点)。核验成功才公布新的活动位置和 generation，拒绝旧代次的写入。新在线边界的状态版本可以重新计数，B 的父引用保持不变。
+3. **推进 tip。** 以本支预期旧 tip 为条件，按回执把 tip 更新到最后确认的实际边界。同一次执行只更新一次。排队、超时、结果未知时保留原 tip，先查证回执。部分推进后已确认的终局可成为新 tip。执行确认、记录写入和封存分别报告。
+
+**当前在线实现**　成功从有效检查点 checkout 时，Daemon 一并新建分支并换代。独立登记任意历史帧、从任意段内位置重建均属后续工作。波次变化只更新游戏状态，释放检查点只回收恢复材料。
+
+在[判负恢复实测](../../evidence/loss-restore/README.md)中，原路线最后一次请求推进 70 次，实际更新 31 次后判负。`checkout.before` 指向刚离开的 tick 7267，原路线的 tip 留在那里。新分支的父边界来自 tick 4696 的检查点，generation 从 1 变为 2。导出历史时按检查点身份关联捕获与恢复回执，不能从 `checkout.before`、相同 tick 或相同状态摘要反推父边界。
 
 ## 部署边界
 
