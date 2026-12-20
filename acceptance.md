@@ -1,0 +1,67 @@
+# 架构验收清单
+
+[项目总览](README.md) · [决议与范本](architecture-references.md) · [版本与接口](repos/pvz-control/README.md#版本与兼容性)
+
+评审时按改动选用下表编号。每项附上构建版本、输入、复现步骤、预期和实测结果。没有覆盖的条件明确写出。涉及故障注入时用独立的临时目录和专用 Worker。公开证据排除租约、私有路径、原始存档和内部随机状态。
+
+## 十项约束
+
+| 编号 | 改动触及 | 可复现的通过条件 |
+| --- | --- | --- |
+| 01 | 安装、场景与构建 | 不安装两仪包也能安装通用运行时。相同二进制和镜像分别加载 24 旗泳池布局与另行取得的 2022 旗雾夜原生档，核对模式、旗数、卡组和起点来源。错误输入明确拒绝 |
+| 02 | 动作与策略 | 移除示例策略、runner 和搜索器后，仍能通过公开原语出手、观察和回档。只执行指定动作，无自动补种、隐式候选排序或兜底打法 |
+| 03 | 事实、事件与评价 | 对同一段轨迹更改核心定义，原始记录不变。冰菇消失与观测掉血分开。缺少命中证据时不指定伤害来源 |
+| 04 | CLI 与 SDK | 两个入口显式交接同一局，核对实例、分支、边界和状态摘要。丢失本地游标后，从可识别的原服务查回会话或明确报告未知 |
+| 05 | 写权限与存活 | 同局第二个写者被拒。其他客户端已推进时拒绝旧观察，回档换代后拒绝旧代次。Daemon 重启先核对原实例，Worker 消失后禁止声称在线或可回档 |
+| 06 | 时间与终局 | 同一 tick 种植、铲除各有有序回执，观察和捕获不推进时间。记录请求与实际推进量。判负与过轮单列，单凭进入第 20 波不能判胜 |
+| 07 | 历史和恢复材料 | 回档建立新分支，父引用指向捕获点。释放检查点后两条历史仍可读，原后缀不变。离线可读与在线可恢复分别报告 |
+| 08 | 离线工具 | 不启动游戏或 Daemon，禁止加载在线客户端和具体策略后仍能读取已封存样例。[下方有可执行检查](#离线依赖检查) |
+| 09 | 拒绝、未知与重投 | 明确拒绝且证明无状态变化的动作保留审计，后续有效分支可封存。未知写入先查原请求，不能静默跳过或换 ID 重投。同一有效代次同 ID 同体取原回执，异体报冲突 |
+| 10 | 教师与评估 | 同一开局分别声明种子可见性、观察范围、回档权限和预算。更改教师试算结果或理由后，受限学生输入逐字节不变。选择动作和探索候选分列 |
+
+## v0.2.0 已知缺口
+
+本节记录[发布版本](https://github.com/pvz-agent-lab/pvz-control/releases/tag/v0.2.0)的基线，供修复后复测。下表中的偏差仍然存在。版本更新时保留复现条件，另记修复版本。
+
+| 编号 | 复现方式与当前结果 |
+| --- | --- |
+| 01 | 已有匹配镜像，离线材料只提供正确的 CLI，缺少两仪包时[安装脚本](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/install.sh#L27-L42)退出。单独使用可执行文件和镜像加载[泳池布局](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/tests/fixtures/scenarios/pool.json)可以开局 |
+| 02 | [SDK 顶层](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/pvz_control/__init__.py)直接导入 PepperWatch。另有通用动作缺口，[协议](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/protocol.go#L137-L144)只支持铲南瓜，无法指定铲除池阵的普通豌豆 |
+| 03 | 两仪原生档，种子 27182818。推进 1100 次后在 1 行 4 列种冰，观察随后 180 次更新。tick 1201 冰菇消失，观测掉血为 0，[旧阵损字段](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/pvz_control/tactics.py#L218-L230)却报告 300。[简报](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/view.go#L112-L113)也会把全部植物列作核心和壳 |
+| 04 | 仅在测试环境暂时移开 `go-context.json`，保留服务配置。受管 [session list](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/managed.go#L295-L301) 返回空列表，显式连原 socket 则有一局 |
+| 05 | 捕获检查点后异常终止专用 Worker，确认 Docker 已找不到容器，保持 Daemon 运行。[观察接口](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/session.go#L26-L31) 仍报 `worker_alive=true` 和 `checkout_allowed=true` |
+| 08 | 单独禁用在线客户端或策略模块会导致 Reader 导入失败，见下方检查 |
+| 09 | 用 03 的开局，推进 1100 次，捕获检查点，依次执行 `plant 1 1 4` 和 `plant 1 1 5`。第二次明确返回 `card_unavailable`，时钟、版本和摘要未变。继续推进、回档、再推进成功，整局[导出](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/pvz_control/trajectory/export_native.py#L39-L64)仍停在该拒绝事件 |
+| 10 | 受信任本机入口向创建者返回种子。同账户能访问私有材料，不能据此宣称实现了强隔离盲测 |
+
+## 离线依赖检查
+
+在 pvz-control 的仓库根目录用 Python 3.10+ 运行。每项使用新解释器，避免已加载的模块影响结论。测试用例的目标是两次都能读取分支。
+
+```bash
+failed=0
+for module in pvz_control.client pvz_control.policies; do
+  python3 -B - "$module" <<'PY' || failed=1
+import sys
+sys.modules[sys.argv[1]] = None
+from pvz_control.trajectory import Recording
+record = Recording.open("tests/fixtures/trajectory/hammer.pvz")
+assert set(record.branch_ids) == {"root", "keep", "shovel"}
+PY
+done
+test "$failed" = 0
+```
+
+**v0.2.0 实测**　正常读取返回 root、keep、shovel。分别阻止导入上述任一模块，都在打开样例前报 `ModuleNotFoundError`。单独阻止 `pvz_control.tactics`、`pvz_events` 或 `fe_liangyi` 后读取均成功。原因是 [父包初始化](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/pvz_control/__init__.py#L2-L5) 主动导入了 Client 与 PepperWatch。没有观察到 Reader 发起网络连接或执行策略。可以先改为延迟导出，保留已有导入路径。
+
+## 现有回归入口
+
+- [重连与交接](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/tests/reconnect.py)覆盖租约、重接、同体重投和过期写入。[请求边界测试](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/control_test.go)补充异体冲突等用例。
+- [判负恢复](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/tests/loss_restore.py)与[过轮](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/tests/round_complete.py)分别检查提前终止。过轮夹具使用合成防线，只验结算接口。实机命令见[复核步骤](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/scenarios.md#实机复核)。
+- [历史轨迹测试](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/tests/test_trajectory.py)覆盖段内分支和完整性。运行这些测试不代表已经验证任意帧在线恢复。
+
+## 提交评审时
+
+- [ ] 列出受影响的编号、接口、构建版本和输入来源。
+- [ ] 提供可重复步骤及预期与实测结果，区分静态检查、离线样例和真实 Worker。
+- [ ] 标出已知偏差、仍未验证的条件和兼容性影响。

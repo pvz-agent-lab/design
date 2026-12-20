@@ -2,7 +2,11 @@
 
 [框架](../../README.md) · [原始契约](../../sources/online-control/04_状态轨迹录制_trajectory-recorder.md) · [加载](../trajectory-loader/README.md) · [数据集](../trajectory-dataset/README.md)
 
-Runtime 产生游戏线程上的动作、实际状态和原生回执。Daemon 补充任务、分支、generation 及生命周期。recorder 统一定义公共记录，供人工、CLI、SDK、模型和搜索共用。旧 trajectory-core 仅作历史格式参考。
+Runtime 产生游戏线程上的动作、实际状态和原生回执。Daemon 补充任务、分支、generation 及生命周期。recorder 统一定义公共记录，供人工、CLI、SDK、模型和搜索共用。[旧 trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 服务于历史格式。
+
+**交付边界**　v0.2.0 使用 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-control/tree/v0.2.0/pvz_control/trajectory) 提供新版公共读写。[私有日志导出器](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/pvz_control/trajectory/export_native.py) 可以核对会话目录、SQLite 和原生回执。下游只经公开 Reader 和封存文件读取，不依赖私有目录或在线进程。Reader 仍会经父包导入客户端和具体策略，见[离线依赖检查](../../acceptance.md#离线依赖检查)。
+
+**拒绝与未知**　请求审计保留每次尝试。明确拒绝的操作若能核实请求与原生回执相符、实际推进为零、前后边界和状态摘要一致，则保留拒绝证据并允许继续导出，不能将其当成成功动作。丢失回执、部分执行和证据矛盾分别标明，不能跳过未知区间拼接完整历史。当前导出器对已知拒绝仍会中止，见[验收项 09](../../acceptance.md#十项约束)。
 
 | 层次 | 最少需要保留什么 |
 | --- | --- |
@@ -15,7 +19,7 @@ Runtime 产生游戏线程上的动作、实际状态和原生回执。Daemon �
 
 ## 帧引用与继承
 
-[公共读写协议 v0.1](https://github.com/pvz-agent-lab/pvz-control/blob/7edaa315ba2862e6cd088158129f7c702f8a229c/trajectory.md)沿用[历史与分支模型](../../README.md#从推进段中间分叉)。操作历史按实际顺序记录单次动作和推进段，完整采集的推进段内保留逐次更新后的状态。段内边界可独立引用，无需逐帧建分支、提交或捕获快照。
+[公共读写协议 v0.1](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/trajectory.md)沿用[历史与分支模型](../../README.md#从推进段中间分叉)。操作历史按实际顺序记录单次动作和推进段，完整采集的推进段内保留逐次更新后的状态。段内边界可独立引用，无需逐帧建分支、提交或捕获快照。
 
 `FrameRef = (record_id, segment_id, boundary_index)`
 

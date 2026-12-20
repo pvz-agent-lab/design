@@ -2,7 +2,7 @@
 
 [框架](../../README.md) · [原始契约](../../sources/online-control/05_轨迹加载与执行支路_trajectory-loader.md) · [控制后端](../pvz-control/README.md)
 
-输入是明确的 trajectory、root、frame 或 artifact 引用。数据集负责找到材料，loader 解析与核对材料，Daemon 编排 checkout，AvZ 实际执行。已有在线 checkpoint 的高频探索无需先写磁盘。
+loader 是[独立的恢复职责](../../architecture-references.md#包和仓库的边界)。调用者直接提供历史引用，也可以经数据集定位材料。loader 解析持久材料、制定重放计划并核对目标，Daemon 编排 checkout，AvZ 实际执行。已有有效在线检查点可直接恢复，无需先封存历史或安装数据集工具。
 
 **能力范围**　[判负恢复实测](../../evidence/loss-restore/README.md)已在同一 worker 从 tick 7267 回到 tick 4696 的有效检查点，并核验另一条路线。[两仪实操](../../evidence/llm-20261217/README.md)也已从起点复跑两条选定路线。下面是通用加载目标，任意段内帧重建和持久检查点导入仍待验证。只读复盘使用 [Reader](../trajectory-recorder/README.md#帧引用与继承)，无需建立执行位置。
 

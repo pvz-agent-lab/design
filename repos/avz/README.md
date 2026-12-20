@@ -4,6 +4,8 @@
 
 已在 [AvZ 主线](https://github.com/pvz-agent-lab/avz) 实现游戏线程内的保存、恢复和受控推进。[首轮实测](../../evidence/avz-20261217/README.md) 和 [判负恢复](../../evidence/loss-restore/README.md) 仅适用于指定副本。
 
+[v0.2.0 发布物](https://github.com/pvz-agent-lab/pvz-control/releases/tag/v0.2.0) 中的 `avz-source.tar.gz` 提供对应的游戏内桥和构建入口，见归档内 `runtime/online/README.md`。AvZ 在运行时接收局面和卡组，校验实际棋盘。阵型仓维护输入数据，控制端负责挂载、Wine 和容器生命周期。固定回归阵型不得进入在线构建依赖。
+
 保留原版出怪与战斗分布，让同一起点和相同输入产生可比较的后继。不同种子仍需覆盖不同对局。固定出怪表只适合专门的测试任务。
 
 ## 可复用基础
