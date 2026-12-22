@@ -1,6 +1,6 @@
 # 判负后的同进程恢复
 
-[实现优先级](../../priority.md) · [原始分支语义](../../sources/online-control/01_系统分层与模块边界.md) · [验收脚本](https://github.com/pvz-agent-lab/pvz-control/blob/f602c7c67ee98525964ecf4d620f7c4152de6776/tests/loss_restore.py) · [结果摘要](result.json)
+[实现优先级](../../priority.md) · [原始分支语义](../../sources/online-control/01_系统分层与模块边界.md) · [验收脚本](https://github.com/pvz-agent-lab/pvz-api/blob/f602c7c67ee98525964ecf4d620f7c4152de6776/tests/loss_restore.py) · [结果摘要](result.json)
 
 **判负终止一条执行路线。保留的父快照仍可复用。** 同一 session 在任一时刻只有一个活动位置。串行探索使用同一 worker 切换分支，多个物理实例用于并行探索或需要单独隔离的任务。
 
@@ -14,4 +14,4 @@
 
 ## 实现范围
 
-[AvZ](https://github.com/pvz-agent-lab/avz/blob/c49e5211b9a2c2be15dba529ea2536bf0b0f1297/src/avz_branch.cpp) 仅从游戏线程刚观测到、尚未继续推进或替换棋盘的受控终局恢复。引擎重建棋盘与辅助状态，[控制后端](https://github.com/pvz-agent-lab/pvz-control/blob/f602c7c67ee98525964ecf4d620f7c4152de6776/pvz_control/backend.py) 核对代次和父状态投影后才公布新边界。未知执行结果仍然禁止写入。宿主已退出、未捕获快照以及任意脚本外部状态不在本次支持范围内。
+[AvZ](https://github.com/pvz-agent-lab/avz/blob/c49e5211b9a2c2be15dba529ea2536bf0b0f1297/src/avz_branch.cpp) 仅从游戏线程刚观测到、尚未继续推进或替换棋盘的受控终局恢复。引擎重建棋盘与辅助状态，[控制后端](https://github.com/pvz-agent-lab/pvz-api/blob/f602c7c67ee98525964ecf4d620f7c4152de6776/pvz_control/backend.py) 核对代次和父状态投影后才公布新边界。未知执行结果仍然禁止写入。宿主已退出、未捕获快照以及任意脚本外部状态不在本次支持范围内。

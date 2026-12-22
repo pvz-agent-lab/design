@@ -4,7 +4,7 @@
 
 Runtime 产生游戏线程上的动作、实际状态和原生回执。Daemon 补充任务、分支、generation 及生命周期。recorder 统一定义公共记录，供人工、CLI、SDK、模型和搜索共用。[旧 trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 服务于历史格式。
 
-**交付边界**　v0.2.0 使用 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-control/tree/v0.2.0/pvz_control/trajectory) 提供新版公共读写。[私有日志导出器](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/pvz_control/trajectory/export_native.py) 可以核对会话目录、SQLite 和原生回执。下游只经公开 Reader 和封存文件读取，不依赖私有目录或在线进程。Reader 仍会经父包导入客户端和具体策略，见[离线依赖检查](../../acceptance.md#离线依赖检查)。
+**交付边界**　v0.2.0 使用 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/v0.2.0/pvz_control/trajectory) 提供新版公共读写。[私有日志导出器](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pvz_control/trajectory/export_native.py) 可以核对会话目录、SQLite 和原生回执。下游只经公开 Reader 和封存文件读取，不依赖私有目录或在线进程。Reader 仍会经父包导入客户端和具体策略，见[离线依赖检查](../../acceptance.md#离线依赖检查)。
 
 **拒绝与未知**　请求审计保留每次尝试。明确拒绝的操作若能核实请求与原生回执相符、实际推进为零、前后边界和状态摘要一致，则保留拒绝证据并允许继续导出，不能将其当成成功动作。丢失回执、部分执行和证据矛盾分别标明，不能跳过未知区间拼接完整历史。当前导出器对已知拒绝仍会中止，见[验收项 09](../../acceptance.md#十项约束)。
 
@@ -19,7 +19,7 @@ Runtime 产生游戏线程上的动作、实际状态和原生回执。Daemon �
 
 ## 帧引用与继承
 
-[公共读写协议 v0.1](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/trajectory.md)沿用[历史与分支模型](../../README.md#从推进段中间分叉)。操作历史按实际顺序记录单次动作和推进段，完整采集的推进段内保留逐次更新后的状态。段内边界可独立引用，无需逐帧建分支、提交或捕获快照。
+[公共读写协议 v0.1](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/trajectory.md)沿用[历史与分支模型](../../README.md#从推进段中间分叉)。操作历史按实际顺序记录单次动作和推进段，完整采集的推进段内保留逐次更新后的状态。段内边界可独立引用，无需逐帧建分支、提交或捕获快照。
 
 `FrameRef = (record_id, segment_id, boundary_index)`
 
@@ -37,7 +37,7 @@ Runtime 产生游戏线程上的动作、实际状态和原生回执。Daemon �
 | --- | --- |
 | [两仪同 tick 动作](../../evidence/llm-20261217/README.md) | tick 4431 先荷叶后核，能单独读到荷叶已种、核尚未种的边界。 |
 | [判负和恢复](../../evidence/loss-restore/README.md) | 请求 70 次更新，实际 31 次。末两帧同为 tick 7267，先战斗后判负。子分支的父边界在 4696，原判负后缀仍可读。 |
-| [段内分叉与分歧](https://github.com/pvz-agent-lab/pvz-control/issues/2) | 校验原段未变、父引用固定、B 只继承到第 234 帧。分别报告首个动作差异和首个游戏状态差异，忽略分支名、代次、请求 ID 等控制信息。证据不足时标明缺口。 |
+| [段内分叉与分歧](https://github.com/pvz-agent-lab/pvz-api/issues/2) | 校验原段未变、父引用固定、B 只继承到第 234 帧。分别报告首个动作差异和首个游戏状态差异，忽略分支名、代次、请求 ID 等控制信息。证据不足时标明缺口。 |
 | 中断写入或移除一段 | 分别核对执行回执、已写数据和封存结果。区分未封存、截断、缺段与损坏，尽可能定位受影响的边界。 |
 
 前两项使用现有实录。同 tick 先铲后种、段内另试的后缀和故障用例可以构造，须标明来源。通过这些检查只证明历史可读及其覆盖范围。

@@ -1,6 +1,6 @@
 # 同父对照 · Agent 操作示例
 
-[架构决议](../../architecture-references.md#同父对照由调用者组织) · [控制端](../pvz-control/README.md) · [事件解释](../pvz-events/README.md) · [数据集](../trajectory-dataset/README.md)
+[架构决议](../../architecture-references.md#同父对照由调用者组织) · [控制端](../pvz-api/README.md) · [事件解释](../pvz-events/README.md) · [数据集](../trajectory-dataset/README.md)
 
 `tactics` 是示例索引。Agent 可以直接用 Go CLI 尝试多条路线，无需安装战术模块、策略宿主或搜索器。要回答“这只巨人举锤后该不该铲南瓜”，先由任务或阵型给出保护对象、可接受的代价、可用信息和试算范围。
 
@@ -25,7 +25,7 @@
 
 ## 接口与历史范围
 
-v0.2.0 的 [Python SDK](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/pvz_control/client.py) 还提供可选的 `Client.compare` 和 `Client.run_policy`。它们会发出多条真实请求。[早期 CLI 实验](../../evidence/control-20261217/README.md)中的复合命令仅适用于当时版本。当前命令见 [Go CLI](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/main.go#L16-L31)。[策略实操](../../evidence/llm-20261217/README.md)保留原有实验材料。
+v0.2.0 的 [Python SDK](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pvz_control/client.py) 还提供可选的 `Client.compare` 和 `Client.run_policy`。它们会发出多条真实请求。[早期 CLI 实验](../../evidence/control-20261217/README.md)中的复合命令仅适用于当时版本。当前命令见 [Go CLI](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/main.go#L16-L31)。[策略实操](../../evidence/llm-20261217/README.md)保留原有实验材料。
 
 ## 教师与学生
 

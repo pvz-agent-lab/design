@@ -1,6 +1,6 @@
 # 架构验收清单
 
-[项目总览](README.md) · [决议与范本](architecture-references.md) · [版本与接口](repos/pvz-control/README.md#版本与兼容性)
+[项目总览](README.md) · [决议与范本](architecture-references.md) · [版本与接口](repos/pvz-api/README.md#版本与兼容性)
 
 评审时按改动选用下表编号。每项附上构建版本、输入、复现步骤、预期和实测结果。没有覆盖的条件明确写出。涉及故障注入时用独立的临时目录和专用 Worker。公开证据排除租约、私有路径、原始存档和内部随机状态。
 
@@ -21,22 +21,22 @@
 
 ## v0.2.0 已知缺口
 
-本节记录[发布版本](https://github.com/pvz-agent-lab/pvz-control/releases/tag/v0.2.0)的基线，供修复后复测。下表中的偏差仍然存在。版本更新时保留复现条件，另记修复版本。
+本节记录[发布版本](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.2.0)的基线，供修复后复测。下表中的偏差仍然存在。版本更新时保留复现条件，另记修复版本。
 
 | 编号 | 复现方式与当前结果 |
 | --- | --- |
-| 01 | 已有匹配镜像，离线材料只提供正确的 CLI，缺少两仪包时[安装脚本](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/install.sh#L27-L42)退出。单独使用可执行文件和镜像加载[泳池布局](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/tests/fixtures/scenarios/pool.json)可以开局 |
-| 02 | [SDK 顶层](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/pvz_control/__init__.py)直接导入 PepperWatch。另有通用动作缺口，[协议](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/protocol.go#L137-L144)只支持铲南瓜，无法指定铲除池阵的普通豌豆 |
-| 03 | 两仪原生档，种子 27182818。推进 1100 次后在 1 行 4 列种冰，观察随后 180 次更新。tick 1201 冰菇消失，观测掉血为 0，[旧阵损字段](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/pvz_control/tactics.py#L218-L230)却报告 300。[简报](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/view.go#L112-L113)也会把全部植物列作核心和壳 |
-| 04 | 仅在测试环境暂时移开 `go-context.json`，保留服务配置。受管 [session list](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/managed.go#L295-L301) 返回空列表，显式连原 socket 则有一局 |
-| 05 | 捕获检查点后异常终止专用 Worker，确认 Docker 已找不到容器，保持 Daemon 运行。[观察接口](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/session.go#L26-L31) 仍报 `worker_alive=true` 和 `checkout_allowed=true` |
+| 01 | 已有匹配镜像，离线材料只提供正确的 CLI，缺少两仪包时[安装脚本](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/install.sh#L27-L42)退出。单独使用可执行文件和镜像加载[泳池布局](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/tests/fixtures/scenarios/pool.json)可以开局 |
+| 02 | [SDK 顶层](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pvz_control/__init__.py)直接导入 PepperWatch。另有通用动作缺口，[协议](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/protocol.go#L137-L144)只支持铲南瓜，无法指定铲除池阵的普通豌豆 |
+| 03 | 两仪原生档，种子 27182818。推进 1100 次后在 1 行 4 列种冰，观察随后 180 次更新。tick 1201 冰菇消失，观测掉血为 0，[旧阵损字段](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pvz_control/tactics.py#L218-L230)却报告 300。[简报](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/view.go#L112-L113)也会把全部植物列作核心和壳 |
+| 04 | 仅在测试环境暂时移开 `go-context.json`，保留服务配置。受管 [session list](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/managed.go#L295-L301) 返回空列表，显式连原 socket 则有一局 |
+| 05 | 捕获检查点后异常终止专用 Worker，确认 Docker 已找不到容器，保持 Daemon 运行。[观察接口](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/session.go#L26-L31) 仍报 `worker_alive=true` 和 `checkout_allowed=true` |
 | 08 | 单独禁用在线客户端或策略模块会导致 Reader 导入失败，见下方检查 |
-| 09 | 用 03 的开局，推进 1100 次，捕获检查点，依次执行 `plant 1 1 4` 和 `plant 1 1 5`。第二次明确返回 `card_unavailable`，时钟、版本和摘要未变。继续推进、回档、再推进成功，整局[导出](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/pvz_control/trajectory/export_native.py#L39-L64)仍停在该拒绝事件 |
+| 09 | 用 03 的开局，推进 1100 次，捕获检查点，依次执行 `plant 1 1 4` 和 `plant 1 1 5`。第二次明确返回 `card_unavailable`，时钟、版本和摘要未变。继续推进、回档、再推进成功，整局[导出](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pvz_control/trajectory/export_native.py#L39-L64)仍停在该拒绝事件 |
 | 10 | 受信任本机入口向创建者返回种子。同账户能访问私有材料，不能据此宣称实现了强隔离盲测 |
 
 ## 离线依赖检查
 
-在 pvz-control 的仓库根目录用 Python 3.10+ 运行。每项使用新解释器，避免已加载的模块影响结论。测试用例的目标是两次都能读取分支。
+在 pvz-api 的仓库根目录用 Python 3.10+ 运行。每项使用新解释器，避免已加载的模块影响结论。测试用例的目标是两次都能读取分支。
 
 ```bash
 failed=0
@@ -52,13 +52,13 @@ done
 test "$failed" = 0
 ```
 
-**v0.2.0 实测**　正常读取返回 root、keep、shovel。分别阻止导入上述任一模块，都在打开样例前报 `ModuleNotFoundError`。单独阻止 `pvz_control.tactics`、`pvz_events` 或 `fe_liangyi` 后读取均成功。原因是 [父包初始化](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/pvz_control/__init__.py#L2-L5) 主动导入了 Client 与 PepperWatch。没有观察到 Reader 发起网络连接或执行策略。可以先改为延迟导出，保留已有导入路径。
+**v0.2.0 实测**　正常读取返回 root、keep、shovel。分别阻止导入上述任一模块，都在打开样例前报 `ModuleNotFoundError`。单独阻止 `pvz_control.tactics`、`pvz_events` 或 `fe_liangyi` 后读取均成功。原因是 [父包初始化](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pvz_control/__init__.py#L2-L5) 主动导入了 Client 与 PepperWatch。没有观察到 Reader 发起网络连接或执行策略。可以先改为延迟导出，保留已有导入路径。
 
 ## 现有回归入口
 
-- [重连与交接](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/tests/reconnect.py)覆盖租约、重接、同体重投和过期写入。[请求边界测试](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/control_test.go)补充异体冲突等用例。
-- [判负恢复](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/tests/loss_restore.py)与[过轮](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/tests/round_complete.py)分别检查提前终止。过轮夹具使用合成防线，只验结算接口。实机命令见[复核步骤](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/scenarios.md#实机复核)。
-- [历史轨迹测试](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/tests/test_trajectory.py)覆盖段内分支和完整性。运行这些测试不代表已经验证任意帧在线恢复。
+- [重连与交接](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/tests/reconnect.py)覆盖租约、重接、同体重投和过期写入。[请求边界测试](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/control_test.go)补充异体冲突等用例。
+- [判负恢复](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/tests/loss_restore.py)与[过轮](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/tests/round_complete.py)分别检查提前终止。过轮夹具使用合成防线，只验结算接口。实机命令见[复核步骤](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/scenarios.md#实机复核)。
+- [历史轨迹测试](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/tests/test_trajectory.py)覆盖段内分支和完整性。运行这些测试不代表已经验证任意帧在线恢复。
 
 ## 提交评审时
 

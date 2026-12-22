@@ -1,8 +1,8 @@
 # 实施顺序 · 从可操作到可复核
 
-[项目架构](README.md) · [十项验收清单](acceptance.md) · [控制端](repos/pvz-control/README.md) · [同父对照](repos/tactics/README.md)
+[项目架构](README.md) · [十项验收清单](acceptance.md) · [控制端](repos/pvz-api/README.md) · [同父对照](repos/tactics/README.md)
 
-当前基线为 [pvz-control v0.2.0](https://github.com/pvz-agent-lab/pvz-control/releases/tag/v0.2.0)。Agent 可以独立开局并自主试招。眼下优先保证每条观察、回执和历史都能被核对，后续才把它们用作教师数据和搜索依据。
+当前基线为 [PvZ API v0.2.0](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.2.0)。Agent 可以独立开局并自主试招。眼下优先保证每条观察、回执和历史都能被核对，后续才把它们用作教师数据和搜索依据。
 
 ## 近期工作
 
@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | P0 E0 | AvZ fork 接续 e266e18，核对 c42676c 与游戏版本，复用 MT、CRT 和 App 时钟原语 | 固定版本和种子，原版随机分布，独立起点重复推进，记录实际更新、随机状态与首个差异 |
 | P0 E1 | 在稳定战斗边界保存父状态，快速还原，保留从起点重算 | 先跑 A，恢复后跑 B，交换顺序并与干净起点的 A/B 对照。确认干预生效，实测捕获与恢复成本。限定版本、边界与观测范围 |
-| P1 C0/C1 | pvz-control Daemon、LLM 的 CLI 和程序的 Python SDK 共享一个执行会话 | 获取真实动作、边界、generation、回执与轨迹。旧写入拒绝。假 worker 只测协议，不建 GUI |
+| P1 C0/C1 | PvZ API Session Controller、LLM 的 CLI 和程序的 Python SDK 共享一个执行会话 | 获取真实动作、边界、generation、回执与轨迹。旧写入拒绝。假 worker 只测协议，不建 GUI |
 | P1 C2 | [Daemon 重启后接回仍存活的同一局](evidence/daemon-restart/README.md) | 正常停机、强制退出、动作回执丢失、推进中断线均用真实副本验证。重新领租约，恢复检查点后换代，最后显式回收资源 |
 | P1 | [轨迹写入与离线读取](repos/trajectory-recorder/README.md#离线验收) | 不启动游戏或 Daemon，读回同 tick 多动作、部分推进和判负恢复。段内分叉后，原后缀不变，父引用固定 |
 | P2 | [通用事件与两仪复盘](repos/pvz-events/README.md#两仪实录的验收读数) | 定位刷新跳变、冷却和实际种植，区分举锤、死亡状态、铲壳与掉血。每项结论可追溯到原始帧和规则版本 |

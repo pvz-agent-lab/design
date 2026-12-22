@@ -4,19 +4,19 @@
 
 **观察到白眼举锤，之后南瓜少了 24 HP，能确认它砸中了吗？** 两份状态可以支持“举锤”和“净掉血”。确认攻击者、命中和伤害来源还缺直接证据。两仪是否值得铲壳，由阵型仓结合当时的目标和同父对照判断。
 
-[pvz-events](https://github.com/pvz-agent-lab/pvz-events) 是独立仓库，维护 `pvz_events` 包、规则文档和回归测试。规则版本 `pvz-events/0.1` 与[轨迹格式](https://github.com/pvz-agent-lab/pvz-control/blob/7edaa315ba2862e6cd088158129f7c702f8a229c/trajectory.md)分别演进。解释器只读 `pvz_control.trajectory` 提供的公开轨迹，无需了解会话目录或启动游戏。
+[pvz-events](https://github.com/pvz-agent-lab/pvz-events) 是独立仓库，维护 `pvz_events` 包、规则文档和回归测试。规则版本 `pvz-events/0.1` 与[轨迹格式](https://github.com/pvz-agent-lab/pvz-api/blob/7edaa315ba2862e6cd088158129f7c702f8a229c/trajectory.md)分别演进。解释器只读 `pvz_control.trajectory` 提供的公开轨迹，无需了解会话目录或启动游戏。
 
 | 仓库 | 直接依赖 | 边界 |
 | --- | --- | --- |
-| `pvz-control` | 无下游包依赖 | 维护轨迹格式、Reader、Writer 和两份实录。 |
-| `pvz-events` | `pvz-control` | 解释机制和证据，不读取阵型策略。 |
-| `fe-liangyi` | `pvz-control`、`pvz-events` | 从 Reader 定位父帧并核查对象，按事件计算波长、等待时间和阵损。 |
+| `pvz-api` | 无下游包依赖 | 维护轨迹格式、Reader、Writer 和两份实录。 |
+| `pvz-events` | `pvz-api` | 解释机制和证据，不读取阵型策略。 |
+| `fe-liangyi` | `pvz-api`、`pvz-events` | 从 Reader 定位父帧并核查对象，按事件计算波长、等待时间和阵损。 |
 
-三个仓库各自维护 Python 包和测试。本次验收用到的上游版本固定在两仪的 [requirements.txt](https://github.com/pvz-agent-lab/fe-liangyi/blob/625c6adaf6c1ffcada4613a79ae522d32ddd3a51/requirements.txt)。实际记录留在 `pvz-control` 的公开样例目录，事件测试可以通过 `PVZ_SAMPLE_DIR` 指向同一份数据。
+三个仓库各自维护 Python 包和测试。本次验收用到的上游版本固定在两仪的 [requirements.txt](https://github.com/pvz-agent-lab/fe-liangyi/blob/625c6adaf6c1ffcada4613a79ae522d32ddd3a51/requirements.txt)。实际记录留在 `pvz-api` 的公开样例目录，事件测试可以通过 `PVZ_SAMPLE_DIR` 指向同一份数据。
 
 ## 查询一个窗口
 
-按照 [pvz-events 的安装说明](https://github.com/pvz-agent-lab/pvz-events#安装)安装两个包后，在包含[同父对照样例](https://github.com/pvz-agent-lab/pvz-control/tree/7edaa315ba2862e6cd088158129f7c702f8a229c/tests/fixtures/trajectory)的 pvz-control 仓库根目录运行。
+按照 [pvz-events 的安装说明](https://github.com/pvz-agent-lab/pvz-events#安装)安装两个包后，在包含[同父对照样例](https://github.com/pvz-agent-lab/pvz-api/tree/7edaa315ba2862e6cd088158129f7c702f8a229c/tests/fixtures/trajectory)的 pvz-api 仓库根目录运行。
 
 ```python
 from pvz_control.trajectory import Recording

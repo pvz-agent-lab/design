@@ -1,6 +1,6 @@
 # 冲突与过度防御筛选
 
-> 本页保留历史方案的取舍和当时的待办。新设计与评审以[架构决议](architecture-references.md)、[控制端兼容性](repos/pvz-control/README.md#版本与兼容性)和[验收清单](acceptance.md)为准。
+> 本页保留历史方案的取舍和当时的待办。新设计与评审以[架构决议](architecture-references.md)、[控制端兼容性](repos/pvz-api/README.md#版本与兼容性)和[验收清单](acceptance.md)为准。
 
 2026-12-17　[框架](README.md) · [优先计划](priority.md) · [来源与会话时间线](sources/README.md)
 
@@ -14,7 +14,7 @@
 
 | 主题 | 核对到的差异 | 本地处理及影响 |
 | --- | --- | --- |
-| 仓库与旧名称 | P 第 75、114–128 行仍提到从 agent-rollout 开始、拆 CLI 和 SDK。D 第 11–43 行冻结 pvz-control 单仓 | **采用 D**。保留协议、Daemon、SDK、CLI、Wine worker、OpenEnv 六个职责。两个空壳仓不迁入 |
+| 仓库与旧名称 | P 第 75、114–128 行仍提到从 agent-rollout 开始、拆 CLI 和 SDK。D 第 11–43 行冻结 pvz-api 单仓 | **采用 D**。保留协议、Daemon、SDK、CLI、Wine worker、OpenEnv 六个职责。两个空壳仓不迁入 |
 | 调用入口 | L 第 9–56 行经过 runner 且要求 LLM 只能调用 SDK 工具。[07](sources/online-control/07_模型交互与动作循环_agent-loop.md) 第 7、27 行允许直接调用 | **按当前偏好**。人和 LLM 优先 CLI，代码优先 SDK。带上下文的 runner 可选，REPL 作为 SDK 客户端 |
 | 请求重投 | L 第 95 行笼统拒绝重复请求。D 第 70 行要求同 ID 同体返回原回执。[传输实验](sources/workspace/headless-exploration/issue-8-headless-pvz/transport-study/issue-log-5.md) 已演示缓存 | **采用 D**。同一有效代次内同体幂等，异体冲突。跨代次的历史回执见下方待定项 |
 | 等待与动作顺序 | L 第 85–95 行把 wait 列作动作。[执行契约](sources/online-control/avz/05_session与执行契约.md) 第 70–92 行规定 commit 为单操作，推进独立 | **保留基础语义**。高层 wait(n) 展开为 advance(n)。一个战术可含多步，逐项保留实际先后与阶段 |

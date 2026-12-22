@@ -33,7 +33,7 @@
 | --- | --- | --- |
 | [总览](online-control/README.md)、[01](online-control/01_系统分层与模块边界.md)、[变更记录](online-control/CHANGELOG.md) | 调用关系、分支身份、状态与观察区别 | 名称及部署按 12 月决议 |
 | [AvZ 索引](online-control/avz/README.md)、[原生层](online-control/avz/01_Runtime与原生脚本SDK.md) | 原生 SDK、稳定边界、随机状态、差分验证 | 精确支持范围待实测 |
-| [CLI](online-control/avz/02_在线CLI.md)、[SDK](online-control/avz/03_在线SDK与REPL.md) | 两个入口与外部 REPL 分工 | Linux 原生客户端归 pvz-control |
+| [CLI](online-control/avz/02_在线CLI.md)、[SDK](online-control/avz/03_在线SDK与REPL.md) | 两个入口与外部 REPL 分工 | Linux 原生客户端归 pvz-api |
 | [后端](online-control/avz/04_共享控制后端.md)、[session](online-control/avz/05_session与执行契约.md) | 所有权与单动作契约 | session 收进 Daemon，v1 不开放外部混合写入 |
 | [引用](online-control/avz/backend/01_对象与分支引用.md)、[恢复](online-control/avz/backend/02_Checkout与恢复编排.md)、[资源](online-control/avz/backend/03_任务记录与资源生命周期.md) | 边界、代次、显式回退、材料寿命与任务 | 内部职责无需一一独立部署 |
 | [04](online-control/04_状态轨迹录制_trajectory-recorder.md)、[05](online-control/05_轨迹加载与执行支路_trajectory-loader.md)、[08](online-control/08_轨迹数据集管理_trajectory-dataset.md) | 事实、加载与离线加工各自负责 | 独立职责先于拆仓 |

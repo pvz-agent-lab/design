@@ -1,8 +1,21 @@
-# pvz-control · 一局游戏的控制权
+# PvZ API · 一局游戏的控制权
 
-[项目总览与进程图](../../README.md#两个入口一个执行系统) · [安装与第一局](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/README.md) · [验收清单](../../acceptance.md) · [设计议题 #11](https://github.com/pvz-agent-lab/design/issues/11)
+[项目总览与进程图](../../README.md#两个入口一个执行系统) · [安装与第一局](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/README.md) · [验收清单](../../acceptance.md) · [设计议题 #11](https://github.com/pvz-agent-lab/design/issues/11)
 
-独立 Agent 在 Linux 或 WSL2 上调用 `pvz play --game GAME.zip --scenario FILE --seed random`。受管模式按工作目录保存上下文，CLI 退出后 Worker 停在最后确认的边界。程序也可自行启动 `pvz daemon`，显式传 socket、会话、写租约和预期位置。详见[场景与会话说明](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/scenarios.md)。
+独立 Agent 在 Linux 或 WSL2 上调用 `pvz play --game GAME.zip --scenario FILE --seed random`。受管模式按工作目录保存上下文，CLI 退出后 Worker 停在最后确认的边界。程序也可自行启动 `pvz daemon`，显式传 socket、会话、写租约和预期位置。详见[场景与会话说明](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/scenarios.md)。
+
+## 接口与实现
+
+[仓库 `pvz-api`](https://github.com/pvz-agent-lab/pvz-api) 维护公开协议、会话控制器和两个客户端。原名 `pvz-control`。更名保留协议标识 `pvz-control.v1`、Python 发行名 `pvz-control`、导入名 `pvz_control` 和状态目录 `pvz-control-go`。
+
+| 位置 | 职责 |
+| --- | --- |
+| Go CLI 和 Python SDK | 独立实现公开协议。人或 LLM 可逐次调用 CLI，程序或 RL 环境可用 SDK 循环操作。特征、奖励和策略由调用者定义。 |
+| Session Controller | 每局独立仲裁写入、代次、请求重试、分支与历史。当前 Go 程序以 `pvz daemon` 运行控制器。受管模式按工作目录找到本局，无需全局 PvZ 服务。 |
+| [AvZ fork](../avz/README.md) | 沿用 AvZ 的游戏内 C++ 接口，补充随机状态、精确推进、检查点与私有桥接。原版游戏执行规则。 |
+| Docker 与 Worker | Docker 管理容器，Worker 启动和看护游戏。控制器通过私有文件与游戏内桥接通信。 |
+
+直接编写 AvZ C++ 脚本是另一种游戏内用法。外部客户端只依赖公开协议，无需读取 Worker 文件或链接 AvZ。
 
 ## 两个入口怎样配合
 
@@ -11,7 +24,7 @@ Go CLI 和 Python SDK 分别实现同一套请求与回执。两者用私有 Uni
 ```mermaid
 sequenceDiagram
     participant C as Go CLI
-    participant D as Go Daemon
+    participant D as Session Controller
     participant W as Worker 内的 AvZ
     participant S as Python SDK
     C->>D: play 发出 session.create
@@ -30,7 +43,7 @@ sequenceDiagram
     C->>D: observe 同步边界，再显式申请租约
 ```
 
-图中两个入口共用同一 socket 和会话 ID。受管 CLI 将租约保存在私有上下文，普通输出不包含令牌。交接后，原操作者若要重新写入，需同步局面、重新决策并显式领取租约。跨入口用例见[重连测试](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/tests/reconnect.py)。
+图中两个入口共用同一 socket 和会话 ID。受管 CLI 将租约保存在私有上下文，普通输出不包含令牌。交接后，原操作者若要重新写入，需同步局面、重新决策并显式领取租约。跨入口用例见[重连测试](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/tests/reconnect.py)。
 
 ## Daemon 最小状态与行为
 
@@ -76,28 +89,28 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    C["pvz-control 的 Go 源码"] --> B["pvz-linux-amd64"]
+    C["pvz-api 的 Go 源码"] --> B["pvz-linux-amd64"]
     B --> CLI["pvz 命令行"]
     B --> D["pvz daemon"]
     A["AvZ 原生构建"] --> I["预构建 Worker 镜像"]
     W["Wine 启动脚本"] --> I
     F["fe-liangyi 开局材料"] --> S["独立场景包"]
-    P["pvz-control 的 Python 源码"] --> SDK["可选 SDK 与离线 Reader"]
+    P["pvz-api 的 Python 源码"] --> SDK["可选 SDK 与离线 Reader"]
 ```
 
-Go 客户端可以独立于 Python SDK 运行。Daemon 和 Worker 生命周期管理也移到 Go 后，预构建镜像让宿主无需安装 Python、Wine 或编译器。容器内部仍有 Python 等工具。[发行页](https://github.com/pvz-agent-lab/pvz-control/releases/tag/v0.2.0)提供镜像、备用构建材料和单独的场景包，用户自备受支持的原版游戏。当前安装脚本仍强制取得两仪包，通用安装的验收尚未通过。
+Go 客户端可以独立于 Python SDK 运行。Daemon 和 Worker 生命周期管理也移到 Go 后，预构建镜像让宿主无需安装 Python、Wine 或编译器。容器内部仍有 Python 等工具。[发行页](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.2.0)提供镜像、备用构建材料和单独的场景包，用户自备受支持的原版游戏。当前安装脚本仍强制取得两仪包，通用安装的验收尚未通过。
 
 ## 版本与兼容性
 
 | 接口 | v0.2.0 基线 | 更换实现时必须核对 |
 | --- | --- | --- |
-| 公共控制协议 | [pvz-control.v1](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/protocol.go)，私有 UDS，4 字节小端长度和 UTF-8 JSON，单帧上限 2 MiB | 两个客户端分别编码同一请求，核对实际结果、拒绝原因、幂等和代次 |
-| CLI 与 Daemon | [同一个 Linux amd64 二进制](https://github.com/pvz-agent-lab/pvz-control/tree/v0.2.0/cmd/pvz)，分进程运行 | 先验证直连，再验证受管模式与跨进程恢复。旧服务活动局使用原版本结束，新版本用独立状态目录 |
-| Worker 与原生桥 | [私有 files-v2](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/worker.go)，镜像 `pvz-worker-wine:0.2.0`，原生源码见同版本 `avz-source.tar.gz` | 按[发行清单](https://github.com/pvz-agent-lab/pvz-control/releases/download/v0.2.0/manifest.json)核对镜像和原生文件摘要。备用构建另记身份 |
-| 场景 | [清单与直接读档](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/scenarios.md#输入)，PC 英文 1.0.0.1051。清单没有独立版本号 | 核对来源、内容摘要、卡组、模式、旗数和首帧。同种子布局与原生档不保证互换重放 |
-| Python 扩展 | [同标签源码](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/pyproject.toml)的包版本为 0.1.1。按源码标签安装可选 SDK | `Client.compare` 与 `Client.run_policy` 是客户端组合。Go CLI 不提供这些命令。具体策略从基础客户端解耦仍待完成 |
-| 公开轨迹 | [pvz-trajectory/0.1](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/trajectory.md)，含可缺省的起点信息 | 区分旧字段缺失和实际空值，新增终局需要支持该结果的 Reader。旧 `lvz.*` 格式独立维护，未承诺直接兼容 |
+| 公共控制协议 | [pvz-control.v1](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/protocol.go)，私有 UDS，4 字节小端长度和 UTF-8 JSON，单帧上限 2 MiB | 两个客户端分别编码同一请求，核对实际结果、拒绝原因、幂等和代次 |
+| CLI 与 Daemon | [同一个 Linux amd64 二进制](https://github.com/pvz-agent-lab/pvz-api/tree/v0.2.0/cmd/pvz)，分进程运行 | 先验证直连，再验证受管模式与跨进程恢复。旧服务活动局使用原版本结束，新版本用独立状态目录 |
+| Worker 与原生桥 | [私有 files-v2](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/worker.go)，镜像 `pvz-worker-wine:0.2.0`，原生源码见同版本 `avz-source.tar.gz` | 按[发行清单](https://github.com/pvz-agent-lab/pvz-api/releases/download/v0.2.0/manifest.json)核对镜像和原生文件摘要。备用构建另记身份 |
+| 场景 | [清单与直接读档](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/scenarios.md#输入)，PC 英文 1.0.0.1051。清单没有独立版本号 | 核对来源、内容摘要、卡组、模式、旗数和首帧。同种子布局与原生档不保证互换重放 |
+| Python 扩展 | [同标签源码](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pyproject.toml)的包版本为 0.1.1。按源码标签安装可选 SDK | `Client.compare` 与 `Client.run_policy` 是客户端组合。Go CLI 不提供这些命令。具体策略从基础客户端解耦仍待完成 |
+| 公开轨迹 | [pvz-trajectory/0.1](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/trajectory.md)，含可缺省的起点信息 | 区分旧字段缺失和实际空值，新增终局需要支持该结果的 Reader。旧 `lvz.*` 格式独立维护，未承诺直接兼容 |
 
 ## 历史决议与范围
 
-[命名决议](../../sources/workspace/NAMING-AND-DECISIONS.md)列出了规划中的脚本、异步任务、数据集和训练适配入口。当前命令以[发布版命令表](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/cmd/pvz/main.go#L16-L31)为准。早期[控制实验](../../evidence/control-20261217/README.md)和[重连实验](../../evidence/daemon-restart/README.md)保留各自版本的结果。
+[命名决议](../../sources/workspace/NAMING-AND-DECISIONS.md)列出了规划中的脚本、异步任务、数据集和训练适配入口。当前命令以[发布版命令表](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/main.go#L16-L31)为准。早期[控制实验](../../evidence/control-20261217/README.md)和[重连实验](../../evidence/daemon-restart/README.md)保留各自版本的结果。

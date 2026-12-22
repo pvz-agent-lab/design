@@ -1,6 +1,6 @@
 # pvz-control · 在线控制验收
 
-2026-12-17 · [优先计划](../../priority.md) · [控制架构](../../repos/pvz-control/README.md) · [P0 独立对照](../avz-20261217/README.md)
+2026-12-17 · [优先计划](../../priority.md) · [控制架构](../../repos/pvz-api/README.md) · [P0 独立对照](../avz-20261217/README.md)
 
 **第一条可用路径已贯通。** LLM 从 CLI 发起，SDK 与它共享 Linux Daemon 上的同一个隔离实例。执行完成后可以留在新代次的父局面继续提问。正式局与第 43 轮预测输入均未使用。
 

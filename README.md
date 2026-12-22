@@ -1,18 +1,18 @@
 # pvz-agent-lab 项目架构
 
-让人和独立 Agent 在原版 PvZ 中观察、出手、试招和回档，再从同一份历史核对结果。**游戏负责执行，控制端负责仲裁，调用者决定打法。** 换阵型、换评分或换 Agent 时，游戏控制协议应当保持原有含义。
+[PvZ API](https://github.com/pvz-agent-lab/pvz-api) 为原版游戏增加进程外编程接口，让人和独立 Agent 观察、出手、试招和回档，再从同一份历史核对结果。**游戏负责执行，控制端负责仲裁，调用者决定打法。** 换阵型、换评分或换 Agent 时，游戏控制协议应当保持原有含义。
 
-[安装并开局](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/README.md) · [架构决议与参考实现](architecture-references.md) · [十项验收清单](acceptance.md) · [实施顺序](priority.md)
+[安装并开局](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/README.md) · [架构决议与参考实现](architecture-references.md) · [十项验收清单](acceptance.md) · [实施顺序](priority.md)
 
 ## 两个入口，一个执行系统
 
-`pvz-control v0.2.0` 在 Linux x86-64 / WSL2 上用同一份 Go 可执行文件提供 CLI 和 Daemon。Agent 直接调用 CLI，程序可以用 Python SDK。两者独立连接同一个 Daemon，宿主只用 CLI 时无需 Python。安装命令和可用参数以[发布版说明](https://github.com/pvz-agent-lab/pvz-control/blob/v0.2.0/scenarios.md)为准。
+`PvZ API v0.2.0` 在 Linux x86-64 / WSL2 上用同一份 Go 可执行文件提供 CLI 和 Daemon。Agent 直接调用 CLI，程序可以用 Python SDK。两者独立连接同一局的会话控制器（Daemon），宿主只用 CLI 时无需 Python。安装命令和可用参数以[发布版说明](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/scenarios.md)为准。
 
 ```mermaid
 flowchart TD
-  H["人或独立 Agent"] --> CLI["Go CLI"]
-  App["程序或可选策略宿主"] --> SDK["Python SDK"]
-  CLI -->|pvz-control.v1| D["Go Daemon"]
+  H["人或 LLM Agent"] --> CLI["Go CLI"]
+  App["程序或 RL 环境"] --> SDK["Python SDK"]
+  CLI -->|pvz-control.v1| D["Session Controller · Go Daemon"]
   SDK -->|pvz-control.v1| D
   D -->|创建和核对容器| Docker["Docker Engine"]
   Docker --> W["Wine Worker"]
@@ -26,7 +26,7 @@ flowchart TD
   E --> F
 ```
 
-- **谁能写。** 每局只有一个活动位置和一份有效写租约。CLI 退出后游戏保留在确认边界。Daemon 重启先核对原实例和未决请求。任何入口都不能绕过仲裁直接修改棋盘。[控制协议与部署](repos/pvz-control/README.md)
+- **谁能写。** 每局只有一个活动位置和一份有效写租约。CLI 退出后游戏保留在确认边界。Daemon 重启先核对原实例和未决请求。任何入口都不能绕过仲裁直接修改棋盘。[控制协议与部署](repos/pvz-api/README.md)
 - **谁来试招。** 调用者指定基准操作和干预，使用检查点、单次动作、显式推进和回退做[同父对照](repos/tactics/README.md)。Go CLI 不替调用者生成候选或评分。过轮后当前版本无法回到上一轮的检查点。
 - **谁来下结论。** 记录保留实例、时间和实际结果。事件规则解释观测，阵型或任务给出评价。冰菇消失与掉血分别记录，换一套评分不改原始轨迹。[证据分层](repos/pvz-events/README.md)
 
@@ -35,14 +35,14 @@ flowchart TD
 | 要回答的问题 | 负责方 |
 | --- | --- |
 | 举锤是什么，哪些机制会影响结论 | [pvz-knowledge](https://github.com/pvz-agent-lab/pvz-knowledge) 维护跨阵型知识、适用版本和依据 |
-| 这一帧是哪只巨人，南瓜还有多少 HP | [AvZ](repos/avz/README.md) 读取游戏状态，[pvz-control](repos/pvz-control/README.md) 返回带边界的观察 |
+| 这一帧是哪只巨人，南瓜还有多少 HP | [AvZ](repos/avz/README.md) 读取游戏状态，[pvz-api](repos/pvz-api/README.md) 返回带边界的观察 |
 | 能否确认举锤、命中和伤害来源 | [pvz-events](repos/pvz-events/README.md) 用版本化规则解释公开轨迹，缺证据时标为未知 |
 | 哪些格子算核心，是否值得铲壳 | [fe-liangyi](https://github.com/pvz-agent-lab/fe-liangyi) 给出阵型目标、起点、打法和复盘口径。Agent 或选定策略作决定 |
 | 谁保管策略记忆和下次决策时刻 | 调用程序或可选的 [strategy-runner](repos/strategy-runner/README.md) |
 
 ## 轨迹的三种用途
 
-设计页按职责命名，目录名不代表独立仓库或已发布软件包。[命名决议](sources/workspace/NAMING-AND-DECISIONS.md#L24-L39) 将记录、恢复和数据集分别定义。新版公共读写实现在 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-control/tree/v0.2.0/pvz_control/trajectory)，旧 [trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 面向历史格式。
+设计页按职责命名，目录名不代表独立仓库或已发布软件包。[命名决议](sources/workspace/NAMING-AND-DECISIONS.md#L24-L39) 将记录、恢复和数据集分别定义。新版公共读写实现在 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/v0.2.0/pvz_control/trajectory)，旧 [trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 面向历史格式。
 
 | 职责 | 交付物 | 边界 |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ flowchart TD
 
 ## 从推进段中间分叉
 
-[两仪调整路线的 q07](https://github.com/pvz-agent-lab/pvz-control/blob/8df9afe1658146f22e7044db4eb8adb794de322d/tests/playback.json#L637-L654) 从 tick 5876 连续推进 500 次，到达 6376。假设复盘时想在第 234 次更新后试另一个动作。用 `R` 表示这份记录、`S` 表示这个推进段，则父边界为 `(R, S, 234)`，对应 tick 6110。图中 B 是分叉示例，实录只提供了这一段的原路线。
+[两仪调整路线的 q07](https://github.com/pvz-agent-lab/pvz-api/blob/8df9afe1658146f22e7044db4eb8adb794de322d/tests/playback.json#L637-L654) 从 tick 5876 连续推进 500 次，到达 6376。假设复盘时想在第 234 次更新后试另一个动作。用 `R` 表示这份记录、`S` 表示这个推进段，则父边界为 `(R, S, 234)`，对应 tick 6110。图中 B 是分叉示例，实录只提供了这一段的原路线。
 
 ```mermaid
 flowchart LR
@@ -67,11 +67,11 @@ flowchart LR
 | 对象 | 在这个例子里意味着什么 |
 | --- | --- |
 | [历史事实与 FrameRef](repos/trajectory-recorder/README.md#帧引用与继承) | 确认的动作、实际推进、帧和回执只追加。`FrameRef = (record_id, segment_id, boundary_index)`，段内从 1 开始编号。A 仍能读到全部 500 帧。 |
-| [分支身份与来源](repos/pvz-control/README.md#历史分支与在线位置) | B 的身份和父边界一经建立就固定。B 继承到第 234 帧为止，A 之后的 266 帧及新增历史只在 A 的路线中。 |
+| [分支身份与来源](repos/pvz-api/README.md#历史分支与在线位置) | B 的身份和父边界一经建立就固定。B 继承到第 234 帧为止，A 之后的 266 帧及新增历史只在 A 的路线中。 |
 | 分支 tip 与活动位置 | tip 指向本支最后确认的边界。一个会话只有一个实际执行位置。登记 B 不会让游戏回到 6110。 |
 | [恢复材料](repos/trajectory-loader/README.md#从目标帧建立执行起点) | 检查点可按需捕获、释放。记录仍可读。要在 6110 真正出手，还需恢复或重算到该边界并核验。 |
 
-[已验证的在线恢复](evidence/loss-restore/README.md) 用的是 tick 4696 的有效检查点。从任意段内帧恢复执行仍待验证。[第一阶段回归](https://github.com/pvz-agent-lab/pvz-control/issues/2) 先离线验证共享前缀、原后缀和父引用稳定性。
+[已验证的在线恢复](evidence/loss-restore/README.md) 用的是 tick 4696 的有效检查点。从任意段内帧恢复执行仍待验证。[第一阶段回归](https://github.com/pvz-agent-lab/pvz-api/issues/2) 先离线验证共享前缀、原后缀和父引用稳定性。
 
 ## 恢复时分别检查什么
 
