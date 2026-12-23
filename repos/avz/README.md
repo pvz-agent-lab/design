@@ -1,10 +1,14 @@
-# avz · 在原版规则下消除不可控随机性
+# AsmVsZombies · 单个游戏进程的高精度控制
 
 [框架](../../README.md) · [执行计划 E0 / E1](../../priority.md) · [Runtime 设计](../../sources/online-control/avz/01_Runtime与原生脚本SDK.md)
 
-已在 [AvZ 主线](https://github.com/pvz-agent-lab/avz) 实现游戏线程内的保存、恢复和受控推进。[首轮实测](../../evidence/avz-20261217/README.md) 和 [判负恢复](../../evidence/loss-restore/README.md) 仅适用于指定副本。
+[组织 fork](https://github.com/pvz-agent-lab/AsmVsZombies) 直接派生自 [vector-wlc/AsmVsZombies](https://github.com/vector-wlc/AsmVsZombies)。沿用 AvZ 脚本接口，扩展随机状态控制、精确推进、同进程检查点和游戏线程钩子。[首轮实测](../../evidence/avz-20261217/README.md)和[判负恢复](../../evidence/loss-restore/README.md)仅适用于对应副本。
 
-[v0.2.0 发布物](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.2.0) 中的 `avz-source.tar.gz` 提供对应的游戏内桥和构建入口，见归档内 `runtime/online/README.md`。AvZ 在运行时接收局面和卡组，校验实际棋盘。阵型仓维护输入数据，控制端负责挂载、Wine 和容器生命周期。固定回归阵型不得进入在线构建依赖。
+## 上游协作和分发
+
+- [薄 fork 维护](https://github.com/pvz-agent-lab/AsmVsZombies/issues/1)要求保持普通脚本的默认行为。向上游贡献时从目标基线选取功能、测试与通用说明，组织维护记录留在 fork。合入后同步上游并核验重复补丁。
+- [通用构建](https://github.com/pvz-agent-lab/AsmVsZombies/issues/2)提供可固定的源码、编译约束、注入器和自检。构建无需在线协议、具体阵型或游戏文件。实机验收另用自备副本。
+- [v0.3.1 发布物](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.3.1) 的 `avz-source.tar.gz` 含当时的 `runtime/online`。迁移后 [pvz-api](../pvz-api/README.md#分发产物) 编译和发布在线 DLL，维护运行时场景适配、文件通信、Wine 与容器生命周期。阵型仓提供场景数据。
 
 保留原版出怪与战斗分布，让同一起点和相同输入产生可比较的后继。不同种子仍需覆盖不同对局。固定出怪表只适合专门的测试任务。
 
@@ -12,12 +16,12 @@
 
 | 远端引用 | 可以利用的东西 | 限制 |
 | --- | --- | --- |
-| `master c42676c` | AvZ 2.9.2、原生 C++ SDK、编译和注入能力 | 该提交没有合入下面的 RNG 补丁 |
+| `上游基线 c42676c` | AvZ 2.9.2、原生 C++ SDK、编译和注入能力 | 该提交没有合入下面的 RNG 补丁 |
 | [lvz/l1-determinism-primitives · e266e18](../../sources/avz/e266e18/LVZ-FORK-NOTES.md) | 全局 MT19937 的 624 个字和游标、线程 CRT 随机状态、MjClock 与 AppUpdateCount 访问原语 | 说明记录了 57 项离线自检。只对指定版本有证据，未由该分支证明真实游戏恢复 |
 | [codex/issue1-governance · 26fce07](../../sources/avz/26fce07/docs/lvz/patch-registry.md) | 已有差异项和旧 overlay 核查清单 | 当时的四仓职责与迁移建议已经过时 |
 | [本地 v28](../search/evidence.md) | 棋盘序列化、部分策略状态及游戏随机流的预测副本经验 | 局部摘要和四次预测偏差，需按版本逐项对照 |
 
-首项实现从 `e266e18` 接续，和 `c42676c` 对读差异。保留原版随机算法。实际通过范围见本机 AvZ 的验证报告，旧分支说明只作历史证据。
+首项实现从 `e266e18` 接续，和 `c42676c` 对读差异。保留原版随机算法。实际通过范围见上方两份实测记录，旧分支说明只作历史证据。
 
 ## 首个支持范围
 

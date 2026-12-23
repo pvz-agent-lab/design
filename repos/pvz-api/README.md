@@ -1,8 +1,8 @@
 # PvZ API · 一局游戏的控制权
 
-[项目总览与进程图](../../README.md#两个入口一个执行系统) · [安装与第一局](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/README.md) · [验收清单](../../acceptance.md) · [设计议题 #11](https://github.com/pvz-agent-lab/design/issues/11)
+[项目总览与进程图](../../README.md#两个入口一个执行系统) · [安装与第一局](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/README.md) · [验收清单](../../acceptance.md) · [设计议题 #11](https://github.com/pvz-agent-lab/design/issues/11)
 
-独立 Agent 在 Linux 或 WSL2 上调用 `pvz play --game GAME.zip --scenario FILE --seed random`。受管模式按工作目录保存上下文，CLI 退出后 Worker 停在最后确认的边界。程序也可自行启动 `pvz daemon`，显式传 socket、会话、写租约和预期位置。详见[场景与会话说明](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/scenarios.md)。
+独立 Agent 在 Linux 或 WSL2 上调用 `pvz play --game GAME.zip --scenario FILE --seed random`。受管模式按工作目录保存上下文，CLI 退出后 Worker 停在最后确认的边界。程序也可自行启动 `pvz daemon`，显式传 socket、会话、写租约和预期位置。详见[场景与会话说明](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/scenarios.md)。
 
 ## 接口与实现
 
@@ -12,7 +12,8 @@
 | --- | --- |
 | Go CLI 和 Python SDK | 独立实现公开协议。人或 LLM 可逐次调用 CLI，程序或 RL 环境可用 SDK 循环操作。特征、奖励和策略由调用者定义。 |
 | Session Controller | 每局独立仲裁写入、代次、请求重试、分支与历史。当前 Go 程序以 `pvz daemon` 运行控制器。受管模式按工作目录找到本局，无需全局 PvZ 服务。 |
-| [AvZ fork](../avz/README.md) | 沿用 AvZ 的游戏内 C++ 接口，补充随机状态、精确推进、检查点与私有桥接。原版游戏执行规则。 |
+| [AvZ fork](../avz/README.md) | 沿用 AvZ 的游戏内 C++ 接口，补充随机状态、精确推进与检查点。原版游戏执行规则。 |
+| pvz-api 在线适配层（迁移目标） | 在游戏内调用 AvZ，解析场景输入和私有请求，生成回执。维护 DLL 入口、构建与分发。 |
 | Docker 与 Worker | Docker 管理容器，Worker 启动和看护游戏。控制器通过私有文件与游戏内桥接通信。 |
 
 直接编写 AvZ C++ 脚本是另一种游戏内用法。外部客户端只依赖公开协议，无需读取 Worker 文件或链接 AvZ。
@@ -25,7 +26,7 @@ Go CLI 和 Python SDK 分别实现同一套请求与回执。两者用私有 Uni
 sequenceDiagram
     participant C as Go CLI
     participant D as Session Controller
-    participant W as Worker 内的 AvZ
+    participant W as Worker 内的在线 DLL
     participant S as Python SDK
     C->>D: play 发出 session.create
     D->>W: 创建实例并传入起点与种子
@@ -36,21 +37,22 @@ sequenceDiagram
     D-->>S: 写租约
     S->>D: advance 带预期边界和请求 ID
     D->>D: 先记入请求日志
-    D->>W: 执行有界推进
-    W-->>D: 实际次数、结果和末帧
+    D->>W: 私有挂载目录写入 request-N
+    W->>W: 核对边界后调用 AvZ 有界推进
+    W-->>D: reply-N 返回实际次数、结果和末帧
     D-->>S: 确认后返回新边界
     S->>D: lease.release
     C->>D: observe 同步边界，再显式申请租约
 ```
 
-图中两个入口共用同一 socket 和会话 ID。受管 CLI 将租约保存在私有上下文，普通输出不包含令牌。交接后，原操作者若要重新写入，需同步局面、重新决策并显式领取租约。跨入口用例见[重连测试](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/tests/reconnect.py)。
+图中两个入口共用同一 socket 和会话 ID。只有客户端到控制器走公开协议。控制器使用 Docker 管理生命周期，日常操作直接通过每局私有目录与 DLL 交换文件，容器以 `--network none` 运行。受管 CLI 将租约保存在私有上下文，普通输出不包含令牌。交接后，原操作者若要重新写入，需同步局面、重新决策并显式领取租约。跨入口用例见[重连测试](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/reconnect.py)。
 
 ## Daemon 最小状态与行为
 
 1. **会话。** 一局绑定一个 Worker、一个 Wine prefix、一个游戏实例和一个活动位置。同一时刻至多一个写持有者。外部逐步控制和原生脚本不能同时驱动同一局。
 2. **动作。** `BoundaryRef = (session, generation, tick, phase, state_version)`。同 tick 的动作按回执更新状态版本。只有显式推进请求消耗模拟步数。提前判负或过轮时保留实际执行量。确认过轮后可观察或关闭，本版本不能继续下一轮或回退上一轮。
 3. **重投。** 在同一有效代次内，对相同请求 ID 和相同规范请求体返回原回执，异体冲突。旧代次变更请求返回 `stale_generation`，同代次过期决定返回 `stale_observation`。历史回执可用 `request show ID` 查询。回执不能恢复已撤销的租约。
-4. **分支。** v0.2.0 的 checkout 只接受有效的同局检查点，使用 `native_restore` 并禁止隐式降级。成功后建立子分支并换代。若实际结果未知，先停止后续写入并查证。
+4. **分支。** v0.3.1 的 checkout 只接受有效的同局检查点，使用 `native_restore` 并禁止隐式降级。成功后建立子分支并换代。若实际结果未知，先停止后续写入并查证。
 5. **材料。** 历史帧、在线检查点和持久材料各有独立寿命。AvZ 保存内存快照。Daemon 管理引用和释放。公开 Reader 读取封存历史。恢复到历史帧需要额外核验。
 
 ## 历史分支与在线位置
@@ -82,35 +84,63 @@ sequenceDiagram
 
 - **服务中断。** Daemon 在向私有文件通道提交原生命令前先登记意图。Worker 完成已收取的有界操作并保留回执。下一次受管调用接回原服务或启动同一目录的服务。核对实例、挂载、原请求 ID、序号、分支、状态摘要与检查点，只补记已经证实的执行结果。无法确认时保留未知，禁止重发未知动作。
 - **其他客户端已推进。** 旧观察即使遇到租约过期，也不能被自动更新后直接落子。先拒绝过期决定，再由调用者读取新观察和重新决策。重连本身不换代。
-- **游戏实例消失。** 最后确认的历史仍可供核验。旧检查点无法恢复，不能用缓存证明实例存活。v0.2.0 异常退出时存在误报，见[已知缺口](../../acceptance.md#v020-已知缺口)。
+- **游戏实例消失。** 最后确认的历史仍可供核验。旧检查点无法恢复，不能用缓存证明实例存活。v0.3.1 用 `worker_exited` 表示确认退出，用 `worker_unverified` 表示暂时无法核实。
 - **主动关闭。** `pvz close` 回收专用实例和私有通信目录并保留历史。退出终端不会关闭该局。原实例的内存状态无法跨游戏或宿主重启直接沿用。
+
+### 两个失败用例
+
+| 触发条件 | 必须观察到的结果 |
+| --- | --- |
+| 请求 R 已登记，游戏已接收 `advance 100`，Daemon 在回执落库前退出，Worker 存活 | 游戏完成该有界操作，可能因判负提前结束。新 Daemon 接回同一实例，以 R 和原序号核对回执和边界，只记一次实际步数。用 `session show` 取待核 ID，再用 `request show ID` 查证。证据不足时阻止后续写入，不能换 ID 再推进。 |
+| A 在边界 `1:100:4` 决定种植，B 获权并推进 17 tick 后释放。A 仍提交旧决定 | 同代次拒绝 `stale_observation`，即使租约空闲也不能自动获权落子。若 B 回档换代则拒绝 `stale_generation`。A 重新观察、决策和取得控制权后才能发新请求。 |
+
+[请求日志](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/cmd/pvz/journal.go)给出接回核对逻辑。[重连用例](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/reconnect.py)在已确认操作后停止服务，并验证 SDK 推进 17 tick 后旧 CLI 请求被拒。第一行更窄的中断窗口应在[集成验收](https://github.com/pvz-agent-lab/pvz-api/issues/3)单独核对。
 
 ## 分发产物
 
+**v0.3.1 已发布。** [发行页](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.3.1)提供 `pvz-linux-amd64`、预构建镜像、备用镜像构建材料 `worker-kit.tar.gz` 和含在线入口的 `avz-source.tar.gz`。安装器只装 CLI 与镜像。游戏由用户自备，场景可独立更换。
+
+**迁移后的发布流程**（[AsmVsZombies #2](https://github.com/pvz-agent-lab/AsmVsZombies/issues/2) 与 [pvz-api #3](https://github.com/pvz-agent-lab/pvz-api/issues/3)）
+
 ```mermaid
 flowchart LR
-    C["pvz-api 的 Go 源码"] --> B["pvz-linux-amd64"]
-    B --> CLI["pvz 命令行"]
-    B --> D["pvz daemon"]
-    A["AvZ 原生构建"] --> I["预构建 Worker 镜像"]
-    W["Wine 启动脚本"] --> I
-    F["fe-liangyi 开局材料"] --> S["独立场景包"]
-    P["pvz-api 的 Python 源码"] --> SDK["可选 SDK 与离线 Reader"]
+    A["AsmVsZombies 固定源码、注入器与自检"] --> N["pvz-api 原生构建"]
+    P["pvz-api 在线入口、私有协议与场景适配"] --> N
+    N --> K["在线 DLL、注入器、自检、许可与清单"]
+    K -->|校验套件| I["预构建 Worker 镜像"]
+    W["Wine、Xvfb、Python 和启动脚本"] --> I
+    G["pvz-api Go 源码"] --> B["pvz 二进制 · CLI 和 Daemon"]
+    F["fe-liangyi 或调用者"] --> S["独立场景"]
+    I --> R["用户启动一局"]
+    B --> R
+    S --> R
+    Z["用户自备游戏 ZIP"] --> R
+    Y["pvz-api Python 源码"] --> SDK["可选 SDK 与离线 Reader"]
 ```
 
-Go 客户端可以独立于 Python SDK 运行。Daemon 和 Worker 生命周期管理也移到 Go 后，预构建镜像让宿主无需安装 Python、Wine 或编译器。容器内部仍有 Python 等工具。[发行页](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.2.0)提供镜像、备用构建材料和单独的场景包，用户自备受支持的原版游戏。当前安装脚本仍强制取得两仪包，通用安装的验收尚未通过。
+### 安装依赖
+
+- **CLI** 是独立 Go 程序，发请求无需 Python。使用同版 Go Daemon 和预构建镜像后，整个运行时在 Linux x86-64 或 WSL2 宿主只需要 Docker 以及[安装脚本所需工具](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/README.md#安装运行时)，无需宿主 Python、Wine、Go 或 MinGW。
+- **容器内** [Worker 脚本](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/pvz_control/workers/wine/worker.sh)仍用 Python 准备游戏副本和临时用户档。
+- **可选 Python 工具**使用 Python 3.10+。在虚拟环境中检出 pvz-api 标签 `v0.3.1`，从其根目录执行 `python3 -m pip install .`。在线客户端导入 `pvz_control.Client` 并连接 socket。[离线读取](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/trajectory.md#从实录读取)导入 `pvz_control.trajectory.Recording`，只需封存文件。具体策略由调用者另行安装或编写，按其仓库要求固定依赖，再用 SDK 编排。此版基础包不附带策略注册表或 `Client.run_policy`。
+
+### 替换与回退
+
+1. 以 v0.3.1 归档作迁移对照。AvZ 先提供可独立构建的通用代码、注入器、自检和编译约束。pvz-api 锁定完整提交、源码摘要及工具链，链接自己的在线入口。静态库可选。
+2. 原生清单记录双方提交、工具链、EN 1051、i686、桥协议、许可、各文件摘要和离线自检结果。镜像组装只消费校验通过的套件，无需挂载 AvZ 源码。离线自检通过后仍需用自备副本复测同源 ABA/BAB。
+3. 同一套二进制分别加载两个场景，核对模式、卡组、阳光、明牌和旗数，并拒绝非法输入。再开两个隔离实例，验证并行请求、单局回档及关闭互不影响。通过下表对照后再切换默认安装版本。保留旧版 CLI、镜像、清单与来源，回退时用成套旧版新开一局。
 
 ## 版本与兼容性
 
-| 接口 | v0.2.0 基线 | 更换实现时必须核对 |
+| 接口 | v0.3.1 公开基线 | 更换实现时必须核对 |
 | --- | --- | --- |
-| 公共控制协议 | [pvz-control.v1](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/protocol.go)，私有 UDS，4 字节小端长度和 UTF-8 JSON，单帧上限 2 MiB | 两个客户端分别编码同一请求，核对实际结果、拒绝原因、幂等和代次 |
-| CLI 与 Daemon | [同一个 Linux amd64 二进制](https://github.com/pvz-agent-lab/pvz-api/tree/v0.2.0/cmd/pvz)，分进程运行 | 先验证直连，再验证受管模式与跨进程恢复。旧服务活动局使用原版本结束，新版本用独立状态目录 |
-| Worker 与原生桥 | [私有 files-v2](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/worker.go)，镜像 `pvz-worker-wine:0.2.0`，原生源码见同版本 `avz-source.tar.gz` | 按[发行清单](https://github.com/pvz-agent-lab/pvz-api/releases/download/v0.2.0/manifest.json)核对镜像和原生文件摘要。备用构建另记身份 |
-| 场景 | [清单与直接读档](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/scenarios.md#输入)，PC 英文 1.0.0.1051。清单没有独立版本号 | 核对来源、内容摘要、卡组、模式、旗数和首帧。同种子布局与原生档不保证互换重放 |
-| Python 扩展 | [同标签源码](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pyproject.toml)的包版本为 0.1.1。按源码标签安装可选 SDK | `Client.compare` 与 `Client.run_policy` 是客户端组合。Go CLI 不提供这些命令。具体策略从基础客户端解耦仍待完成 |
-| 公开轨迹 | [pvz-trajectory/0.1](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/trajectory.md)，含可缺省的起点信息 | 区分旧字段缺失和实际空值，新增终局需要支持该结果的 Reader。旧 `lvz.*` 格式独立维护，未承诺直接兼容 |
+| 公共控制协议 | [pvz-control.v1](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/cmd/pvz/protocol.go)，私有 Unix socket，4 字节小端长度加 UTF-8 JSON，单帧上限 2 MiB | 两个客户端分别编码同一请求，核对结果、拒绝原因、幂等和代次 |
+| CLI 与 Daemon | [同一个 Linux amd64 二进制](https://github.com/pvz-agent-lab/pvz-api/tree/v0.3.1/cmd/pvz)，分进程运行 | 核对直连、受管模式与重连。旧活动局用原版本结束，新版本用独立状态目录 |
+| Worker 与原生桥 | [镜像运行时](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tools/build_worker.sh)为 `files-v3`，容器[端点标签](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/cmd/pvz/worker.go)仍为 `files-v2`。镜像 `pvz-worker-wine:0.3.1`，AvZ 源码 `351c58dff7c03c8e69c7ce7bfcae7afec696eb15` | 按[发行清单](https://github.com/pvz-agent-lab/pvz-api/releases/download/v0.3.1/manifest.json)核对镜像、源码归档和原生文件摘要。备用构建另记身份，端点同名不能证明不同镜像可互换 |
+| 场景 | [清单或直接读档](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/scenarios.md#输入)，PC 英文 1.0.0.1051。清单随发行版固定，没有独立版本号 | 核对来源、内容摘要和首帧。相同种子的布局型与存档型起点不保证重放一致 |
+| Python 扩展 | [同标签源码](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/pyproject.toml) 的发行名和包版本为 `pvz-control 0.2.0` | 按源码标签安装，验证 SDK 与 CLI 交接及离线导入，旧策略调用按[迁移说明](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/scenarios.md)调整 |
+| 公开轨迹 | [pvz-trajectory/0.1](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/trajectory.md)，旧文件可缺少 `root.scenario` 与 `metadata.rejections` | 以[旧样例](https://github.com/pvz-agent-lab/pvz-api/tree/v0.3.1/tests/fixtures/trajectory)验证分支、帧引用和拒绝信息。缺字段表示未知。旧 `lvz.*` 格式继续用对应历史工具 |
 
 ## 历史决议与范围
 
-[命名决议](../../sources/workspace/NAMING-AND-DECISIONS.md)列出了规划中的脚本、异步任务、数据集和训练适配入口。当前命令以[发布版命令表](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/main.go#L16-L31)为准。早期[控制实验](../../evidence/control-20261217/README.md)和[重连实验](../../evidence/daemon-restart/README.md)保留各自版本的结果。
+[命名决议](../../sources/workspace/NAMING-AND-DECISIONS.md)列出了规划中的脚本、异步任务、数据集和训练适配入口。当前命令以[发布版命令表](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/cmd/pvz/main.go#L16-L31)为准。早期[控制实验](../../evidence/control-20261217/README.md)和[重连实验](../../evidence/daemon-restart/README.md)保留各自版本的结果。

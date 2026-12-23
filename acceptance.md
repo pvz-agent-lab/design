@@ -21,9 +21,9 @@
 
 ## v0.2.0 已知缺口
 
-本节记录[发布版本](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.2.0)的基线，供修复后复测。下表中的偏差仍然存在。版本更新时保留复现条件，另记修复版本。
+本节记录[发布版本](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.2.0)的基线，供修复后复测。下表只描述当时版本。[v0.3.1 的接口与兼容范围](repos/pvz-api/README.md#版本与兼容性)另列。
 
-| 编号 | 复现方式与当前结果 |
+| 编号 | 复现方式与当时结果 |
 | --- | --- |
 | 01 | 已有匹配镜像，离线材料只提供正确的 CLI，缺少两仪包时[安装脚本](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/install.sh#L27-L42)退出。单独使用可执行文件和镜像加载[泳池布局](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/tests/fixtures/scenarios/pool.json)可以开局 |
 | 02 | [SDK 顶层](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pvz_control/__init__.py)直接导入 PepperWatch。另有通用动作缺口，[协议](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/protocol.go#L137-L144)只支持铲南瓜，无法指定铲除池阵的普通豌豆 |
@@ -52,7 +52,9 @@ done
 test "$failed" = 0
 ```
 
-**v0.2.0 实测**　正常读取返回 root、keep、shovel。分别阻止导入上述任一模块，都在打开样例前报 `ModuleNotFoundError`。单独阻止 `pvz_control.tactics`、`pvz_events` 或 `fe_liangyi` 后读取均成功。原因是 [父包初始化](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pvz_control/__init__.py#L2-L5) 主动导入了 Client 与 PepperWatch。没有观察到 Reader 发起网络连接或执行策略。可以先改为延迟导出，保留已有导入路径。
+**v0.2.0 实测**　正常读取返回 root、keep、shovel。分别阻止导入上述任一模块，都在打开样例前报 `ModuleNotFoundError`。单独阻止 `pvz_control.tactics`、`pvz_events` 或 `fe_liangyi` 后读取均成功。原因是 [父包初始化](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pvz_control/__init__.py#L2-L5) 主动导入了 Client 与 PepperWatch。没有观察到 Reader 发起网络连接或执行策略。
+
+**v0.3.1 复测**　从标签 `v0.3.1` 取出 `pvz_control` 和 `hammer.pvz`，在两个独立 Python 3.12 进程中分别阻止上述模块，两个断言均通过。[父包](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/pvz_control/__init__.py)现在延迟导入客户端。此用例仅覆盖离线读取。
 
 ## 现有回归入口
 

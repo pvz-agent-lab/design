@@ -2,11 +2,11 @@
 
 [PvZ API](https://github.com/pvz-agent-lab/pvz-api) 为原版游戏增加进程外编程接口，让人和独立 Agent 观察、出手、试招和回档，再从同一份历史核对结果。**游戏负责执行，控制端负责仲裁，调用者决定打法。** 换阵型、换评分或换 Agent 时，游戏控制协议应当保持原有含义。
 
-[安装并开局](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/README.md) · [架构决议与参考实现](architecture-references.md) · [十项验收清单](acceptance.md) · [实施顺序](priority.md)
+[安装并开局](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/README.md) · [架构决议与参考实现](architecture-references.md) · [十项验收清单](acceptance.md) · [实施顺序](priority.md)
 
 ## 两个入口，一个执行系统
 
-`PvZ API v0.2.0` 在 Linux x86-64 / WSL2 上用同一份 Go 可执行文件提供 CLI 和 Daemon。Agent 直接调用 CLI，程序可以用 Python SDK。两者独立连接同一局的会话控制器（Daemon），宿主只用 CLI 时无需 Python。安装命令和可用参数以[发布版说明](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/scenarios.md)为准。
+`PvZ API v0.3.1` 在 Linux x86-64 / WSL2 上用同一份 Go 可执行文件提供 CLI 和 Daemon。Agent 直接调用 CLI，程序可以用 Python SDK。两者独立连接同一局的会话控制器（Daemon），宿主只用 CLI 时无需 Python。安装命令和可用参数以[发布版说明](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/scenarios.md)为准。
 
 ```mermaid
 flowchart TD
@@ -15,9 +15,14 @@ flowchart TD
   CLI -->|pvz-control.v1| D["Session Controller · Go Daemon"]
   SDK -->|pvz-control.v1| D
   D -->|创建和核对容器| Docker["Docker Engine"]
-  Docker --> W["Wine Worker"]
-  W -->|启动进程| G["PvZ 与 AvZ Runtime"]
-  D <-->|私有文件通道| G
+  Docker --> W
+  subgraph A["Worker A · 独立容器"]
+    W["worker.sh"] --> X["Xvfb 和独立 Wine 前缀"]
+    W -->|Wine 启动| G["PvZ 进程 · 在线 DLL 调用 AvZ"]
+    W --> I["短时运行的原生注入器"]
+    I -->|加载 DLL| G
+  end
+  D <-->|私有目录 A| G
   D -->|请求日志和逐帧记录| Raw["私有会话材料"]
   Raw -->|显式离线导出| T["封存轨迹"]
   T --> R["离线 Reader"]
@@ -25,6 +30,10 @@ flowchart TD
   R --> F["阵型复盘"]
   E --> F
 ```
+
+**多局并行。** 图中是一局。另一局用单独的上下文、Unix socket、Daemon、通信目录和 Worker。两局可共享同一镜像和只读游戏包，各自持有游戏线程、随机流和检查点。多个客户端连到同一端点时仍只有一局。无需全局调度服务。
+
+**源码归属。** [AsmVsZombies](https://github.com/pvz-agent-lab/AsmVsZombies) 是上游同名的 AvZ 薄 fork，维护单进程高精度控制。按 [#11](https://github.com/pvz-agent-lab/design/issues/11) 的分工，pvz-api 接管在线 DLL 入口、通信、场景适配及发布。v0.3.1 仍把在线桥源码放在 AvZ 归档里。见[请求时序](repos/pvz-api/README.md#两个入口怎样配合)、[分发与迁移](repos/pvz-api/README.md#分发产物)和[兼容矩阵](repos/pvz-api/README.md#版本与兼容性)。
 
 - **谁能写。** 每局只有一个活动位置和一份有效写租约。CLI 退出后游戏保留在确认边界。Daemon 重启先核对原实例和未决请求。任何入口都不能绕过仲裁直接修改棋盘。[控制协议与部署](repos/pvz-api/README.md)
 - **谁来试招。** 调用者指定基准操作和干预，使用检查点、单次动作、显式推进和回退做[同父对照](repos/tactics/README.md)。Go CLI 不替调用者生成候选或评分。过轮后当前版本无法回到上一轮的检查点。
@@ -42,11 +51,11 @@ flowchart TD
 
 ## 轨迹的三种用途
 
-设计页按职责命名，目录名不代表独立仓库或已发布软件包。[命名决议](sources/workspace/NAMING-AND-DECISIONS.md#L24-L39) 将记录、恢复和数据集分别定义。新版公共读写实现在 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/v0.2.0/pvz_control/trajectory)，旧 [trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 面向历史格式。
+设计页按职责命名，目录名不代表独立仓库或已发布软件包。[命名决议](sources/workspace/NAMING-AND-DECISIONS.md#L24-L39) 将记录、恢复和数据集分别定义。新版公共读写实现在 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/v0.3.1/pvz_control/trajectory)，旧 [trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 面向历史格式。
 
 | 职责 | 交付物 | 边界 |
 | --- | --- | --- |
-| [trajectory-recorder 与 Reader](repos/trajectory-recorder/README.md) | 封存记录、可核验的帧和分支引用 | 离线读历史无需启动游戏。现有导入耦合见[验收清单](acceptance.md#离线依赖检查) |
+| [trajectory-recorder 与 Reader](repos/trajectory-recorder/README.md) | 封存记录、可核验的帧和分支引用 | 离线读历史无需启动游戏。依赖隔离复测见[验收清单](acceptance.md#离线依赖检查) |
 | [trajectory-loader](repos/trajectory-loader/README.md) | 从持久材料制定重放计划并核对目标 | 能读某帧不保证能在那里继续执行。任意帧重建仍待验证 |
 | [trajectory-dataset](repos/trajectory-dataset/README.md) | 索引、样本、同源分组和数据集切分 | 按任务隔离教师未来与学生输入，属于后续交付 |
 
@@ -86,6 +95,6 @@ flowchart LR
 
 [在线搜索](repos/search/README.md)、[策略综合](repos/strategy-synthesis/README.md)、[模型训练](repos/strategy-train/README.md)和[录像](repos/video/README.md)各有独立用途。完成一次 CLI 对局无需启动这些组件。
 
-- 当前版本的能力、已知问题与验收步骤见[验收清单](acceptance.md)。参考实现与本项目的取舍见[架构决议](architecture-references.md)。
+- 历史基线、已知问题与验收步骤见[验收清单](acceptance.md)。参考实现与本项目的取舍见[架构决议](architecture-references.md)。
 - [原生分支](evidence/avz-20261217/README.md)、[早期双入口](evidence/control-20261217/README.md)、[策略实验](evidence/llm-20261217/README.md)、[Daemon 接回](evidence/daemon-restart/README.md)及[判负恢复](evidence/loss-restore/README.md)记录当时的构建与实验范围。旧命令以对应实验版本为限。
 - 旧设计分歧见[历史决议筛选](review.md)，原文见[资料索引](sources/README.md)。
