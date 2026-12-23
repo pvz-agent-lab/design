@@ -19,6 +19,36 @@
 | 09 | 拒绝、未知与重投 | 明确拒绝且证明无状态变化的动作保留审计，后续有效分支可封存。未知写入先查原请求，不能静默跳过或换 ID 重投。同一有效代次同 ID 同体取原回执，异体报冲突 |
 | 10 | 教师与评估 | 同一开局分别声明种子可见性、观察范围、回档权限和预算。更改教师试算结果或理由后，受限学生输入逐字节不变。选择动作和探索候选分列 |
 
+## v0.3.1 验收进度
+
+截至 2026-12-23，[发布基线](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.3.1)使用 files-v3。[主线 331bf0f](https://github.com/pvz-agent-lab/pvz-api/tree/331bf0f8f23a303c2d0f7bef17de7c24832e8f57)将在线桥移入 pvz-api，按 [avz.lock](https://github.com/pvz-agent-lab/pvz-api/blob/331bf0f8f23a303c2d0f7bef17de7c24832e8f57/native/online/avz.lock) 固定 AvZ。files-v4 / 0.4.0-dev 尚未发布。[观测盘点](repos/pvz-api/observations.md)列出候选字段，[恢复审计](repos/avz/restore-audit.md)保留旧构建的通过范围与反例。
+
+本轮在 331bf0f 干净检出中用 Python 3.12 执行以下命令，分别通过 20 项和 2 项。与 v0.3.1 比较，`pvz_control` 及这三份测试源码无差异。下表中的实机测试入口只核对了代码，未据此判定新版 Worker 通过。
+
+```sh
+python -B -m unittest discover -s tests -p "test_trajectory*.py"
+python -B -m unittest discover -s tests -p "test_sdk_boundary.py"
+```
+
+| 编号 | 已核对的证据 | 仍需验证 |
+| --- | --- | --- |
+| 01 | [安装器](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/install.sh)分开交付 CLI 与镜像。[双实例脚本](https://github.com/pvz-agent-lab/pvz-api/blob/331bf0f8f23a303c2d0f7bef17de7c24832e8f57/tools/verify_isolation.py)可核对端点隔离 | 用同版产物对照泳池布局与真实原生档。两个布局只覆盖布局输入 |
+| 02 | [SDK 测试](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/test_sdk_boundary.py)通过，策略与对照已移出基础接口 | [协议](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/cmd/pvz/protocol.go)支持铲壳，普通植物铲除仍缺 |
+| 03 | [公开样例](https://github.com/pvz-agent-lab/pvz-api/tree/v0.3.1/tests/fixtures/trajectory)离线复测。pvz-events 0.1.1 本地候选用同一 Reader 通过 11 项测试。5306 已举锤、5331 首见死亡状态，保壳净少 24 HP，另一支主动铲除 3460 HP 的壳 | 命中、伤害来源未知。更换核心名单后的评分隔离留给调用方 |
+| 04 | [交接](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/reconnect.py)和[游标恢复](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/cli_resilience.py)已有入口 | 重测原服务身份、别名及跨进程游标丢失 |
+| 05 | [会话故障处理](repos/pvz-api/README.md#停机接回与关闭)区分退出和无法核实。重连脚本覆盖已确认操作后停服 | 单测已接收推进尚未回执时中断 Daemon，确认实际步数、旧租约失效且动作只执行一次 |
+| 06 | 实录在 4431 先荷叶后核，判负请求 70 次实际 31 次，两帧同为 7267。合成过轮记录校验通过 | 实机复测判负、过轮与未确认转场，同 tick 种植再铲除要另验 |
+| 07 | 500 次推进的合成段在第 234 次更新后分叉，父路线追加后原引用稳定。实录回档父边界为 4696 | 释放句柄后再读双支历史。任意帧在线恢复还需兼容材料 |
+| 08 | 阻止在线客户端及策略导入后仍读到 hammer 三支，见下方检查 | 新包安装后重复运行 |
+| 09 | [导出测试](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/test_trajectory_export.py)通过，核实的无变化拒绝可保留，状态变化、缺回执等仍阻断 | 另测实机回执丢失、同体重取与异体冲突 |
+| 10 | [观察与决策记忆](repos/pvz-api/observations.md)已列出任务边界 | 尚无受限输入逐字节不变的验收证据，同账户不能证明盲测隔离 |
+
+### 开放议题与验收对应
+
+- [design #9](https://github.com/pvz-agent-lab/design/issues/9) 对应 03。候选重复提取一致，证据保留帧引用与规则版本。冰卡 6281 计满、6282 可用、6976 种下，间隔 694 cs。遮掉 5200–5202 的僵尸样本后，冻结与减速均在 5199 截断，5203 重开。尚待确认包的独立版本与后续采集范围。
+- [design #10](https://github.com/pvz-agent-lab/design/issues/10) 的[总览](README.md#从推进段中间分叉)、[控制端](repos/pvz-api/README.md#历史分支与在线位置)、[记录](repos/trajectory-recorder/README.md#帧引用与继承)和[恢复](repos/trajectory-loader/README.md)均以第 234 帧、tick 6110 为父边界。[pvz-api #1](https://github.com/pvz-agent-lab/pvz-api/issues/1) 与 [#2](https://github.com/pvz-agent-lab/pvz-api/issues/2) 可据 06–09 复核离线范围。
+- [pvz-api #3](https://github.com/pvz-agent-lab/pvz-api/issues/3) 还需成套发布与干净安装证据。[#4](https://github.com/pvz-agent-lab/pvz-api/issues/4) 的[跨语言用例](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/compat_v1.py)依赖旧 Python 服务与假 Worker，需单独运行。[#5](https://github.com/pvz-agent-lab/pvz-api/issues/5) 和 [#6](https://github.com/pvz-agent-lab/pvz-api/issues/6) 复核 04–07、09 及回退说明。[#7](https://github.com/pvz-agent-lab/pvz-api/issues/7) 的续租性能比较未开展。
+
 ## v0.2.0 已知缺口
 
 本节记录[发布版本](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.2.0)的基线，供修复后复测。下表只描述当时版本。[v0.3.1 的接口与兼容范围](repos/pvz-api/README.md#版本与兼容性)另列。
@@ -58,9 +88,9 @@ test "$failed" = 0
 
 ## 现有回归入口
 
-- [重连与交接](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/tests/reconnect.py)覆盖租约、重接、同体重投和过期写入。[请求边界测试](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/control_test.go)补充异体冲突等用例。
-- [判负恢复](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/tests/loss_restore.py)与[过轮](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/tests/round_complete.py)分别检查提前终止。过轮夹具使用合成防线，只验结算接口。实机命令见[复核步骤](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/scenarios.md#实机复核)。
-- [历史轨迹测试](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/tests/test_trajectory.py)覆盖段内分支和完整性。运行这些测试不代表已经验证任意帧在线恢复。
+- [重连与交接](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/reconnect.py)覆盖租约、重接、同体重投和过期写入。[请求边界测试](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/cmd/pvz/control_test.go)补充异体冲突等用例。
+- [判负恢复](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/loss_restore.py)与[过轮](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/round_complete.py)分别检查提前终止。过轮夹具使用合成防线，只验结算接口。实机命令见[复核步骤](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/scenarios.md#实机复核)。
+- [历史轨迹测试](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/test_trajectory.py)覆盖段内分支和完整性。运行这些测试不代表已经验证任意帧在线恢复。
 
 ## 提交评审时
 

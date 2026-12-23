@@ -25,7 +25,7 @@
 
 ## 接口与历史范围
 
-v0.2.0 的 [Python SDK](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pvz_control/client.py) 还提供可选的 `Client.compare` 和 `Client.run_policy`。它们会发出多条真实请求。[早期 CLI 实验](../../evidence/control-20261217/README.md)中的复合命令仅适用于当时版本。当前命令见 [Go CLI](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/cmd/pvz/main.go#L16-L31)。[策略实操](../../evidence/llm-20261217/README.md)保留原有实验材料。
+v0.2.0 的 [Python SDK](https://github.com/pvz-agent-lab/pvz-api/blob/v0.2.0/pvz_control/client.py) 还提供可选的 `Client.compare` 和 `Client.run_policy`。它们会发出多条真实请求。[早期 CLI 实验](../../evidence/control-20261217/README.md)中的复合命令仅适用于当时版本。v0.3.1 已移除复合策略接口，调用方用[公开原语](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/cmd/pvz/main.go)组织对照。[策略实操](../../evidence/llm-20261217/README.md)保留原有实验材料。
 
 ## 教师与学生
 
