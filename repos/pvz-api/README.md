@@ -6,7 +6,7 @@
 
 ## 接口与实现
 
-[仓库 `pvz-api`](https://github.com/pvz-agent-lab/pvz-api) 维护公开协议、会话控制器和两个客户端。原名 `pvz-control`。更名保留协议标识 `pvz-control.v1`、Python 发行名 `pvz-control`、导入名 `pvz_control` 和状态目录 `pvz-control-go`。
+[仓库 `pvz-api`](https://github.com/pvz-agent-lab/pvz-api) 维护公开协议、会话控制器和两个客户端。原名 `pvz-control`。v0.3.1 保留了旧 Python 包名。0.4 开发版统一发行名为 `pvz-api`，推荐导入 `pvz_api`，保留旧脚本的 `pvz_control` 入口。公共协议 `pvz-control.v1` 和状态目录 `pvz-control-go` 保持不变。
 
 | 位置 | 职责 |
 | --- | --- |
@@ -117,6 +117,17 @@ flowchart LR
     Z["用户自备游戏 ZIP"] --> R
     Y["pvz-api Python 源码"] --> SDK["可选 SDK 与离线 Reader"]
 ```
+
+### 0.4 候选版的版本与分发
+
+CLI 和 Python 包从同一版本文件构建，分别安装。开发版在 CLI 显示为 `0.4.0-dev`，在 Python 显示为 `0.4.0.dev0`。事件包独立发版，依赖能读取普通铲除与跨进程恢复记录的 Python 包。下面的 v0.3.1 命令仍适用于该历史版本。
+
+正式发布前核对以下关系。
+
+- `pvz version` 返回的默认镜像标签必须和安装器加载的标签一致。测试不设置 `PVZ_IMAGE`，也不向 play 传 `--image`。
+- 核对实际容器的镜像 ID、发行清单的镜像 ID 及安装器预期值。镜像归档的 SHA-256 用于校验下载文件，镜像 ID 用于校验加载后的对象。
+- Worker 的 `lab.pvz.runtime` 和套件的 `bridge` 均应为 `files-v5`。通过开局回执验证持久保存能力。容器的端点标签另有用途，不能代替上述检查。
+- 在空镜像库和新目录验证安装、复装、开局、推进、保存、恢复与关闭。开发标签构建的验收不能替代正式发行物验收。
 
 ### 安装依赖
 
