@@ -19,6 +19,18 @@
 | 09 | 拒绝、未知与重投 | 明确拒绝且证明无状态变化的动作保留审计，后续有效分支可封存。未知写入先查原请求，不能静默跳过或换 ID 重投。同一有效代次同 ID 同体取原回执，异体报冲突 |
 | 10 | 教师与评估 | 同一开局分别声明种子可见性、观察范围、回档权限和预算。更改教师试算结果或理由后，受限学生输入逐字节不变。选择动作和探索候选分列 |
 
+## files-v5 主线实测
+
+2026-12-25，WSL2 Linux amd64、EN 1051。[API 124fff5](https://github.com/pvz-agent-lab/pvz-api/tree/124fff5ca31a7f5bad8cd95e38262e7140b08bc6) 使用 [AvZ 85fc7bc](https://github.com/pvz-agent-lab/AsmVsZombies/tree/85fc7bca1797097645ad7689fdb1c556f3db7913)，[事件层 505122b](https://github.com/pvz-agent-lab/pvz-events/tree/505122b4c8787538811c398fc31da59ddaabf91d) 使用配套 Reader。开发源码与正式发布分开验收。以下为集成候选和合入主线复测的合计范围。
+
+| 编号 | 复核证据 | 边界 |
+| --- | --- | --- |
+| 01、04 | 固定提交禁网构建，原生自检 31 项，Go 测试 33 项，API Python 测试 31 项，按合并后依赖安装事件包并通过 13 项测试 | 当前正式安装器仍提供 v0.3.1。0.4.0 正式产物需单独验证 |
+| 02、03 | [普通铲除](https://github.com/pvz-agent-lab/pvz-api/tree/124fff5ca31a7f5bad8cd95e38262e7140b08bc6/tests/shovel.py)覆盖裸地、带壳、带壳加荷叶及同 tick 种铲。物品按实例收取，旧 Worker 明确拒绝不支持的操作 | 主动移除不算掉血。命中与伤害来源仍需直接证据 |
+| 05、09 | [事务中断](https://github.com/pvz-agent-lab/pvz-api/tree/124fff5ca31a7f5bad8cd95e38262e7140b08bc6/tests/history_crash.py)覆盖提交前后强制退出。推进中断核对实际位置。确认动作后快照保存失败，重启可单独重试保存 | 未确认动作仍须查原请求。日志整体不可写时不能保证断电持久性 |
+| 06、07、08 | [持久化](https://github.com/pvz-agent-lab/pvz-api/tree/124fff5ca31a7f5bad8cd95e38262e7140b08bc6/tests/durable.py)覆盖 130 个手动保存点、22 个自动保存点、跨进程 500 帧后缀、新根离线读取。结算前一帧重载后重现相同结算。18,000 条合成分支经 CLI 与 SDK 分页读取 | 受信状态目录、相同构建和输入。任意段内帧自动重建、已核验前缀自动复用仍未实现 |
+| 10 | [历史反例与修复](evidence/four-capabilities/follow-up.md)记录首次阳光分歧。种子 42 的四个独立起点在前 900 次更新一致，首次阳光 tick 666，种子 101 为 435 | 仍需独立验证受限评估与长局。并发计划见 [API #16](https://github.com/pvz-agent-lab/pvz-api/issues/16) |
+
 ## v0.3.1 验收进度
 
 截至 2026-12-23，[发布基线](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.3.1)使用 files-v3。[主线 331bf0f](https://github.com/pvz-agent-lab/pvz-api/tree/331bf0f8f23a303c2d0f7bef17de7c24832e8f57)将在线桥移入 pvz-api，按 [avz.lock](https://github.com/pvz-agent-lab/pvz-api/blob/331bf0f8f23a303c2d0f7bef17de7c24832e8f57/native/online/avz.lock) 固定 AvZ。files-v4 / 0.4.0-dev 尚未发布。[观测盘点](repos/pvz-api/observations.md)列出候选字段，[恢复审计](repos/avz/restore-audit.md)保留旧构建的通过范围与反例。
@@ -54,9 +66,9 @@ python -B -m unittest discover -s tests -p "test_sdk_boundary.py"
 - 08　从固定提交的干净归档安装 pvz-control、pvz-events 和 fe-liangyi，pip check 通过。同时屏蔽客户端和策略模块后，离线 Reader 仍能读出 hammer 的 root、keep 和 shovel 三支。
 - [控制协议 #4](https://github.com/pvz-agent-lab/pvz-api/issues/4)　候选 Go CLI 通过 tests/compat_v1.py，使用 8df9afe 的 Python 服务和模拟 Worker。该项只验证协议。
 
-### 开放议题与验收对应
+### 议题与验收对应
 
-- [design #9](https://github.com/pvz-agent-lab/design/issues/9) 对应 03。候选重复提取一致，证据保留帧引用与规则版本。冰卡 6281 计满、6282 可用、6976 种下，间隔 694 cs。遮掉 5200–5202 的僵尸样本后，冻结与减速均在 5199 截断，5203 重开。尚待确认包的独立版本与后续采集范围。
+- [design #9](https://github.com/pvz-agent-lab/design/issues/9) 对应 03。候选重复提取一致，证据保留帧引用与规则版本。冰卡 6281 计满、6282 可用、6976 种下，间隔 694 cs。遮掉 5200–5202 的僵尸样本后，冻结与减速均在 5199 截断，5203 重开。主线事件包为 0.1.2，后续采集范围待确认。
 - [design #10](https://github.com/pvz-agent-lab/design/issues/10) 的[总览](README.md#从推进段中间分叉)、[控制端](repos/pvz-api/README.md#历史分支与在线位置)、[记录](repos/trajectory-recorder/README.md#帧引用与继承)和[恢复](repos/trajectory-loader/README.md)均以第 234 帧、tick 6110 为父边界。[pvz-api #1](https://github.com/pvz-agent-lab/pvz-api/issues/1) 与 [#2](https://github.com/pvz-agent-lab/pvz-api/issues/2) 可据 06–09 复核离线范围。
 - [pvz-api #3](https://github.com/pvz-agent-lab/pvz-api/issues/3) 还需成套发布与干净安装证据。[#4](https://github.com/pvz-agent-lab/pvz-api/issues/4) 的[跨语言用例](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/compat_v1.py)已按上节单独运行。[#5](https://github.com/pvz-agent-lab/pvz-api/issues/5) 和 [#6](https://github.com/pvz-agent-lab/pvz-api/issues/6) 复核 04–07、09 及回退说明。[#7](https://github.com/pvz-agent-lab/pvz-api/issues/7) 的续租性能比较未开展。
 

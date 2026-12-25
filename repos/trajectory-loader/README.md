@@ -4,7 +4,7 @@
 
 loader 是[独立的恢复职责](../../architecture-references.md#包和仓库的边界)。调用者直接提供历史引用，也可以经数据集定位材料。loader 解析持久材料、制定重放计划并核对目标，Daemon 编排 checkout，AvZ 实际执行。已有有效在线检查点可直接恢复，无需先封存历史或安装数据集工具。
 
-**能力范围**　[判负恢复实测](../../evidence/loss-restore/README.md)已在同一 worker 从 tick 7267 回到 tick 4696 的有效检查点，并核验另一条路线。[两仪实操](../../evidence/llm-20261217/README.md)也已从起点复跑两条选定路线。下面是通用加载目标，任意段内帧重建和持久检查点导入仍待验证。只读复盘使用 [Reader](../trajectory-recorder/README.md#帧引用与继承)，无需建立执行位置。
+**能力范围**　[判负恢复实测](../../evidence/loss-restore/README.md)已在同一 worker 从 tick 7267 回到 tick 4696 的有效检查点，并核验另一条路线。[两仪实操](../../evidence/llm-20261217/README.md)也已从起点复跑两条选定路线。[files-v5 验收](../../acceptance.md#files-v5-主线实测)已经覆盖受信私有上下文中同构建持久保存点的跨进程加载。任意段内帧自动重建仍待实现。只读复盘使用 [Reader](../trajectory-recorder/README.md#帧引用与继承)，无需建立执行位置。
 
 ## 从目标帧建立执行起点
 

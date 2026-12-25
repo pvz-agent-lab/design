@@ -6,7 +6,7 @@
 
 ## 接口与实现
 
-[仓库 `pvz-api`](https://github.com/pvz-agent-lab/pvz-api) 维护公开协议、会话控制器和两个客户端。原名 `pvz-control`。更名保留协议标识 `pvz-control.v1`、Python 发行名 `pvz-control`、导入名 `pvz_control` 和状态目录 `pvz-control-go`。
+[仓库 `pvz-api`](https://github.com/pvz-agent-lab/pvz-api) 维护公开协议、会话控制器和两个客户端。原名 `pvz-control`。v0.3.1 保留了旧 Python 包名。0.4 开发版统一发行名为 `pvz-api`，推荐导入 `pvz_api`，保留旧脚本的 `pvz_control` 入口。公共协议 `pvz-control.v1` 和状态目录 `pvz-control-go` 保持不变。
 
 | 位置 | 职责 |
 | --- | --- |
@@ -65,7 +65,9 @@ sequenceDiagram
 2. **切换执行。** 若要在 B 出手，先校验控制权和当前预期边界，按允许的路径[恢复或重算](../trajectory-loader/README.md#从目标帧建立执行起点)。核验成功才公布新的活动位置和 generation，拒绝旧代次的写入。新在线边界的状态版本可以重新计数，B 的父引用保持不变。
 3. **推进 tip。** 以本支预期旧 tip 为条件，按回执把 tip 更新到最后确认的实际边界。同一次执行只更新一次。排队、超时、结果未知时保留原 tip，先查证回执。部分推进后已确认的终局可成为新 tip。执行确认、记录写入和封存分别报告。
 
-**当前在线实现**　成功从有效检查点 checkout 时，Daemon 一并新建分支并换代。独立登记任意历史帧、从任意段内位置重建均属后续工作。波次变化只更新游戏状态，释放检查点只回收恢复材料。
+**开发版提交与位置**　files-v5 在开局和成功动作后自动保存，返回 commit_id。推进只增加 advance_offset。一次执行成功但保存失败时保留实际边界，调用方修复存储后只重试保存。匹配的游戏、镜像、场景和种子可在同一私有上下文的新进程重载。公开轨迹保留来源证据，无法替代私有恢复材料。详见[接口与失败语义](https://github.com/pvz-agent-lab/pvz-api/tree/124fff5ca31a7f5bad8cd95e38262e7140b08bc6/scenarios.md#持久提交与手动保存)。
+
+**当前在线实现**　成功从有效检查点 checkout 时，Daemon 一并新建分支并换代。独立登记任意历史帧、从任意段内位置重建均属后续工作。波次变化只更新游戏状态，释放手动检查点只回收相应恢复材料。自动提交随历史保留。
 
 在[判负恢复实测](../../evidence/loss-restore/README.md)中，原路线最后一次请求推进 70 次，实际更新 31 次后判负。`checkout.before` 指向刚离开的 tick 7267，原路线的 tip 留在那里。新分支的父边界来自 tick 4696 的检查点，generation 从 1 变为 2。导出历史时按检查点身份关联捕获与恢复回执，不能从 `checkout.before`、相同 tick 或相同状态摘要反推父边界。
 
@@ -117,6 +119,17 @@ flowchart LR
     Z["用户自备游戏 ZIP"] --> R
     Y["pvz-api Python 源码"] --> SDK["可选 SDK 与离线 Reader"]
 ```
+
+### 0.4 候选版的版本与分发
+
+CLI 和 Python 包从同一版本文件构建，分别安装。开发版在 CLI 显示为 `0.4.0-dev`，在 Python 显示为 `0.4.0.dev0`。事件包独立发版，依赖能读取普通铲除与跨进程恢复记录的 Python 包。下面的 v0.3.1 命令仍适用于该历史版本。
+
+正式发布前核对以下关系。
+
+- `pvz version` 返回的默认镜像标签必须和安装器加载的标签一致。测试不设置 `PVZ_IMAGE`，也不向 play 传 `--image`。
+- 核对实际容器的镜像 ID、发行清单的镜像 ID 及安装器预期值。镜像归档的 SHA-256 用于校验下载文件，镜像 ID 用于校验加载后的对象。
+- Worker 的 `lab.pvz.runtime` 和套件的 `bridge` 均应为 `files-v5`。通过开局回执验证持久保存能力。容器的端点标签另有用途，不能代替上述检查。
+- 在空镜像库和新目录验证安装、复装、开局、推进、保存、恢复与关闭。开发标签构建的验收不能替代正式发行物验收。
 
 ### 安装依赖
 
