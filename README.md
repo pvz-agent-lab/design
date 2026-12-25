@@ -4,6 +4,8 @@
 
 [安装并开局](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/README.md) · [架构决议与参考实现](architecture-references.md) · [能力边界评审](review.md#能力边界评审) · [十项验收清单](acceptance.md) · [实施顺序](priority.md)
 
+**主线开发版**　[API 124fff5](https://github.com/pvz-agent-lab/pvz-api/tree/124fff5ca31a7f5bad8cd95e38262e7140b08bc6) 使用 files-v5，支持按实例铲除、动作自动保存和兼容新进程重载。发布版安装命令仍指向 v0.3.1。能力与验证范围见[主线实测](acceptance.md#files-v5-主线实测)。
+
 ## 两个入口，一个执行系统
 
 `PvZ API v0.3.1` 在 Linux x86-64 / WSL2 上用同一份 Go 可执行文件提供 CLI 和 Daemon。Agent 直接调用 CLI，程序可以用 Python SDK。两者独立连接同一局的会话控制器（Daemon），宿主只用 CLI 时无需 Python。安装命令和可用参数以[发布版说明](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/scenarios.md)为准。
@@ -36,7 +38,7 @@ flowchart TD
 **源码归属。** [AsmVsZombies](https://github.com/pvz-agent-lab/AsmVsZombies) 是上游同名的 AvZ 薄 fork，维护单进程高精度控制。按 [#11](https://github.com/pvz-agent-lab/design/issues/11) 的分工，pvz-api 接管在线 DLL 入口、通信、场景适配及发布。v0.3.1 仍把在线桥源码放在 AvZ 归档里。见[请求时序](repos/pvz-api/README.md#两个入口怎样配合)、[分发与迁移](repos/pvz-api/README.md#分发产物)和[兼容矩阵](repos/pvz-api/README.md#版本与兼容性)。
 
 - **谁能写。** 每局只有一个活动位置和一份有效写租约。CLI 退出后游戏保留在确认边界。Daemon 重启先核对原实例和未决请求。任何入口都不能绕过仲裁直接修改棋盘。[控制协议与部署](repos/pvz-api/README.md)
-- **谁来试招。** 调用者指定基准操作和干预，使用检查点、单次动作、显式推进和回退做[同父对照](repos/tactics/README.md)。Go CLI 不替调用者生成候选或评分。过轮后当前版本无法回到上一轮的检查点。
+- **谁来试招。** 调用者指定基准操作和干预，使用检查点、单次动作、显式推进和回退做[同父对照](repos/tactics/README.md)。Go CLI 不替调用者生成候选或评分。已结算的进程不能直接回档。开发版可在兼容的新实例中重载结算前的私有检查点。
 - **谁来下结论。** 记录保留实例、时间和实际结果。事件规则解释观测，阵型或任务给出评价。冰菇消失与掉血分别记录，换一套评分不改原始轨迹。[证据分层](repos/pvz-events/README.md)
 
 ## 从一个问题找到负责方
