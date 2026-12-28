@@ -2,7 +2,7 @@
 
 [AvZ 职责](README.md) · [控制与分支](../pvz-api/README.md#历史分支与在线位置) · [验收清单](../../acceptance.md)
 
-以下为历史实验记录，本轮未重跑。原实验使用本地 0.2.2-dev，AvZ 4948b82，Linux amd64 / WSL2、Docker、Wine 32 位、英文 1.0.0.1051。结论仅适用于所列构建和输入。现行入口见 [AvZ 恢复说明](https://github.com/pvz-agent-lab/AsmVsZombies/blob/94f82d9a4bb7befd77e4f4f83e72026a1e3dd508/tools/en1051/checkpoint-1051.md)和 [pvz-api 恢复矩阵](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/tests/restore_matrix.py)。新版本需另测。
+以下为历史实验记录，本轮未重跑。原实验使用本地 0.2.2-dev，AvZ 4948b82，Linux amd64 / WSL2、Docker、Wine 32 位、英文 1.0.0.1051。结论仅适用于所列构建和输入。现行入口见 [AvZ 恢复说明](https://github.com/pvz-agent-lab/AsmVsZombies/blob/master/tools/en1051/checkpoint-1051.md)和 [pvz-api 恢复矩阵](https://github.com/pvz-agent-lab/pvz-api/blob/main/tests/restore_matrix.py)。新版本需另测。
 
 ## 先分开四种执行
 

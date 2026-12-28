@@ -6,8 +6,8 @@
 
 | 问题 | 主责 | 协作与验收 |
 | --- | --- | --- |
-| 单进程通用键控、精准推进、恢复与版本适配 | AvZ fork | 按[维护约定](https://github.com/pvz-agent-lab/AsmVsZombies/blob/94f82d9a4bb7befd77e4f4f83e72026a1e3dd508/FORK.md)复用上游接口。通用调用可独立验证。 |
-| [在线 DLL、文件通信、场景适配](https://github.com/pvz-agent-lab/pvz-api/tree/331bf0f8f23a303c2d0f7bef17de7c24832e8f57/native/online)、Worker、原生套件与多局管理 | pvz-api | 固定 AvZ 提交和源码摘要。每局有独立通信端点与可写目录。 |
+| 单进程通用键控、精准推进、恢复与版本适配 | AvZ fork | 按[维护约定](https://github.com/pvz-agent-lab/AsmVsZombies/blob/master/FORK.md)复用上游接口。通用调用可独立验证。 |
+| [在线 DLL、文件通信、场景适配](https://github.com/pvz-agent-lab/pvz-api/tree/main/native/online)、Worker、原生套件与多局管理 | pvz-api | 固定 AvZ 提交和源码摘要。每局有独立通信端点与可写目录。 |
 | 公开字段、合法性查询、拒绝、请求幂等、租约、恢复边界 | pvz-api | Session Controller 对同一局提供统一语义，CLI 和 SDK 各自实现协议。CLI 的简报是有损视图。 |
 | 当前封存轨迹的 Writer、Reader 和原生导出 | pvz-api 的 pvz_control.trajectory | 声明覆盖范围，保留动作、边界、分支与拒绝证据。历史 trajectory-core 的旧格式不承担当前工作。 |
 | 跨帧事实与事件 | pvz-events | 从实例和边界识别变化。伤害来源缺少原生证据时保留未知。 |
@@ -19,7 +19,7 @@
 
 ## 观测盘点
 
-以下 v4 指候选源码，未发布。v0.3.1 与历史提交 331bf0f 使用 files-v3。当前主线已接续到 [files-v5](../../acceptance.md#files-v5-主线实测)。[候选验收](../../acceptance.md#files-v4-候选实测)覆盖拾取、费用、落点和旧 Worker 回退，未逐项实测全部字段。
+以下 v4 指 `files-v4` 候选阶段新增项，现已合入 `files-v5` 主线；早期 `v0.3.1` 使用 `files-v3`。当前主线验收状态见[当前基线状态](../../acceptance.md#当前基线状态)，下表仍保留已验证范围与剩余缺口。
 
 | 对象 | 当前证据 | 剩余缺口 |
 | --- | --- | --- |

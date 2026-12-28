@@ -8,7 +8,7 @@
 
 - [薄 fork 维护](https://github.com/pvz-agent-lab/AsmVsZombies/issues/1)要求保持普通脚本的默认行为。向上游贡献时从目标基线选取功能、测试与通用说明，组织维护记录留在 fork。合入后同步上游并核验重复补丁。
 - [通用构建](https://github.com/pvz-agent-lab/AsmVsZombies/issues/2)提供可固定的源码、编译约束、注入器和自检。构建无需在线协议、具体阵型或游戏文件。实机验收另用自备副本。
-- [v0.3.1 发布物](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.3.1) 的 `avz-source.tar.gz` 含当时的 `runtime/online`。迁移后 [pvz-api](../pvz-api/README.md#分发产物) 编译和发布在线 DLL，维护运行时场景适配、文件通信、Wine 与容器生命周期。阵型仓提供场景数据。
+- 早期[发布物](https://github.com/pvz-agent-lab/pvz-api/releases)（`v0.3.1` 及之前）的 `avz-source.tar.gz` 含当时的 `runtime/online`。迁移后 [pvz-api](../pvz-api/README.md#分发产物) 编译和发布在线 DLL，维护运行时场景适配、文件通信、Wine 与容器生命周期。阵型仓提供场景数据。
 
 保留原版出怪与战斗分布，让同一起点和相同输入产生可比较的后继。不同种子仍需覆盖不同对局。固定出怪表只适合专门的测试任务。
 
@@ -37,6 +37,6 @@
 ## 两种 fork 都保留
 
 - **recompute** 用可重建 root 加有序动作和推进重算。先以它建立短后缀对照。成本随前缀工作量增长。
-- **native_restore** 用同 session 的完整 live checkpoint 反复回到父边界。恢复成本目标相对历史长度近似常数。另报复制、重建、校验和内存开销。files-v5 在固定构建与输入下另行验证了[私有流的新进程重载](../../acceptance.md#files-v5-主线实测)。原内存句柄不可移植。
+- **native_restore** 用同 session 的完整 live checkpoint 反复回到父边界。恢复成本目标相对历史长度近似常数。另报复制、重建、校验和内存开销。files-v5 在固定构建与输入下另行验证了[私有流的新进程重载](../../acceptance.md#当前基线状态)。原内存句柄不可移植。
 
 对照 A → 恢复 → B、干净起点 B、B → 恢复 → A 及同动作重复。检查每个受支持边界的语义字段与原生回执，定位首次差异。允许会话与代次标识变化。捕获快照无需知道搜索树或搜索批次。

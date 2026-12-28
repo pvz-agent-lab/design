@@ -2,7 +2,7 @@
 
 [项目架构](README.md) · [十项验收清单](acceptance.md) · [控制端](repos/pvz-api/README.md) · [同父对照](repos/tactics/README.md)
 
-已发布基线为 [PvZ API v0.3.1](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.3.1)。[主线在线桥](https://github.com/pvz-agent-lab/pvz-api/tree/124fff5ca31a7f5bad8cd95e38262e7140b08bc6/native/online)由 pvz-api 维护。主线 0.4.0-dev 使用 files-v5，已完成[集成复测](acceptance.md#files-v5-主线实测)，尚未正式发布。Agent 可以独立开局并自主试招。眼下优先保证每条观察、回执和历史都能被核对，后续才把它们用作教师数据和搜索依据。
+当前发布版本与开发基线见 [PvZ API 发布页](https://github.com/pvz-agent-lab/pvz-api/releases) 与 [控制端说明](repos/pvz-api/README.md#分发产物)。[主线在线桥](https://github.com/pvz-agent-lab/pvz-api/tree/main/native/online)由 pvz-api 维护，主线 `files-v5` 复测状态见[当前基线状态](acceptance.md#当前基线状态)。Agent 可以独立开局并自主试招。眼下优先保证每条观察、回执和历史都能被核对，后续才把它们用作教师数据和搜索依据。
 
 ## 近期工作
 
