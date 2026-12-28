@@ -2,7 +2,7 @@
 
 [项目总览](README.md) · [十项验收清单](acceptance.md) · [控制端部署与兼容性](repos/pvz-api/README.md)
 
-**适用范围**　从 [PvZ API v0.2.0](https://github.com/pvz-agent-lab/pvz-api/tree/v0.2.0) 起，跨仓设计和代码评审沿用以下职责边界。已有实现的缺口单独列入验收清单。外部项目提供设计参考，运行时无需安装这些项目。
+**适用范围**　自 [PvZ API](https://github.com/pvz-agent-lab/pvz-api) v0.2.0 起，跨仓设计和代码评审沿用以下职责边界。当前基线状态单独列入[验收清单](acceptance.md#当前基线状态)。外部项目提供设计参考，运行时无需安装这些项目。
 
 **判断一项能力是否属于控制协议**　换一套阵、换一个目标、换一种评分后，游戏还会以相同的含义执行这个操作吗？铲除指定植物满足条件。决定何时值得铲南瓜属于调用者或阵型策略。
 
@@ -43,7 +43,7 @@ PySC2 同仓有示例策略。这里按依赖方向判断边界，通用协议�
 
 独立仓库 [trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 维护旧的 `lvz.*` 证据格式。[命名决议第 15–22、39 行](sources/workspace/NAMING-AND-DECISIONS.md#L15-L39) 对新系统规定了三个职责，先按独立包接入，拆仓取决于发布周期、依赖和权限。[pvz-api #1](https://github.com/pvz-agent-lab/pvz-api/issues/1) 跟踪新版公共读写。
 
-- [recorder 与 Reader](repos/trajectory-recorder/README.md) 保存事实并支持只读核验。v0.2.0 的 [Python 子包](https://github.com/pvz-agent-lab/pvz-api/tree/v0.2.0/pvz_control/trajectory) 已提供读写、校验和原生日志导出。
+- [recorder 与 Reader](repos/trajectory-recorder/README.md) 保存事实并支持只读核验。[Python 轨迹子包](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_control/trajectory)（0.4+ 统一入口为 `pvz_api.trajectory`）已提供读写、校验和原生日志导出。
 - [loader](repos/trajectory-loader/README.md) 负责把持久材料转成重放计划并核对目标。已有 Reader 不代表任意帧能转成可写会话。
 - [dataset](repos/trajectory-dataset/README.md) 负责样本索引、切分和导出。教师探索的分支应当保留来源，不能自动归入最终选择。
 
