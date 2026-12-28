@@ -100,7 +100,7 @@ sequenceDiagram
 
 ## 分发产物
 
-**v0.3.1 已发布。** [发行页](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.3.1)提供 `pvz-linux-amd64`、预构建镜像、备用镜像构建材料 `worker-kit.tar.gz` 和含在线入口的 `avz-source.tar.gz`。安装器只装 CLI 与镜像。游戏由用户自备，场景可独立更换。
+**v0.3.1 为当前正式版（Latest），v0.4.0-rc.1 为 `files-v5` 预发布。** [v0.3.1 发行页](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.3.1)与 [v0.4.0-rc.1 预发布页](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.4.0-rc.1)均提供 `pvz-linux-amd64`、预构建镜像、备用镜像构建材料 `worker-kit.tar.gz` 和对应 GPL-3.0 源码归档 `avz-source.tar.gz`。安装器只装 CLI 与镜像。游戏由用户自备，场景可独立更换。
 
 **迁移后的发布流程**（[AsmVsZombies #2](https://github.com/pvz-agent-lab/AsmVsZombies/issues/2) 与 [pvz-api #3](https://github.com/pvz-agent-lab/pvz-api/issues/3)）
 
@@ -122,7 +122,9 @@ flowchart LR
 
 ### 0.4 候选版的版本与分发
 
-CLI 和 Python 包从同一版本文件构建，分别安装。开发版在 CLI 显示为 `0.4.0-dev`，在 Python 显示为 `0.4.0.dev0`。纯 Python 包（`pvz-api` 与独立发版的 `pvz-events`）默认通过对应源码标签安装，不强制在 Release 打包 wheel 附件。
+CLI 和 Python 包从同一版本文件构建，分别安装。开发版在 CLI 显示为 `0.4.0-dev`（Python 为 `0.4.0.dev0`）；预发布 `v0.4.0-rc.1` 在 CLI 显示为 `0.4.0-rc.1`（Python PEP 440 为 `0.4.0rc1`）。纯 Python 包（`pvz-api` 与独立发版的 `pvz-events`）默认通过对应源码标签安装，不强制在 Release 打包 wheel 附件。
+
+- **`v0.4.0-rc.1` 预发布一致性核对已通过**：默认镜像 `pvz-worker-wine:0.4.0-rc.1`（`files-v5`，AvZ 锁定 `85fc7bc`），`SHA256SUMS`、离线安装与复装、`docker load`、`quickstart.py` 不设 `PVZ_IMAGE` 泳池核心冒烟，以及 `pvz-events` 源码标签安装（13 项单测 + 离线 Reader 隔离）全部通过；相对 `124fff5` 主线无代码逻辑改动，复用主线全量回归证据。
 
 正式发布与预发布前执行**发行物一致性核对**：
 

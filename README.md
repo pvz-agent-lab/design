@@ -4,7 +4,7 @@
 
 [安装并开局](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/README.md) · [架构决议与参考实现](architecture-references.md) · [能力边界评审](review.md#能力边界评审) · [十项验收清单](acceptance.md) · [实施顺序](priority.md) · [用 Multica 跟踪任务](multica.md)
 
-**主线开发版**　[pvz-api `main`](https://github.com/pvz-agent-lab/pvz-api/tree/main) 使用 files-v5，支持按实例铲除、动作自动保存和兼容新进程重载。发布版安装命令仍指向 v0.3.1。能力与验证范围见[当前基线状态](acceptance.md#当前基线状态)。
+**预发布与主线开发版**　[PvZ API v0.4.0-rc.1（Prerelease）](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.4.0-rc.1) 已发布，对应 [pvz-api `main`](https://github.com/pvz-agent-lab/pvz-api/tree/main) 的 `files-v5` 运行时（支持普通铲除、拾取、只读种植查询、持久提交与兼容新进程重载）。当前正式版（Latest）安装命令仍指向 `v0.3.1`。能力与验证范围见[当前基线状态](acceptance.md#当前基线状态)。
 
 ## 两个入口，一个执行系统
 
