@@ -31,7 +31,7 @@
 | 02、03 | [普通铲除](https://github.com/pvz-agent-lab/pvz-api/blob/main/tests/shovel.py)覆盖裸地、带壳、带壳加荷叶及同 tick 种铲；物品按实例收取，旧 Worker 明确拒绝不支持的操作；[SDK 边界测试](https://github.com/pvz-agent-lab/pvz-api/blob/main/tests/test_sdk_boundary.py)通过 | 主动移除不算掉血；命中与伤害来源仍需直接证据 |
 | 05、09 | [事务中断](https://github.com/pvz-agent-lab/pvz-api/blob/main/tests/history_crash.py)覆盖提交前后强制退出、推进中断核对实际位置；确认动作后快照保存失败，重启可单独重试保存 | 未确认动作仍须查原请求；日志整体不可写时不保证断电持久性 |
 | 06、07、08 | [持久化](https://github.com/pvz-agent-lab/pvz-api/blob/main/tests/durable.py)覆盖 130 个手动保存点、22 个自动保存点、跨进程 500 帧后缀与新根离线读取；结算前一帧重载重现相同结算；18,000 条合成分支经 CLI 与 SDK 分页读取；离线依赖隔离检查通过 | 需受信状态目录、相同构建与输入；任意段内帧自动重建、已核验前缀自动复用仍未实现 |
-| 10（后续阶段） | [历史反例与修复](evidence/four-capabilities/follow-up.md)已验证独立开局阳光一致性（种子 42 前 900 次更新一致、首次阳光 tick 666，种子 101 为 435） | 属于后续评测与训练阶段约束（受限学生输入逐字节不变等尚未落地），非当前核心运行时发版门禁；并发计划见 [API #16](https://github.com/pvz-agent-lab/pvz-api/issues/16) |
+| 10（后续阶段） | 主线实机回归（[layout_seed.py](https://github.com/pvz-agent-lab/pvz-api/blob/main/tests/layout_seed.py)）已验证独立开局阳光一致性（种子 42 前 900 次更新一致、首次阳光 tick 666，种子 101 为 435） | 属于后续评测与训练阶段约束（受限学生输入逐字节不变等尚未落地），非当前核心运行时发版门禁；并发计划见 [API #16](https://github.com/pvz-agent-lab/pvz-api/issues/16) |
 
 ## 离线依赖检查
 

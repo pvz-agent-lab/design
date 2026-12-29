@@ -1,6 +1,6 @@
 # pvz-events · 从轨迹解释游戏事件
 
-[项目框架](../../README.md) · [事件 RFC #9](https://github.com/pvz-agent-lab/design/issues/9) · [轨迹与证据](../trajectory-recorder/README.md) · [两仪复盘](https://github.com/pvz-agent-lab/fe-liangyi/blob/main/review.md)
+[项目框架](../../README.md) · [事件 RFC #9](https://github.com/pvz-agent-lab/design/issues/9) · [轨迹与证据](../../components/trajectory-recorder.md) · [两仪复盘](https://github.com/pvz-agent-lab/fe-liangyi/blob/main/review.md)
 
 **观察到白眼举锤，之后南瓜少了 24 HP，能确认它砸中了吗？** 两份状态可以支持“举锤”和“净掉血”。确认攻击者、命中和伤害来源还缺直接证据。两仪是否值得铲壳，由阵型仓结合当时的目标和同父对照判断。
 
@@ -37,7 +37,7 @@ for event in report.events:
 | --- | --- |
 | `kind`、`data` | 事件种类与细节。按对象类型和实例 ID 对照，变身时保留前后身份及其关联证据。 |
 | `branch_id`、`tick`、`precision` | 指出分析支路、游戏时钟和时间精度。按 Reader 的边界顺序处理，同 tick 多动作分别保留。 |
-| `source`、`evidence` | 区分原生事件、实际动作、状态观察、规则推断和覆盖缺口。证据是有序的 [FrameRef](../trajectory-recorder/README.md#帧引用与继承) 序列，序列化为数组。用 `record.frame(ref)` 查原始状态和动作，用 `record.header["sampling"]` 查采样阶段。 |
+| `source`、`evidence` | 区分原生事件、实际动作、状态观察、规则推断和覆盖缺口。证据是有序的 [FrameRef](../../components/trajectory-recorder.md#帧引用与继承) 序列，序列化为数组。用 `record.frame(ref)` 查原始状态和动作，用 `record.header["sampling"]` 查采样阶段。 |
 | `rule_version` | 固定输入、范围和规则版本应得到相同序列。保留旧结果及其证据，新规则另行提取。 |
 
 ## 空结果能说明什么
@@ -70,4 +70,4 @@ Reader 提供采样阶段、时间单位、`branch.coverage()` 声明的状态�
 
 ## 后续补采
 
-优先让 AvZ 同时记录攻击者、受击者、命中边界和实际伤害量，再关联举锤、落锤与发射过程。补采由调用方另行请求 [loader](../trajectory-loader/README.md) 与 Daemon 恢复或重算。核对动作顺序、边界状态与约定回执后，将新证据连同重放来源另存。若有分歧，报告首个差异，受影响的原路线结论保留未知。在线订阅可在后续复用规则，普通离线查询不会触发补采。
+优先让 AvZ 同时记录攻击者、受击者、命中边界和实际伤害量，再关联举锤、落锤与发射过程。补采由调用方另行请求 [loader](../../components/trajectory-loader.md) 与 Daemon 恢复或重算。核对动作顺序、边界状态与约定回执后，将新证据连同重放来源另存。若有分歧，报告首个差异，受影响的原路线结论保留未知。在线订阅可在后续复用规则，普通离线查询不会触发补采。

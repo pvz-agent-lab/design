@@ -38,7 +38,7 @@ flowchart TD
 **源码归属。** [AsmVsZombies](https://github.com/pvz-agent-lab/AsmVsZombies) 是上游同名的 AvZ 薄 fork，维护单进程高精度控制。按 [#11](https://github.com/pvz-agent-lab/design/issues/11) 的分工，pvz-api 接管在线 DLL 入口、通信、场景适配及发布。`v0.4.0-rc.1` 与主线已将在线桥迁入 [pvz-api/native/online](https://github.com/pvz-agent-lab/pvz-api/tree/main/native/online)；`v0.3.1` 仍把在线桥源码放在 AvZ 归档里。见[请求时序](repos/pvz-api/README.md#两个入口怎样配合)、[分发与迁移](repos/pvz-api/README.md#分发产物)和[兼容矩阵](repos/pvz-api/README.md#版本与兼容性)。
 
 - **谁能写。** 每局只有一个活动位置和一份有效写租约。CLI 退出后游戏保留在确认边界。Daemon 重启先核对原实例和未决请求。任何入口都不能绕过仲裁直接修改棋盘。[控制协议与部署](repos/pvz-api/README.md)
-- **谁来试招。** 调用者指定基准操作和干预，使用检查点、单次动作、显式推进和回退做[同父对照](repos/tactics/README.md)。Go CLI 不替调用者生成候选或评分。已结算的进程不能直接回档。`v0.4.0-rc.1` 及主线开发版可在兼容的新实例中重载结算前的私有检查点。
+- **谁来试招。** 调用者指定基准操作和干预，使用检查点、单次动作、显式推进和回退做[同父对照](architecture-references.md#同父对照由调用者组织)。Go CLI 不替调用者生成候选或评分。已结算的进程不能直接回档。`v0.4.0-rc.1` 及主线开发版可在兼容的新实例中重载结算前的私有检查点。
 - **谁来下结论。** 记录保留实例、时间和实际结果。事件规则解释观测，阵型或任务给出评价。冰菇消失与掉血分别记录，换一套评分不改原始轨迹。[证据分层](repos/pvz-events/README.md)
 
 ## 从一个问题找到负责方
@@ -49,17 +49,17 @@ flowchart TD
 | 这一帧是哪只巨人，南瓜还有多少 HP | [AvZ](repos/avz/README.md) 读取游戏状态，[pvz-api](repos/pvz-api/README.md) 返回带边界的观察 |
 | 能否确认举锤、命中和伤害来源 | [pvz-events](repos/pvz-events/README.md) 用版本化规则解释公开轨迹，缺证据时标为未知 |
 | 哪些格子算核心，是否值得铲壳 | [fe-liangyi](https://github.com/pvz-agent-lab/fe-liangyi) 给出阵型目标、起点、打法和复盘口径。Agent 或选定策略作决定 |
-| 谁保管策略记忆和下次决策时刻 | 调用程序或可选的 [strategy-runner](repos/strategy-runner/README.md) |
+| 谁保管策略记忆和下次决策时刻 | 调用程序自行维护，或按需由可选的外部策略宿主保管 |
 
 ## 轨迹的三种用途
 
-设计页按职责命名，目录名不代表独立仓库或已发布软件包。[命名决议](sources/workspace/NAMING-AND-DECISIONS.md#L24-L39) 将记录、恢复和数据集分别定义。新版公共读写实现在 [pvz_api.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_api/trajectory)（保留 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_control/trajectory) 兼容入口），旧 [trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 面向历史格式。
+`components/` 按职责放置非独立仓的组件设计，目录或文件名不代表独立仓库。新版公共读写实现在 [pvz_api.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_api/trajectory)（保留 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_control/trajectory) 兼容入口），旧 [trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 面向历史格式。
 
 | 职责 | 交付物 | 边界 |
 | --- | --- | --- |
-| [trajectory-recorder 与 Reader](repos/trajectory-recorder/README.md) | 封存记录、可核验的帧和分支引用 | 离线读历史无需启动游戏。依赖隔离复测见[验收清单](acceptance.md#离线依赖检查) |
-| [trajectory-loader](repos/trajectory-loader/README.md) | 从持久材料制定重放计划并核对目标 | 能读某帧不保证能在那里继续执行。任意帧重建仍待验证 |
-| [trajectory-dataset](repos/trajectory-dataset/README.md) | 索引、样本、同源分组和数据集切分 | 按任务隔离教师未来与学生输入，属于后续交付 |
+| [trajectory-recorder 与 Reader](components/trajectory-recorder.md) | 封存记录、可核验的帧和分支引用 | 离线读历史无需启动游戏。依赖隔离复测见[验收清单](acceptance.md#离线依赖检查) |
+| [trajectory-loader](components/trajectory-loader.md) | 从持久材料制定重放计划并核对目标 | 能读某帧不保证能在那里继续执行。任意帧重建仍待验证 |
+| [trajectory-dataset](components/trajectory-dataset.md) | 索引、样本、同源分组和数据集切分 | 按任务隔离教师未来与学生输入，属于后续交付 |
 
 ## 从推进段中间分叉
 
@@ -77,12 +77,12 @@ flowchart LR
 
 | 对象 | 在这个例子里意味着什么 |
 | --- | --- |
-| [历史事实与 FrameRef](repos/trajectory-recorder/README.md#帧引用与继承) | 确认的动作、实际推进、帧和回执只追加。`FrameRef = (record_id, segment_id, boundary_index)`，段内从 1 开始编号。A 仍能读到全部 500 帧。 |
+| [历史事实与 FrameRef](components/trajectory-recorder.md#帧引用与继承) | 确认的动作、实际推进、帧和回执只追加。`FrameRef = (record_id, segment_id, boundary_index)`，段内从 1 开始编号。A 仍能读到全部 500 帧。 |
 | [分支身份与来源](repos/pvz-api/README.md#历史分支与在线位置) | B 的身份和父边界一经建立就固定。B 继承到第 234 帧为止，A 之后的 266 帧及新增历史只在 A 的路线中。 |
 | 分支 tip 与活动位置 | tip 指向本支最后确认的边界。一个会话只有一个实际执行位置。登记 B 不会让游戏回到 6110。 |
-| [恢复材料](repos/trajectory-loader/README.md#从目标帧建立执行起点) | 检查点可按需捕获、释放。记录仍可读。要在 6110 真正出手，还需恢复或重算到该边界并核验。 |
+| [恢复材料](components/trajectory-loader.md#从目标帧建立执行起点) | 检查点可按需捕获、释放。记录仍可读。要在 6110 真正出手，还需恢复或重算到该边界并核验。 |
 
-[已验证的在线恢复](evidence/loss-restore/README.md) 用的是 tick 4696 的有效检查点。从任意段内帧恢复执行仍待验证。[第一阶段回归](https://github.com/pvz-agent-lab/pvz-api/issues/2) 先离线验证共享前缀、原后缀和父引用稳定性。
+已验证的在线恢复（见 [pvz-api 判负恢复测试](https://github.com/pvz-agent-lab/pvz-api/blob/main/tests/loss_restore.py)）用的是 tick 4696 的有效检查点。从任意段内帧恢复执行仍待验证。[第一阶段回归](https://github.com/pvz-agent-lab/pvz-api/issues/2) 先离线验证共享前缀、原后缀和父引用稳定性。
 
 ## 恢复时分别检查什么
 
@@ -93,10 +93,10 @@ flowchart LR
 | 搜索能否续算 | 外部求解器的搜索树、随机流、归并位置和剩余预算 |
 | 过去的结果能否复核 | 封存的帧、实际动作、回执和证据覆盖范围 |
 
-## 设计与证据
+## 扩展组件与参考
 
-[在线搜索](repos/search/README.md)、[策略综合](repos/strategy-synthesis/README.md)、[模型训练](repos/strategy-train/README.md)和[录像](repos/video/README.md)各有独立用途。完成一次 CLI 对局无需启动这些组件。
+[可选录像](components/video.md)等扩展组件独立演进。完成一次 CLI 对局无需启动录像或外部策略宿主。
 
-- 历史基线、已知问题与验收步骤见[验收清单](acceptance.md)。参考实现与本项目的取舍见[架构决议](architecture-references.md)。
-- [原生分支](evidence/avz-20261217/README.md)、[早期双入口](evidence/control-20261217/README.md)、[策略实验](evidence/llm-20261217/README.md)、[Daemon 接回](evidence/daemon-restart/README.md)及[判负恢复](evidence/loss-restore/README.md)记录当时的构建与实验范围。旧命令以对应实验版本为限。
-- 旧设计分歧见[历史决议筛选](review.md)，原文见[资料索引](sources/README.md)。
+- 当前基线与验收步骤见[验收清单](acceptance.md)。参考实现与本项目的取舍见[架构决议](architecture-references.md)。
+- 评审原则与已定架构取舍见[跨仓评审原则](review.md#能力边界评审)。
+- 早期设计草案快照与 2026-12-17 至 12-24 历史实验留证已从 `main` 移除，可通过 Git 历史追溯；日常任务进度与验收证据在对应 Multica 工单与仓库 PR 中维护。

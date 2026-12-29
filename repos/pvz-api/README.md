@@ -57,19 +57,19 @@ sequenceDiagram
 
 ## 历史分支与在线位置
 
-沿用[对象与分支引用](../../sources/online-control/avz/backend/01_对象与分支引用.md)的分工。Daemon 管理在线引用和实际执行位置，[recorder](../trajectory-recorder/README.md#帧引用与继承)保存可离线核验的历史。在线写入要带当前 `BoundaryRef`。历史中的 `FrameRef = (record_id, segment_id, boundary_index)` 可跨代次查阅，段内编号从 1 开始，不能用它取得写权限。
+沿用在线控制与不可变历史的分工。Daemon 管理在线引用和实际执行位置，[recorder](../../components/trajectory-recorder.md#帧引用与继承)保存可离线核验的历史。在线写入要带当前 `BoundaryRef`。历史中的 `FrameRef = (record_id, segment_id, boundary_index)` 可跨代次查阅，段内编号从 1 开始，不能用它取得写权限。
 
 **设计约定**　按[推进段中间分叉示例](../../README.md#从推进段中间分叉)，A 从 tick 5876 推进 500 次到 6376。要在第 234 次更新后另走一路，按以下顺序处理。
 
 1. **登记来源。** 为 B 分配独立身份，固定父分支 A 和父边界 `(R, S, 234)`（tick 6110）。B 的初始 tip 指向这个边界。A 保留其余 266 帧和自己的 tip。登记本身不捕获检查点、不改活动位置、不换代。
-2. **切换执行。** 若要在 B 出手，先校验控制权和当前预期边界，按允许的路径[恢复或重算](../trajectory-loader/README.md#从目标帧建立执行起点)。核验成功才公布新的活动位置和 generation，拒绝旧代次的写入。新在线边界的状态版本可以重新计数，B 的父引用保持不变。
+2. **切换执行。** 若要在 B 出手，先校验控制权和当前预期边界，按允许的路径[恢复或重算](../../components/trajectory-loader.md#从目标帧建立执行起点)。核验成功才公布新的活动位置和 generation，拒绝旧代次的写入。新在线边界的状态版本可以重新计数，B 的父引用保持不变。
 3. **推进 tip。** 以本支预期旧 tip 为条件，按回执把 tip 更新到最后确认的实际边界。同一次执行只更新一次。排队、超时、结果未知时保留原 tip，先查证回执。部分推进后已确认的终局可成为新 tip。执行确认、记录写入和封存分别报告。
 
 **开发版提交与位置**　files-v5 在开局和成功动作后自动保存，返回 commit_id。推进只增加 advance_offset。一次执行成功但保存失败时保留实际边界，调用方修复存储后只重试保存。匹配的游戏、镜像、场景和种子可在同一私有上下文的新进程重载。公开轨迹保留来源证据，无法替代私有恢复材料。详见[接口与失败语义](https://github.com/pvz-agent-lab/pvz-api/blob/main/scenarios.md#持久提交与手动保存)。
 
 **当前在线实现**　成功从有效检查点 checkout 时，Daemon 一并新建分支并换代。独立登记任意历史帧、从任意段内位置重建均属后续工作。波次变化只更新游戏状态，释放手动检查点只回收相应恢复材料。自动提交随历史保留。
 
-在[判负恢复实测](../../evidence/loss-restore/README.md)中，原路线最后一次请求推进 70 次，实际更新 31 次后判负。`checkout.before` 指向刚离开的 tick 7267，原路线的 tip 留在那里。新分支的父边界来自 tick 4696 的检查点，generation 从 1 变为 2。导出历史时按检查点身份关联捕获与恢复回执，不能从 `checkout.before`、相同 tick 或相同状态摘要反推父边界。
+在[判负恢复回归](https://github.com/pvz-agent-lab/pvz-api/blob/main/tests/loss_restore.py)中，原路线最后一次请求推进 70 次，实际更新 31 次后判负。`checkout.before` 指向刚离开的 tick 7267，原路线的 tip 留在那里。新分支的父边界来自 tick 4696 的检查点，generation 从 1 变为 2。导出历史时按检查点身份关联捕获与恢复回执，不能从 `checkout.before`、相同 tick 或相同状态摘要反推父边界。
 
 ## 部署边界
 
@@ -159,4 +159,4 @@ CLI 和 Python 包从同一版本文件构建，分别安装。开发版在 CLI 
 
 ## 历史决议与范围
 
-[命名决议](../../sources/workspace/NAMING-AND-DECISIONS.md)列出了规划中的脚本、异步任务、数据集和训练适配入口。当前命令以[主线命令入口](https://github.com/pvz-agent-lab/pvz-api/blob/main/cmd/pvz/main.go)及各版本发布说明为准。早期[控制实验](../../evidence/control-20261217/README.md)和[重连实验](../../evidence/daemon-restart/README.md)保留各自版本的结果。
+当前命令以[主线命令入口](https://github.com/pvz-agent-lab/pvz-api/blob/main/cmd/pvz/main.go)及各版本发布说明为准，回归脚本见[现有回归入口](../../acceptance.md#现有回归入口)。早期设计草案与历史实验记录已移出主线，可通过 Git 历史追溯。
