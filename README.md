@@ -2,7 +2,7 @@
 
 [PvZ API](https://github.com/pvz-agent-lab/pvz-api) 为原版游戏增加进程外编程接口，让人和独立 Agent 观察、出手、试招和回档，再从同一份历史核对结果。**游戏负责执行，控制端负责仲裁，调用者决定打法。** 换阵型、换评分或换 Agent 时，游戏控制协议应当保持原有含义。
 
-[安装并开局](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/README.md) · [架构决议与参考实现](architecture-references.md) · [能力边界评审](review.md#能力边界评审) · [十项验收清单](acceptance.md) · [实施顺序](priority.md) · [用 Multica 跟踪任务](multica.md)
+[安装并开局](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/README.md) · [架构决议与参考实现](architecture-references.md) · [能力边界评审](review.md#能力边界评审) · [十项验收清单](acceptance.md) · [实施顺序](priority.md) · [协作规范](https://github.com/pvz-agent-lab/convention) · [用 Multica 跟踪任务](https://github.com/pvz-agent-lab/convention/blob/main/multica.md)
 
 **预发布与主线开发版**　[PvZ API v0.4.0-rc.1（Prerelease）](https://github.com/pvz-agent-lab/pvz-api/releases/tag/v0.4.0-rc.1) 已发布，对应 [pvz-api `main`](https://github.com/pvz-agent-lab/pvz-api/tree/main) 的 `files-v5` 运行时（支持普通铲除、拾取、只读种植查询、持久提交与兼容新进程重载）。当前正式版（Latest）安装命令仍指向 `v0.3.1`。能力与验证范围见[当前基线状态](acceptance.md#当前基线状态)。
 

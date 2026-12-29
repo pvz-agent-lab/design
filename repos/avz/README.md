@@ -6,7 +6,7 @@
 
 ## 上游协作和分发
 
-- [薄 fork 维护](https://github.com/pvz-agent-lab/AsmVsZombies/issues/1)要求保持普通脚本的默认行为。向上游贡献时从目标基线选取功能、测试与通用说明，组织维护记录留在 fork。合入后同步上游并核验重复补丁。
+- [薄 fork 维护](https://github.com/pvz-agent-lab/AsmVsZombies/issues/1)要求保持普通脚本的默认行为。补丁选取和合入后的同步步骤见[向 AvZ 上游贡献](https://github.com/pvz-agent-lab/convention#向-avz-上游贡献)。
 - [通用构建](https://github.com/pvz-agent-lab/AsmVsZombies/issues/2)提供可固定的源码、编译约束、注入器和自检。构建无需在线协议、具体阵型或游戏文件。实机验收另用自备副本。
 - 早期[发布物](https://github.com/pvz-agent-lab/pvz-api/releases)（`v0.3.1` 及之前）的 `avz-source.tar.gz` 含当时的 `runtime/online`。迁移后 [pvz-api](../pvz-api/README.md#分发产物) 编译和发布在线 DLL，维护运行时场景适配、文件通信、Wine 与容器生命周期。阵型仓提供场景数据。
 
