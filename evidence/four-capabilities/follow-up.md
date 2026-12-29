@@ -1,6 +1,6 @@
 # 事件、证据与随机性复核
 
-本页接续[四项验收](README.md)。以下测量来自集成前的开发分支。合入后的[控制端和回归用例](https://github.com/pvz-agent-lab/pvz-api/tree/124fff5ca31a7f5bad8cd95e38262e7140b08bc6)、[事件规则](https://github.com/pvz-agent-lab/pvz-events/tree/505122b4c8787538811c398fc31da59ddaabf91d)与[主线验收](../../acceptance.md#files-v5-主线实测)可用于复核。仅覆盖 EN 1051、WSL2 与仓内通用样例。
+本页接续[四项验收](README.md)。以下测量来自集成前的开发分支。合入后的[控制端和回归用例](https://github.com/pvz-agent-lab/pvz-api/tree/124fff5ca31a7f5bad8cd95e38262e7140b08bc6)、[事件规则](https://github.com/pvz-agent-lab/pvz-events/tree/505122b4c8787538811c398fc31da59ddaabf91d)与[主线验收](../../acceptance.md#当前基线状态)可用于复核。仅覆盖 EN 1051、WSL2 与仓内通用样例。
 
 ## 应该由谁回答“谁打了谁”
 

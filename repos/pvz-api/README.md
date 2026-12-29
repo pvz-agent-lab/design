@@ -13,7 +13,7 @@
 | Go CLI 和 Python SDK | 独立实现公开协议。人或 LLM 可逐次调用 CLI，程序或 RL 环境可用 SDK 循环操作。特征、奖励和策略由调用者定义。 |
 | Session Controller | 每局独立仲裁写入、代次、请求重试、分支与历史。当前 Go 程序以 `pvz daemon` 运行控制器。受管模式按工作目录找到本局，无需全局 PvZ 服务。 |
 | [AvZ fork](../avz/README.md) | 沿用 AvZ 的游戏内 C++ 接口，补充随机状态、精确推进与检查点。原版游戏执行规则。 |
-| pvz-api 在线适配层（迁移目标） | 在游戏内调用 AvZ，解析场景输入和私有请求，生成回执。维护 DLL 入口、构建与分发。 |
+| [pvz-api 在线适配层](https://github.com/pvz-agent-lab/pvz-api/tree/main/native/online) | 在游戏内调用 AvZ，解析场景输入和私有请求，生成回执。维护 DLL 入口、构建与分发（`v0.3.1` 及以前位于 AvZ 归档，主线与 `v0.4.0-rc.1` 已迁入本仓）。 |
 | Docker 与 Worker | Docker 管理容器，Worker 启动和看护游戏。控制器通过私有文件与游戏内桥接通信。 |
 
 直接编写 AvZ C++ 脚本是另一种游戏内用法。外部客户端只依赖公开协议，无需读取 Worker 文件或链接 AvZ。
@@ -122,15 +122,15 @@ flowchart LR
 
 ### 0.4 候选版的版本与分发
 
-CLI 和 Python 包从同一版本文件构建，分别安装。开发版在 CLI 显示为 `0.4.0-dev`（Python 为 `0.4.0.dev0`）；预发布 `v0.4.0-rc.1` 在 CLI 显示为 `0.4.0-rc.1`（Python PEP 440 为 `0.4.0rc1`）。纯 Python 包（`pvz-api` 与独立发版的 `pvz-events`）默认通过对应源码标签安装，不强制在 Release 打包 wheel 附件。
+CLI 和 Python 包从同一版本文件构建，分别安装。开发版在 CLI 显示为 `0.4.0-dev`（Python 为 `0.4.0.dev0`）；预发布 `v0.4.0-rc.1` 在 CLI 显示为 `0.4.0-rc.1`（Python PEP 440 为 `0.4.0rc1`）。纯 Python 包（`pvz-api` 与独立维护的 `pvz-events`）默认直接通过对应源码标签或固定提交安装（`pvz-events` 当前未打 Git 标签，按主线/提交配合 `pvz-api` 标签安装），不强制在 Release 打包 wheel 附件。
 
-- **`v0.4.0-rc.1` 预发布一致性核对已通过**：默认镜像 `pvz-worker-wine:0.4.0-rc.1`（`files-v5`，AvZ 锁定 `85fc7bc`），`SHA256SUMS`、离线安装与复装、`docker load`、`quickstart.py` 不设 `PVZ_IMAGE` 泳池核心冒烟，以及 `pvz-events` 源码标签安装（13 项单测 + 离线 Reader 隔离）全部通过；相对 `124fff5` 主线无代码逻辑改动，复用主线全量回归证据。
+- **`v0.4.0-rc.1` 预发布一致性核对已通过**：默认镜像 `pvz-worker-wine:0.4.0-rc.1`（`files-v5`，AvZ 锁定 `85fc7bc`），`SHA256SUMS`、离线安装与复装、`docker load`、`quickstart.py` 不设 `PVZ_IMAGE` 泳池核心冒烟，以及配套 `pvz-events` 13 项单测与离线 Reader 隔离全部通过（`pvz-events` 依赖按 `v0.4.0-rc.1` 源码标签安装 `pvz-api`）；相对 `124fff5` 主线无代码逻辑改动，复用主线全量回归证据。
 
 正式发布与预发布前执行**发行物一致性核对**：
 
 - **校验与安装**：核对 `SHA256SUMS`，通过 `install.sh` 验证离线安装与复装（无需清空本地已有镜像库）。
 - **镜像与运行时一致**：不设置 `PVZ_IMAGE`，也不向 `play` 传 `--image`。核对 `pvz version` 返回的默认镜像标签、安装器预期值、发行清单镜像 ID 与实际容器镜像 ID 一致；核对 Worker 的 `lab.pvz.runtime` 和套件的 `bridge` 均为 `files-v5`（容器端点标签另有用途，不能代替上述检查），并通过开局回执确认持久保存能力。
-- **核心冒烟与事件单测**：用安装后的默认二进制与镜像执行一次不设 `PVZ_IMAGE` 的核心冒烟（泳池开局 / 保存 / 回档 / 关闭），并按对应源码标签安装 `pvz-events` 运行单测。
+- **核心冒烟与事件单测**：用安装后的默认二进制与镜像执行一次不设 `PVZ_IMAGE` 的核心冒烟（泳池开局 / 保存 / 回档 / 关闭），并配套安装 `pvz-events`（依赖对应源码标签的 `pvz-api`）运行单测。
 - **回归证据复用**：当发布标签相对已回归主线无代码逻辑变化（仅版本号、发行清单或文档调整）时，复用主线全量回归证据，无需为正式标签重跑全部长耗时回归。
 - **GPL-3.0 合规**：因 AvZ 采用 GPL-3.0，发行产物保留 `THIRD_PARTY_NOTICES.txt` 及对应源码归档或锁定提交说明。
 
@@ -138,7 +138,7 @@ CLI 和 Python 包从同一版本文件构建，分别安装。开发版在 CLI 
 
 - **CLI** 是独立 Go 程序，发请求无需 Python。使用同版 Go Daemon 和预构建镜像后，整个运行时在 Linux x86-64 或 WSL2 宿主只需要 Docker 以及[安装脚本所需工具](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/README.md#安装运行时)，无需宿主 Python、Wine、Go 或 MinGW。
 - **容器内** [Worker 脚本](https://github.com/pvz-agent-lab/pvz-api/blob/main/pvz_control/workers/wine/worker.sh)仍用 Python 准备游戏副本和临时用户档。
-- **可选 Python 工具**使用 Python 3.10+。在虚拟环境中检出对应发布标签（当前正式版为 `v0.3.1`），从其根目录执行 `python3 -m pip install .`（纯源码标签安装，不强制要求 wheel 附件）。在线客户端连接 socket（`v0.3.1` 导入 `pvz_control.Client`，0.4+ 推荐导入 `pvz_api.Client`），[离线读取](https://github.com/pvz-agent-lab/pvz-api/blob/main/trajectory.md#从实录读取)导入 `Recording`，只需封存文件。具体策略由调用者另行安装或编写，按其仓库要求固定依赖，再用 SDK 编排。基础包不附带策略注册表或 `Client.run_policy`。
+- **可选 Python 工具**使用 Python 3.10+。在虚拟环境中检出对应发布标签（当前正式版为 `v0.3.1`），从其根目录执行 `python3 -m pip install .`（纯源码标签安装，不强制要求 wheel 附件）；试用预发布版 `v0.4.0-rc.1` 也可直接执行 `python -m pip install "pvz-api @ git+https://github.com/pvz-agent-lab/pvz-api.git@v0.4.0-rc.1"`。在线客户端连接 socket（`v0.3.1` 导入 `pvz_control.Client`，0.4+ 推荐导入 `pvz_api.Client`），[离线读取](https://github.com/pvz-agent-lab/pvz-api/blob/main/trajectory.md#从实录读取)导入 `Recording`，只需封存文件。具体策略由调用者另行安装或编写，按其仓库要求固定依赖，再用 SDK 编排。基础包不附带策略注册表或 `Client.run_policy`。
 
 ### 替换与回退
 
@@ -152,10 +152,10 @@ CLI 和 Python 包从同一版本文件构建，分别安装。开发版在 CLI 
 | --- | --- | --- |
 | 公共控制协议 | [pvz-control.v1](https://github.com/pvz-agent-lab/pvz-api/blob/main/cmd/pvz/protocol.go)，私有 Unix socket，4 字节小端长度加 UTF-8 JSON，单帧上限 2 MiB | 两个客户端分别编码同一请求，核对结果、拒绝原因、幂等和代次 |
 | CLI 与 Daemon | [同一个 Linux amd64 二进制](https://github.com/pvz-agent-lab/pvz-api/tree/main/cmd/pvz)，分进程运行 | 核对直连、受管模式与重连。旧活动局用原版本结束，新版本用独立状态目录 |
-| Worker 与原生桥 | `v0.3.1` 镜像运行时为 `files-v3`，容器端点标签为 `files-v2`，镜像 `pvz-worker-wine:0.3.1`（AvZ 锁定提交见发行清单） | 按[发行清单](https://github.com/pvz-agent-lab/pvz-api/releases/download/v0.3.1/manifest.json)核对镜像、源码归档和原生文件摘要。备用构建另记身份，端点同名不能证明不同镜像可互换 |
+| Worker 与原生桥 | `v0.3.1` 镜像运行时为 `files-v3`，容器端点标签为 `files-v2`，镜像 `pvz-worker-wine:0.3.1`（AvZ 锁定提交见发行清单）；`v0.4.0-rc.1` / `main` 运行时为 `files-v5`，镜像 `pvz-worker-wine:0.4.0-rc.1`（AvZ 锁定 `85fc7bc`，容器端点标签仍为 `files-v2`） | 按[发行清单](https://github.com/pvz-agent-lab/pvz-api/releases/download/v0.3.1/manifest.json)核对镜像、源码归档和原生文件摘要。备用构建另记身份，端点同名不能证明不同镜像可互换 |
 | 场景 | [清单或直接读档](https://github.com/pvz-agent-lab/pvz-api/blob/main/scenarios.md#输入)，PC 英文 1.0.0.1051。清单随发行版固定，没有独立版本号 | 核对来源、内容摘要和首帧。相同种子的布局型与存档型起点不保证重放一致 |
 | Python 扩展 | `v0.3.1` 发行名和包版本为 `pvz-control 0.2.0`（0.4+ 统一为 `pvz-api`） | 按源码标签安装，验证 SDK 与 CLI 交接及离线导入，旧策略调用按[迁移说明](https://github.com/pvz-agent-lab/pvz-api/blob/main/scenarios.md)调整 |
-| 公开轨迹 | [pvz-trajectory/0.1](https://github.com/pvz-agent-lab/pvz-api/blob/main/trajectory.md)，旧文件可缺少 `root.scenario` 与 `metadata.rejections` | 以[旧样例](https://github.com/pvz-agent-lab/pvz-api/tree/main/tests/fixtures/trajectory)验证分支、帧引用和拒绝信息。缺字段表示未知。旧 `lvz.*` 格式继续用对应历史工具 |
+| 公开轨迹 | [pvz-trajectory/0.1](https://github.com/pvz-agent-lab/pvz-api/blob/main/trajectory.md)，旧文件可缺少 `root.scenario` 与 `metadata.rejections`；`files-v5` 新增 `commit.shovel` 与跨进程重载的 `external_root`，需配套新 Reader 读取 | 以[旧样例](https://github.com/pvz-agent-lab/pvz-api/tree/main/tests/fixtures/trajectory)验证分支、帧引用和拒绝信息。缺字段表示未知。旧 `lvz.*` 格式继续用对应历史工具 |
 
 ## 历史决议与范围
 

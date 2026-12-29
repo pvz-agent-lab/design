@@ -1,6 +1,6 @@
 # Daemon 重启后接回同一个游戏实例
 
-2026-12-18 · [部署边界](../../repos/pvz-api/README.md) · [验收脚本](https://github.com/pvz-agent-lab/pvz-api/blob/8e91b56fe9e640ab41c764613671438ca418dfb8/tests/reconnect.py) · [AvZ 在线协议](https://github.com/pvz-agent-lab/avz/blob/7bc85df66fd14892619dd99ef42dfa3249e7c2b1/tests/branch/live.inc) · [17 条事件摘要](summary.json)
+2026-12-18 · [部署边界](../../repos/pvz-api/README.md) · [验收脚本](https://github.com/pvz-agent-lab/pvz-api/blob/8e91b56fe9e640ab41c764613671438ca418dfb8/tests/reconnect.py) · [AvZ 在线协议](https://github.com/pvz-agent-lab/AsmVsZombies/blob/7bc85df66fd14892619dd99ef42dfa3249e7c2b1/tests/branch/live.inc) · [17 条事件摘要](summary.json)
 
 **Daemon 可以退出并接回仍在线的原局。** 本次使用 EN 1.0.0.1051 雾夜两仪独立副本，种子 1773310299。游戏进程和容器全程存活，直到显式关闭会话。正式局及第 43 轮预测输入均未使用。
 

@@ -6,8 +6,8 @@
 
 ## 上游协作和分发
 
-- [薄 fork 维护](https://github.com/pvz-agent-lab/AsmVsZombies/issues/1)要求保持普通脚本的默认行为。补丁选取和合入后的同步步骤见[向 AvZ 上游贡献](https://github.com/pvz-agent-lab/convention#向-avz-上游贡献)。
-- [通用构建](https://github.com/pvz-agent-lab/AsmVsZombies/issues/2)提供可固定的源码、编译约束、注入器和自检。构建无需在线协议、具体阵型或游戏文件。实机验收另用自备副本。
+- [薄 fork 维护](https://github.com/pvz-agent-lab/AsmVsZombies/issues/1)（见 [FORK.md](https://github.com/pvz-agent-lab/AsmVsZombies/blob/master/FORK.md)）要求保持普通脚本的默认行为。补丁选取和合入后的同步步骤见[向 AvZ 上游贡献](https://github.com/pvz-agent-lab/convention#向-avz-上游贡献)。
+- [通用构建](https://github.com/pvz-agent-lab/AsmVsZombies/issues/2)（见[独立构建说明](https://github.com/pvz-agent-lab/AsmVsZombies/blob/master/tools/en1051/README.md)）提供可固定的源码、编译约束、注入器和自检。构建无需在线协议、具体阵型或游戏文件。实机验收另用自备副本。
 - 早期[发布物](https://github.com/pvz-agent-lab/pvz-api/releases)（`v0.3.1` 及之前）的 `avz-source.tar.gz` 含当时的 `runtime/online`。迁移后 [pvz-api](../pvz-api/README.md#分发产物) 编译和发布在线 DLL，维护运行时场景适配、文件通信、Wine 与容器生命周期。阵型仓提供场景数据。
 
 保留原版出怪与战斗分布，让同一起点和相同输入产生可比较的后继。不同种子仍需覆盖不同对局。固定出怪表只适合专门的测试任务。
@@ -21,7 +21,7 @@
 | [codex/issue1-governance · 26fce07](../../sources/avz/26fce07/docs/lvz/patch-registry.md) | 已有差异项和旧 overlay 核查清单 | 当时的四仓职责与迁移建议已经过时 |
 | [本地 v28](../search/evidence.md) | 棋盘序列化、部分策略状态及游戏随机流的预测副本经验 | 局部摘要和四次预测偏差，需按版本逐项对照 |
 
-首项实现从 `e266e18` 接续，和 `c42676c` 对读差异。保留原版随机算法。实际通过范围见上方两份实测记录，旧分支说明只作历史证据。
+`AsmVsZombies` `master` 已基于 `c42676c` 与 `e266e18` 落地独立 EN 1051 构建、`AAsm::CollectItem` 与[私有快照流重载](https://github.com/pvz-agent-lab/AsmVsZombies/blob/master/tools/en1051/checkpoint-1051.md)（`pvz-api` `main` / `v0.4.0-rc.1` 锁定 `85fc7bc`）。保留原版随机算法，实际通过范围见[当前基线状态](../../acceptance.md#当前基线状态)与上方历史实测，旧分支说明只作历史证据。
 
 ## 首个支持范围
 

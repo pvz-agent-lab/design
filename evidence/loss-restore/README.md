@@ -14,4 +14,4 @@
 
 ## 实现范围
 
-[AvZ](https://github.com/pvz-agent-lab/avz/blob/c49e5211b9a2c2be15dba529ea2536bf0b0f1297/src/avz_branch.cpp) 仅从游戏线程刚观测到、尚未继续推进或替换棋盘的受控终局恢复。引擎重建棋盘与辅助状态，[控制后端](https://github.com/pvz-agent-lab/pvz-api/blob/f602c7c67ee98525964ecf4d620f7c4152de6776/pvz_control/backend.py) 核对代次和父状态投影后才公布新边界。未知执行结果仍然禁止写入。宿主已退出、未捕获快照以及任意脚本外部状态不在本次支持范围内。
+[AvZ](https://github.com/pvz-agent-lab/AsmVsZombies/blob/c49e5211b9a2c2be15dba529ea2536bf0b0f1297/src/avz_branch.cpp) 仅从游戏线程刚观测到、尚未继续推进或替换棋盘的受控终局恢复。引擎重建棋盘与辅助状态，[控制后端](https://github.com/pvz-agent-lab/pvz-api/blob/f602c7c67ee98525964ecf4d620f7c4152de6776/pvz_control/backend.py) 核对代次和父状态投影后才公布新边界。未知执行结果仍然禁止写入。宿主已退出、未捕获快照以及任意脚本外部状态不在本次支持范围内。

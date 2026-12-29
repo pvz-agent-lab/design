@@ -4,7 +4,7 @@
 
 Runtime 产生游戏线程上的动作、实际状态和原生回执。Daemon 补充任务、分支、generation 及生命周期。recorder 统一定义公共记录，供人工、CLI、SDK、模型和搜索共用。[旧 trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 服务于历史格式。
 
-**交付边界**　pvz-api 通过 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_control/trajectory)（0.4+ 统一入口为 [pvz_api.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_api/trajectory)）提供新版公共读写。[私有日志导出器](https://github.com/pvz-agent-lab/pvz-api/blob/main/pvz_control/trajectory/export_native.py) 可以核对会话目录、SQLite 和原生回执。下游只经公开 Reader 和封存文件读取，不依赖私有目录或在线进程。Reader 可在禁止导入在线客户端时读取样例，见[离线依赖检查](../../acceptance.md#离线依赖检查)。
+**交付边界**　pvz-api 通过 [pvz_api.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_api/trajectory)（保留 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_control/trajectory) 兼容入口）提供新版公共读写。[私有日志导出器](https://github.com/pvz-agent-lab/pvz-api/blob/main/pvz_api/trajectory/export_native.py) 可以核对会话目录、SQLite 和原生回执。下游只经公开 Reader 和封存文件读取，不依赖私有目录或在线进程。Reader 可在禁止导入在线客户端时读取样例，见[离线依赖检查](../../acceptance.md#离线依赖检查)。
 
 **拒绝与未知**　请求审计保留每次尝试。明确拒绝的操作若能核实请求与原生回执相符、实际推进为零、前后边界和状态摘要一致，则保留拒绝证据并允许继续导出，不能将其当成成功动作。丢失回执、部分执行和证据矛盾分别标明，不能跳过未知区间拼接完整历史。核实的拒绝写入可选的 `header.metadata.rejections`，详见[验收项 09](../../acceptance.md#十项约束)。
 
@@ -29,7 +29,7 @@ Runtime 产生游戏线程上的动作、实际状态和原生回执。Daemon �
 
 **读一条路线**　设记录 R 的原路线 A 在段 S 从 tick 5876 推进到 6376。B 的父边界为 `(R, S, 234)`（tick 6110）。读 B 时，沿父链读取到这个边界（含），再读 B 自己的后缀。B 只继承 S 的前 234 帧，余下 266 帧和 A 以后追加的操作均不在 B 中。原段无需物理切开，请求量、实际完成量、全部 500 帧及摘要均保持原值。
 
-**封存与补充**　已确认事实只追加。封存后保留原段、清单、摘要和已发布引用。新后缀、迟到的回执、核验后的重放补采分别记录来源并关联原边界。新版[事件解释](../pvz-events/README.md)另存规则版本与证据引用。释放在线检查点不改变记录。普通离线读取不启动游戏或触发[恢复](../trajectory-loader/README.md#从目标帧建立执行起点)。
+**封存与补充**　已确认事实只追加。封存后保留原段、清单、摘要和已发布引用。新后缀、迟到的回执、核验后的重放补采分别记录来源并关联原边界。新版[事件解释](../pvz-events/README.md)另存规则版本与证据引用。释放在线检查点不改变记录。普通离线读取不启动游戏或触发[恢复](../trajectory-loader/README.md#从目标帧建立执行起点)。`files-v5` 新增按实例普通铲除 `commit.shovel`，并在跨进程重载后以带 `external_root` 来源信息的独立根导出，需配套更新 Reader（见 [pvz-api/trajectory.md](https://github.com/pvz-agent-lab/pvz-api/blob/main/trajectory.md)）。
 
 ## 离线验收
 

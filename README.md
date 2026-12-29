@@ -8,7 +8,7 @@
 
 ## 两个入口，一个执行系统
 
-`PvZ API v0.3.1` 在 Linux x86-64 / WSL2 上用同一份 Go 可执行文件提供 CLI 和 Daemon。Agent 直接调用 CLI，程序可以用 Python SDK。两者独立连接同一局的会话控制器（Daemon），宿主只用 CLI 时无需 Python。安装命令和可用参数以[发布版说明](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/scenarios.md)为准。
+`PvZ API`（正式版 `v0.3.1`、预发布 `v0.4.0-rc.1` 与主线开发版）在 Linux x86-64 / WSL2 上用同一份 Go 可执行文件提供 CLI 和 Daemon。Agent 直接调用 CLI，程序可以用 Python SDK。两者独立连接同一局的会话控制器（Daemon），宿主只用 CLI 时无需 Python。安装命令和可用参数分别以 [v0.3.1 正式版说明](https://github.com/pvz-agent-lab/pvz-api/blob/v0.3.1/scenarios.md)和 [v0.4.0-rc.1 / 主线说明](https://github.com/pvz-agent-lab/pvz-api/blob/main/scenarios.md)为准。
 
 ```mermaid
 flowchart TD
@@ -35,10 +35,10 @@ flowchart TD
 
 **多局并行。** 图中是一局。另一局用单独的上下文、Unix socket、Daemon、通信目录和 Worker。两局可共享同一镜像和只读游戏包，各自持有游戏线程、随机流和检查点。多个客户端连到同一端点时仍只有一局。无需全局调度服务。
 
-**源码归属。** [AsmVsZombies](https://github.com/pvz-agent-lab/AsmVsZombies) 是上游同名的 AvZ 薄 fork，维护单进程高精度控制。按 [#11](https://github.com/pvz-agent-lab/design/issues/11) 的分工，pvz-api 接管在线 DLL 入口、通信、场景适配及发布。v0.3.1 仍把在线桥源码放在 AvZ 归档里。见[请求时序](repos/pvz-api/README.md#两个入口怎样配合)、[分发与迁移](repos/pvz-api/README.md#分发产物)和[兼容矩阵](repos/pvz-api/README.md#版本与兼容性)。
+**源码归属。** [AsmVsZombies](https://github.com/pvz-agent-lab/AsmVsZombies) 是上游同名的 AvZ 薄 fork，维护单进程高精度控制。按 [#11](https://github.com/pvz-agent-lab/design/issues/11) 的分工，pvz-api 接管在线 DLL 入口、通信、场景适配及发布。`v0.4.0-rc.1` 与主线已将在线桥迁入 [pvz-api/native/online](https://github.com/pvz-agent-lab/pvz-api/tree/main/native/online)；`v0.3.1` 仍把在线桥源码放在 AvZ 归档里。见[请求时序](repos/pvz-api/README.md#两个入口怎样配合)、[分发与迁移](repos/pvz-api/README.md#分发产物)和[兼容矩阵](repos/pvz-api/README.md#版本与兼容性)。
 
 - **谁能写。** 每局只有一个活动位置和一份有效写租约。CLI 退出后游戏保留在确认边界。Daemon 重启先核对原实例和未决请求。任何入口都不能绕过仲裁直接修改棋盘。[控制协议与部署](repos/pvz-api/README.md)
-- **谁来试招。** 调用者指定基准操作和干预，使用检查点、单次动作、显式推进和回退做[同父对照](repos/tactics/README.md)。Go CLI 不替调用者生成候选或评分。已结算的进程不能直接回档。开发版可在兼容的新实例中重载结算前的私有检查点。
+- **谁来试招。** 调用者指定基准操作和干预，使用检查点、单次动作、显式推进和回退做[同父对照](repos/tactics/README.md)。Go CLI 不替调用者生成候选或评分。已结算的进程不能直接回档。`v0.4.0-rc.1` 及主线开发版可在兼容的新实例中重载结算前的私有检查点。
 - **谁来下结论。** 记录保留实例、时间和实际结果。事件规则解释观测，阵型或任务给出评价。冰菇消失与掉血分别记录，换一套评分不改原始轨迹。[证据分层](repos/pvz-events/README.md)
 
 ## 从一个问题找到负责方
@@ -53,7 +53,7 @@ flowchart TD
 
 ## 轨迹的三种用途
 
-设计页按职责命名，目录名不代表独立仓库或已发布软件包。[命名决议](sources/workspace/NAMING-AND-DECISIONS.md#L24-L39) 将记录、恢复和数据集分别定义。新版公共读写实现在 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_control/trajectory)（0.4+ 统一入口为 `pvz_api.trajectory`），旧 [trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 面向历史格式。
+设计页按职责命名，目录名不代表独立仓库或已发布软件包。[命名决议](sources/workspace/NAMING-AND-DECISIONS.md#L24-L39) 将记录、恢复和数据集分别定义。新版公共读写实现在 [pvz_api.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_api/trajectory)（保留 [pvz_control.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_control/trajectory) 兼容入口），旧 [trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 面向历史格式。
 
 | 职责 | 交付物 | 边界 |
 | --- | --- | --- |

@@ -43,7 +43,7 @@ PySC2 同仓有示例策略。这里按依赖方向判断边界，通用协议�
 
 独立仓库 [trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 维护旧的 `lvz.*` 证据格式。[命名决议第 15–22、39 行](sources/workspace/NAMING-AND-DECISIONS.md#L15-L39) 对新系统规定了三个职责，先按独立包接入，拆仓取决于发布周期、依赖和权限。[pvz-api #1](https://github.com/pvz-agent-lab/pvz-api/issues/1) 跟踪新版公共读写。
 
-- [recorder 与 Reader](repos/trajectory-recorder/README.md) 保存事实并支持只读核验。[Python 轨迹子包](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_control/trajectory)（0.4+ 统一入口为 `pvz_api.trajectory`）已提供读写、校验和原生日志导出。
+- [recorder 与 Reader](repos/trajectory-recorder/README.md) 保存事实并支持只读核验。[pvz_api.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_api/trajectory)（保留 `pvz_control.trajectory` 兼容入口）已提供读写、校验和原生日志导出。
 - [loader](repos/trajectory-loader/README.md) 负责把持久材料转成重放计划并核对目标。已有 Reader 不代表任意帧能转成可写会话。
 - [dataset](repos/trajectory-dataset/README.md) 负责样本索引、切分和导出。教师探索的分支应当保留来源，不能自动归入最终选择。
 
@@ -53,7 +53,7 @@ PySC2 同仓有示例策略。这里按依赖方向判断边界，通用协议�
 
 `tactics` 保留为[操作示例](repos/tactics/README.md)的索引。当前不设独立的 tactics 服务、策略注册表或评分层。跨阵型知识归 [pvz-knowledge](https://github.com/pvz-agent-lab/pvz-knowledge/issues/1)，事件证据归 [pvz-events](repos/pvz-events/README.md)，阵型打法归 [fe-liangyi](https://github.com/pvz-agent-lab/fe-liangyi)，持续运行由调用程序或可选的 [strategy-runner](repos/strategy-runner/README.md) 负责。
 
-多个任务确实重复同一套步骤时，再提取通用对照函数。输入为明确父检查点、两套操作和停止条件，输出为分支引用、回执、实际终点与恢复结果。该函数不识别巨人、辣椒、阵损或赢家。v0.2.0 同进程试算一旦过轮，就无法回到上一轮的父局面。要求主局保持原状的任务，应在可验证的独立副本中试算，或明确拒绝这种保证。
+多个任务确实重复同一套步骤时，再提取通用对照函数。输入为明确父检查点、两套操作和停止条件，输出为分支引用、回执、实际终点与恢复结果。该函数不识别巨人、辣椒、阵损或赢家。当前各版同进程试算一旦过轮，就无法在原实例回到上一轮的父局面。要求主局保持原状的任务，应在可验证的独立副本中试算，或明确拒绝这种保证。
 
 ## 评审时如何执行
 

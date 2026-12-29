@@ -2,7 +2,7 @@
 
 教师可用 [条件性未来推演](../tactics/README.md)。受限学生的输入按当前可见字段白名单导出，教师看到的未来、理由和最终动作分开存放。更改未来记录或教师依据后，学生输入字节必须不变。
 
-[框架](../../README.md) · [原始契约](../../sources/online-control/08_轨迹数据集管理_trajectory-dataset.md) · [训练](../strategy-train/README.md)
+[框架](../../README.md) · [原始契约](../../sources/online-control/08_轨迹数据集管理_trajectory-dataset.md) · [训练](../strategy-train/README.md) · [Hugging Face 轨迹入库与交接](https://github.com/pvz-agent-lab/convention/blob/main/huggingface.md)
 
 输入是已封存的轨迹与实验元数据。输出是版本化 manifest、查询索引、划分结果和样本。离线检查、建索引、筛选与导出应独立于游戏、Wine 和在线服务。`pvz dataset` 是规划入口，当前 CLI 尚未提供。
 
