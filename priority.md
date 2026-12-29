@@ -1,10 +1,12 @@
 # 实施顺序 · 从可操作到可复核
 
-[项目架构](README.md) · [十项验收清单](acceptance.md) · [控制端](repos/pvz-api/README.md) · [同父对照](repos/tactics/README.md)
+[项目架构](README.md) · [十项验收清单](acceptance.md) · [控制端](repos/pvz-api/README.md) · [同父对照](architecture-references.md#同父对照由调用者组织)
 
 当前发布版本与开发基线见 [PvZ API 发布页](https://github.com/pvz-agent-lab/pvz-api/releases) 与 [控制端说明](repos/pvz-api/README.md#分发产物)。[主线在线桥](https://github.com/pvz-agent-lab/pvz-api/tree/main/native/online)由 pvz-api 维护，主线 `files-v5` 复测状态见[当前基线状态](acceptance.md#当前基线状态)。Agent 可以独立开局并自主试招。眼下优先保证每条观察、回执和历史都能被核对，后续才把它们用作教师数据和搜索依据。
 
 ## 近期工作
+
+以下 1–3 项的主体能力已在 `files-v5` / `v0.4.0-rc.1` 基线完成验证（详见[当前基线状态](acceptance.md#当前基线状态)）；第 4 项（命中归因与验收 10）及剩余未验证边界继续在对应 Multica 工单跟踪。
 
 | 顺序 | 负责范围 | 通过条件 |
 | --- | --- | --- |
@@ -15,15 +17,15 @@
 
 ## 分阶段验收目标
 
-下表保留长期实施顺序。P2 的对照由调用者组织，P3 的独立搜索器不属于普通 Agent 对局的前置条件。历史实测范围见[项目证据](README.md#设计与证据)。
+下表保留长期实施顺序与技术依赖；实时进度在对应 Multica 工单更新，当前基线状态见[验收清单](acceptance.md#当前基线状态)。P2 的对照由调用者组织，P3 的独立搜索器不属于普通 Agent 对局的前置条件。
 
 | 顺序 | 任务 | 通过条件 |
 | --- | --- | --- |
 | P0 E0 | AvZ fork 接续 e266e18，核对 c42676c 与游戏版本，复用 MT、CRT 和 App 时钟原语 | 固定版本和种子，原版随机分布，独立起点重复推进，记录实际更新、随机状态与首个差异 |
 | P0 E1 | 在稳定战斗边界保存父状态，快速还原，保留从起点重算 | 先跑 A，恢复后跑 B，交换顺序并与干净起点的 A/B 对照。确认干预生效，实测捕获与恢复成本。限定版本、边界与观测范围 |
 | P1 C0/C1 | PvZ API Session Controller、LLM 的 CLI 和程序的 Python SDK 共享一个执行会话 | 获取真实动作、边界、generation、回执与轨迹。旧写入拒绝。假 worker 只测协议，不建 GUI |
-| P1 C2 | [Daemon 重启后接回仍存活的同一局](evidence/daemon-restart/README.md) | 正常停机、强制退出、动作回执丢失、推进中断线均用真实副本验证。重新领租约，恢复检查点后换代，最后显式回收资源 |
-| P1 | [轨迹写入与离线读取](repos/trajectory-recorder/README.md#离线验收) | 不启动游戏或 Daemon，读回同 tick 多动作、部分推进和判负恢复。段内分叉后，原后缀不变，父引用固定 |
+| P1 C2 | [Daemon 重启后接回仍存活的同一局](https://github.com/pvz-agent-lab/pvz-api/blob/main/tests/reconnect.py) | 正常停机、强制退出、动作回执丢失、推进中断线均用真实副本验证。重新领租约，恢复检查点后换代，最后显式回收资源 |
+| P1 | [轨迹写入与离线读取](components/trajectory-recorder.md#离线验收) | 不启动游戏或 Daemon，读回同 tick 多动作、部分推进和判负恢复。段内分叉后，原后缀不变，父引用固定 |
 | P2 | [通用事件与两仪复盘](repos/pvz-events/README.md#两仪实录的验收读数) | 定位刷新跳变、冷却和实际种植，区分举锤、死亡状态、铲壳与掉血。每项结论可追溯到原始帧和规则版本 |
 | P2 T0 | 调用者用 CLI 或 SDK 组织同父对照，共用需求成立后再抽取工具 | 同根 base 对显式干预，回答自然死亡、举锤与阵损问题，记录实际火力事件。跨调用保留探索经验，快照按预算释放 |
 | P2 T1 | 从战术对照整理教师样本 | 当前观察、教师所见条件未来、选择与依据分离。未来字段变动不改变学生输入 |

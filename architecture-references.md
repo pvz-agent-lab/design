@@ -19,7 +19,7 @@ SC2 的游戏进程直接提供协议端点。原版 PvZ 没有这个端点，�
 | [SC2 协议](https://github.com/Blizzard/s2client-proto/blob/master/s2clientprotocol/sc2api.proto#L80-L104) 分开定义观察、动作、步进、内存书签和录像，动作另有[逐项结果](https://github.com/Blizzard/s2client-proto/blob/master/s2clientprotocol/sc2api.proto#L344-L365) | AvZ 实际执行。控制协议描述调用者能请求什么、实际发生了什么 | 种植不推进时间。拒绝出牌、判负、过轮、执行未知分别处理。申请推进 500 次要报告实际次数 |
 | [PySC2 RemoteController](https://github.com/google-deepmind/pysc2/blob/master/pysc2/lib/remote_controller.py#L220-L314) 选择合法状态，发出对应命令 | Go CLI 和 Python SDK 面向同一控制协议，Daemon 维护当前会话、租约和请求日志 | 不同入口操作同一局。丢失本地游标时查后端。更换语言不能改变动作和回执语义 |
 | [SC2Env.step](https://github.com/google-deepmind/pysc2/blob/master/pysc2/env/sc2_env.py#L467-L509) 组合动作、时间步和下一次观察 | 训练适配器或调用者可以组合多条命令 | 把等待、特征投影、奖励和训练截断留在有此需求的上层。Agent 仍可直接走 CLI |
-| [run_loop](https://github.com/google-deepmind/pysc2/blob/master/pysc2/env/run_loop.py#L17-L45) 调用智能体与环境，[scripted_agent](https://github.com/google-deepmind/pysc2/blob/master/pysc2/agents/scripted_agent.py) 实现具体决策 | 外部 Agent、可选的 [strategy-runner](repos/strategy-runner/README.md)、阵型策略 | 可以卸掉全部具体策略，继续观察、操作、回档和读取历史 |
+| [run_loop](https://github.com/google-deepmind/pysc2/blob/master/pysc2/env/run_loop.py#L17-L45) 调用智能体与环境，[scripted_agent](https://github.com/google-deepmind/pysc2/blob/master/pysc2/agents/scripted_agent.py) 实现具体决策 | 外部 Agent、可选的外部策略宿主、阵型策略 | 可以卸掉全部具体策略，继续观察、操作、回档和读取历史 |
 
 PySC2 同仓有示例策略。这里按依赖方向判断边界，通用协议、客户端原语和离线 Reader 应当能在移除示例策略后独立工作。写租约、代次、未知结果核对、不可变父引用由本项目另行规定。SC2 的内存书签不能证明 PvZ 支持任意帧或跨进程恢复。
 
@@ -41,19 +41,19 @@ PySC2 同仓有示例策略。这里按依赖方向判断边界，通用协议�
 
 ## 包和仓库的边界
 
-独立仓库 [trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 维护旧的 `lvz.*` 证据格式。[命名决议第 15–22、39 行](sources/workspace/NAMING-AND-DECISIONS.md#L15-L39) 对新系统规定了三个职责，先按独立包接入，拆仓取决于发布周期、依赖和权限。[pvz-api #1](https://github.com/pvz-agent-lab/pvz-api/issues/1) 跟踪新版公共读写。
+独立仓库 [trajectory-core](https://github.com/pvz-agent-lab/trajectory-core) 维护旧的 `lvz.*` 证据格式。新系统将轨迹拆分为记录、加载和数据集三个职责，先按独立包接入，拆仓取决于发布周期、依赖和权限。[pvz-api #1](https://github.com/pvz-agent-lab/pvz-api/issues/1) 跟踪新版公共读写。
 
-- [recorder 与 Reader](repos/trajectory-recorder/README.md) 保存事实并支持只读核验。[Python 轨迹子包](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_control/trajectory)（0.4+ 统一入口为 `pvz_api.trajectory`）已提供读写、校验和原生日志导出。
-- [loader](repos/trajectory-loader/README.md) 负责把持久材料转成重放计划并核对目标。已有 Reader 不代表任意帧能转成可写会话。
-- [dataset](repos/trajectory-dataset/README.md) 负责样本索引、切分和导出。教师探索的分支应当保留来源，不能自动归入最终选择。
+- [recorder 与 Reader](components/trajectory-recorder.md) 保存事实并支持只读核验。[pvz_api.trajectory](https://github.com/pvz-agent-lab/pvz-api/tree/main/pvz_api/trajectory)（保留 `pvz_control.trajectory` 兼容入口）已提供读写、校验和原生日志导出。
+- [loader](components/trajectory-loader.md) 负责把持久材料转成重放计划并核对目标。已有 Reader 不代表任意帧能转成可写会话。
+- [dataset](components/trajectory-dataset.md) 负责样本索引、切分和导出。教师探索的分支应当保留来源，不能自动归入最终选择。
 
 先用[离线依赖检查](acceptance.md#离线依赖检查)保证 Reader 不依赖控制客户端或策略。独立安装需求可以先通过单独发布包解决。只有发布周期、依赖和权限确实需要分开时再拆仓。
 
 ## 同父对照由调用者组织
 
-`tactics` 保留为[操作示例](repos/tactics/README.md)的索引。当前不设独立的 tactics 服务、策略注册表或评分层。跨阵型知识归 [pvz-knowledge](https://github.com/pvz-agent-lab/pvz-knowledge/issues/1)，事件证据归 [pvz-events](repos/pvz-events/README.md)，阵型打法归 [fe-liangyi](https://github.com/pvz-agent-lab/fe-liangyi)，持续运行由调用程序或可选的 [strategy-runner](repos/strategy-runner/README.md) 负责。
+调用方直接组合 [pvz-api](repos/pvz-api/README.md) 的公开原语（捕获、回档、单次动作、显式推进）组织同父对照。当前不设独立的 tactics 仓库、服务、策略注册表或评分层。跨阵型知识归 [pvz-knowledge](https://github.com/pvz-agent-lab/pvz-knowledge)，事件证据归 [pvz-events](repos/pvz-events/README.md)，阵型打法与复盘案例归 [fe-liangyi](https://github.com/pvz-agent-lab/fe-liangyi)，持续运行由调用程序或可选的外部策略宿主负责。
 
-多个任务确实重复同一套步骤时，再提取通用对照函数。输入为明确父检查点、两套操作和停止条件，输出为分支引用、回执、实际终点与恢复结果。该函数不识别巨人、辣椒、阵损或赢家。v0.2.0 同进程试算一旦过轮，就无法回到上一轮的父局面。要求主局保持原状的任务，应在可验证的独立副本中试算，或明确拒绝这种保证。
+多个任务确实重复同一套步骤时，再提取通用对照函数。输入为明确父检查点、两套操作和停止条件，输出为分支引用、回执、实际终点与恢复结果。该函数不识别巨人、辣椒、阵损或赢家。当前各版同进程试算一旦过轮，就无法在原实例回到上一轮的父局面。要求主局保持原状的任务，应在可验证的独立副本中试算，或明确拒绝这种保证。
 
 ## 评审时如何执行
 

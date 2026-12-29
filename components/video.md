@@ -1,6 +1,6 @@
 # video · 可选录像与复盘
 
-[框架](../../README.md) · [媒体原文](../../sources/online-control/06_视频与演示录制_video-recorder.md)
+[框架](../README.md)
 
 录像用于展示、排错和人工复核。保留媒体帧与 session、generation、branch、游戏时刻及 FrameRef 的映射。同一 tick 内有多个状态版本时明确画面对应哪一个。媒体单独落盘，按需用 ArtifactRef 关联。
 

@@ -1,27 +1,27 @@
 # AsmVsZombies · 单个游戏进程的高精度控制
 
-[框架](../../README.md) · [执行计划 E0 / E1](../../priority.md) · [Runtime 设计](../../sources/online-control/avz/01_Runtime与原生脚本SDK.md)
+[框架](../../README.md) · [执行计划 E0 / E1](../../priority.md)
 
-[组织 fork](https://github.com/pvz-agent-lab/AsmVsZombies) 直接派生自 [vector-wlc/AsmVsZombies](https://github.com/vector-wlc/AsmVsZombies)。沿用 AvZ 脚本接口，扩展随机状态控制、精确推进、同进程检查点和游戏线程钩子。[首轮实测](../../evidence/avz-20261217/README.md)和[判负恢复](../../evidence/loss-restore/README.md)仅适用于对应副本。
+[组织 fork](https://github.com/pvz-agent-lab/AsmVsZombies) 直接派生自 [vector-wlc/AsmVsZombies](https://github.com/vector-wlc/AsmVsZombies)。沿用 AvZ 脚本接口，扩展随机状态控制、精确推进、同进程检查点和游戏线程钩子。当前验收范围见[当前基线状态](../../acceptance.md#当前基线状态)与 [ABA/BAB 探针](https://github.com/pvz-agent-lab/AsmVsZombies/blob/master/tests/branch/README.md)。
 
 ## 上游协作和分发
 
-- [薄 fork 维护](https://github.com/pvz-agent-lab/AsmVsZombies/issues/1)要求保持普通脚本的默认行为。补丁选取和合入后的同步步骤见[向 AvZ 上游贡献](https://github.com/pvz-agent-lab/convention#向-avz-上游贡献)。
-- [通用构建](https://github.com/pvz-agent-lab/AsmVsZombies/issues/2)提供可固定的源码、编译约束、注入器和自检。构建无需在线协议、具体阵型或游戏文件。实机验收另用自备副本。
+- [薄 fork 维护](https://github.com/pvz-agent-lab/AsmVsZombies/issues/1)（见 [FORK.md](https://github.com/pvz-agent-lab/AsmVsZombies/blob/master/FORK.md)）要求保持普通脚本的默认行为。补丁选取和合入后的同步步骤见[向 AvZ 上游贡献](https://github.com/pvz-agent-lab/convention#向-avz-上游贡献)。
+- [通用构建](https://github.com/pvz-agent-lab/AsmVsZombies/issues/2)（见[独立构建说明](https://github.com/pvz-agent-lab/AsmVsZombies/blob/master/tools/en1051/README.md)）提供可固定的源码、编译约束、注入器和自检。构建无需在线协议、具体阵型或游戏文件。实机验收另用自备副本。
 - 早期[发布物](https://github.com/pvz-agent-lab/pvz-api/releases)（`v0.3.1` 及之前）的 `avz-source.tar.gz` 含当时的 `runtime/online`。迁移后 [pvz-api](../pvz-api/README.md#分发产物) 编译和发布在线 DLL，维护运行时场景适配、文件通信、Wine 与容器生命周期。阵型仓提供场景数据。
 
 保留原版出怪与战斗分布，让同一起点和相同输入产生可比较的后继。不同种子仍需覆盖不同对局。固定出怪表只适合专门的测试任务。
 
-## 可复用基础
+## 当前基线与上游对照
 
-| 远端引用 | 可以利用的东西 | 限制 |
+| 远端引用 | 说明 | 备注 |
 | --- | --- | --- |
-| `上游基线 c42676c` | AvZ 2.9.2、原生 C++ SDK、编译和注入能力 | 该提交没有合入下面的 RNG 补丁 |
-| [lvz/l1-determinism-primitives · e266e18](../../sources/avz/e266e18/LVZ-FORK-NOTES.md) | 全局 MT19937 的 624 个字和游标、线程 CRT 随机状态、MjClock 与 AppUpdateCount 访问原语 | 说明记录了 57 项离线自检。只对指定版本有证据，未由该分支证明真实游戏恢复 |
-| [codex/issue1-governance · 26fce07](../../sources/avz/26fce07/docs/lvz/patch-registry.md) | 已有差异项和旧 overlay 核查清单 | 当时的四仓职责与迁移建议已经过时 |
-| [本地 v28](../search/evidence.md) | 棋盘序列化、部分策略状态及游戏随机流的预测副本经验 | 局部摘要和四次预测偏差，需按版本逐项对照 |
+| 上游基线 `c42676c` | AvZ 2.9.2、原生 C++ SDK、编译和注入能力 | 上游未合入 RNG 与检查点补丁 |
+| [FORK.md](https://github.com/pvz-agent-lab/AsmVsZombies/blob/master/FORK.md) | 组织薄 fork 的维护约定、差异登记与上游同步步骤 | 保持普通脚本默认行为 |
+| [LVZ 历史记录](https://github.com/pvz-agent-lab/AsmVsZombies/blob/master/docs/lvz/README.md) | 早期差异项与旧 overlay 核查记录 | 当时四仓职责已过时，仅作追溯 |
+| [独立构建说明](https://github.com/pvz-agent-lab/AsmVsZombies/blob/master/tools/en1051/README.md) | EN 1051 干净目录构建、注入器与离线自检清单 | 随提交固定摘要 |
 
-首项实现从 `e266e18` 接续，和 `c42676c` 对读差异。保留原版随机算法。实际通过范围见上方两份实测记录，旧分支说明只作历史证据。
+`AsmVsZombies` `master` 已基于 `c42676c` 与 `e266e18` 落地独立 EN 1051 构建、`AAsm::CollectItem` 与[私有快照流重载](https://github.com/pvz-agent-lab/AsmVsZombies/blob/master/tools/en1051/checkpoint-1051.md)（`pvz-api` `main` / `v0.4.0-rc.1` 锁定 `85fc7bc`）。保留原版随机算法，实际通过范围见[当前基线状态](../../acceptance.md#当前基线状态)。
 
 ## 首个支持范围
 
